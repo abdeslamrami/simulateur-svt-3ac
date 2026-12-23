@@ -1733,8 +1733,8 @@ svtTask({id:'s6t5',ch:6,n:5,page:124,title:'Identifier les rôles des ovaires et
   if(e>=1)s+=etiq(X-26,150,c.k==='t'?'Tube séminifère':'Follicules',20,282,'start');
   if(e>=1&&c.k==='t')s+=etiq(X+55,168,'Cellule interstitielle',200,314,'start');
   var y=88;
-  if(e>=1){s+=R(340,52,325,100,'rgba(55,138,221,.12)',BL,10,1.5)+T(502,76,'1. '+c.p1,{s:13.5,b:1,f:BL});var a=par(502,96,c.p1d,36,{s:12.5,lh:17});s+=a.svg}
-  if(e>=2){s+=R(340,164,325,128,'rgba(239,159,39,.14)',OR,10,1.5)+T(502,188,'2. '+c.p2,{s:13.5,b:1,f:OR});s+=par(502,208,c.p2d,36,{s:12.5,lh:17}).svg}
+  if(e>=1){s+=R(340,52,325,100,'rgba(55,138,221,.12)',BL,10,1.5)+T(502,76,'1. '+c.p1,{s:13.5,b:1,f:BL});var a=par(502,96,c.p1d,46,{s:12.5,lh:17});s+=a.svg}
+  if(e>=2){s+=R(340,164,325,128,'rgba(239,159,39,.14)',OR,10,1.5)+T(502,188,'2. '+c.p2,{s:13.5,b:1,f:OR});s+=par(502,208,c.p2d,46,{s:12.5,lh:17}).svg}
   if(e>=3)s+=T(500,322,'Cellules reproductrices + hormones',{s:14,b:1,f:GN});
   return s}});
 
@@ -1839,9 +1839,9 @@ function riskBand(e,c){var s='',lv=['faible','moyen','élevé'],i,y=292;
  lv.forEach(function(l,k){var on=c.risk===l;s+=R(20+k*96,y,90,34,on?(l==='élevé'?'rgba(226,75,74,.25)':l==='moyen'?'rgba(239,159,39,.25)':'rgba(76,122,24,.25)'):'var(--bn)',on?GRIS:'#d8d6cc',8,on?3:1)+T(65+k*96,y+22,'Risque '+l,{s:13,b:on})});
  return s+par(318,y+14,'Car '+c.why,48,{a:'start',s:13,lh:18}).svg}
 function cat(c,e){var g=gdCurve(c,e),s=g.s,i;
- if(e>=1){s+=R(400,50,262,92,'rgba(55,138,221,.1)',BL,10,1.5)+T(412,70,'Variation',{a:'start',s:13.5,b:1,f:BL});var a=par(412,90,c.dsc,33,{a:'start',s:12.5,lh:17});s+=a.svg}
+ if(e>=1){s+=R(400,50,262,92,'rgba(55,138,221,.1)',BL,10,1.5)+T(412,70,'Variation',{a:'start',s:13.5,b:1,f:BL});var a=par(412,90,c.dsc,38,{a:'start',s:12.5,lh:17});s+=a.svg}
  else s+=par(530,100,'Décrivez la variation en fonction de '+c.xn+'.',26,{s:13.5,f:BL}).svg;
- if(e>=2){s+=R(400,150,262,98,'rgba(239,159,39,.12)',OR,10,1.5)+T(412,170,c.nom,{a:'start',s:13.5,b:1,f:OR});s+=par(412,188,'Dangers : '+c.dg,33,{a:'start',s:12.5,lh:17}).svg}
+ if(e>=2){s+=R(400,150,262,98,'rgba(239,159,39,.12)',OR,10,1.5)+T(412,170,c.nom,{a:'start',s:13.5,b:1,f:OR});s+=par(412,188,'Dangers : '+c.dg,38,{a:'start',s:12.5,lh:17}).svg}
  s+=riskBand(e,c);return s}
 var CT=[
  {lab:'Exemple : l’inondation de l’oued',ti:'Niveau de l’eau de l’oued en fonction des heures',xl:'Temps (h)',yl:'Niveau (m)',xs:[0,25,5],ys:[0,6,1],xn:'des heures',pts:[[0,.5],[1,.5],[6,.5],[10,2],[14,3.5],[20,5],[24,5]],cut:6,
@@ -1893,10 +1893,10 @@ function bars(c,e){var s=T(340,24,c.ti,{s:15,b:1}),x0=56,y0=56,w=340,h=170,n=c.v
  if(e>=2){var xm=x0+12+c.nb*(w-12)/n-5;s+=L(xm,y0-4,xm,y0+h,BL,2,'6 4')+T(xm+5,y0-10,'Mesure',{a:'start',s:12.5,b:1,f:BL})}
  return s}
 function mes(c,e){var s=bars(c,e);
- s+=R(414,48,250,80,'rgba(226,75,74,.1)',ROUGE,10,1.5)+T(424,70,'Catastrophe : '+c.nom,{a:'start',s:13,b:1,f:ROUGE})+par(424,88,'Mesure : '+c.me,34,{a:'start',s:12.5,lh:17}).svg;
- if(e>=1){s+=R(414,138,250,60,'var(--bn)',GRIS,10,1.2)+par(424,157,'Avant : '+c.av,36,{a:'start',s:12.5,lh:16}).svg}
- if(e>=2){s+=R(414,206,250,60,'rgba(76,122,24,.1)',GN,10,1.2)+par(424,225,'Après : '+c.ap,36,{a:'start',s:12.5,lh:16}).svg}
- if(e>=3){s+=R(20,282,640,64,'rgba(55,138,221,.1)',BL,10,1.5)+T(32,304,'Type de mesure : '+c.typ,{a:'start',s:14,b:1,f:BL})+par(32,324,'Car '+c.car,86,{a:'start',s:12.5,lh:16}).svg}
+ s+=R(414,48,250,80,'rgba(226,75,74,.1)',ROUGE,10,1.5)+T(424,70,'Catastrophe : '+c.nom,{a:'start',s:13,b:1,f:ROUGE})+par(424,88,'Mesure : '+c.me,37,{a:'start',s:12.5,lh:17}).svg;
+ if(e>=1){s+=R(414,138,250,60,'var(--bn)',GRIS,10,1.2)+par(424,157,'Avant : '+c.av,35,{a:'start',s:12.5,lh:16}).svg}
+ if(e>=2){s+=R(414,206,250,60,'rgba(76,122,24,.1)',GN,10,1.2)+par(424,225,'Après : '+c.ap,35,{a:'start',s:12.5,lh:16}).svg}
+ if(e>=3){s+=R(20,282,640,64,'rgba(55,138,221,.1)',BL,10,1.5)+T(32,304,'Type de mesure : '+c.typ,{a:'start',s:14,b:1,f:BL})+par(32,324,'Car '+c.car,94,{a:'start',s:12.5,lh:16}).svg}
  return s}
 var CM=[
  {lab:'Exemple : les digues contre les crues',ti:'Maisons inondées par année',yl:'Maisons inondées',y0:2018,nb:3,v:[90,115,140,85,60,50,40],mx:160,nom:'inondation',me:'construction de digues de protection',av:'le nombre de maisons inondées augmente jusqu’à 140 en 2020.',ap:'il diminue jusqu’à 40 en 2024.',typ:'prévention',car:'elle est mise en place avant la catastrophe pour réduire ses effets. Autre mesure : curer l’oued, interdire de construire en zone inondable.'},
