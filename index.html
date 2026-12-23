@@ -287,7 +287,7 @@ html{--fs:1.06}html.tab{--fs:1.07}
 #proj.xo .c-fiche .xfb{font-size:18px;font-weight:600}
 html.tab #proj.xo .c-fiche{display:block!important;font-size:clamp(17px,1.9vw,28px)}html.tab #proj.xo .pgrid{grid-template-columns:minmax(0,1fr)!important;padding:14px 5vw;max-width:none!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center}html.tab #proj.xo .c-fiche .ch{font-size:clamp(13px,1.2vw,18px)}html.tab #proj.xo .c-fiche input,html.tab #proj.xo .c-fiche button,html.tab #proj.xo .c-fiche label{font-size:inherit}html.tab #proj.xo .c-fiche input[type=text]{width:min(260px,50%)}
 html.tab #proj.xo .pr{width:min(1100px,100%);margin:auto}html.tab #proj.xo .xs li,html.tab #proj.xo .xfb,html.tab #proj.xo .xnum span,html.tab #proj.xo .xbar button,html.tab #proj.xo .c-fiche .xs,html.tab #proj.xo .c-fiche small,html.tab #proj.xo .c-fiche span{font-size:inherit}html.tab #proj.xo .c-fiche{margin-bottom:0}
-html.tab #proj.xo #pdesc{font-size:clamp(21px,2.1vw,30px)}html.tab #pdesc{left:12px;right:12px;padding:52px 6px 12px!important;max-height:none}html.tab #proj.xo #pdesc{left:0;right:12px;padding:52px 18px 8px!important}@media(max-width:900px){html.tab #pdesc{right:12px}}
+html.tab #proj.xo #pdesc{font-size:clamp(21px,2.1vw,30px)}html.tab #pdesc{left:12px;right:12px;padding:52px 6px 12px 26px!important;max-height:none}html.tab #proj.xo #pdesc{left:0;right:12px;padding:52px 18px 8px 30px!important}@media(max-width:900px){html.tab #pdesc{right:12px}}
 #proj.xf #pregc{display:none!important}
 #proj.xf #pdesc{font-size:clamp(15px,1.2vw,18px);line-height:1.5;color:var(--tp);font-weight:600;margin:20px 0 12px}
 @media(min-width:1000px){#proj.xf #pdesc{width:calc((100% - 18px)*.525)}}
@@ -1151,14 +1151,14 @@ function heDraw(c,e){var s='',D=c.D,R_=c.R,P1=D+D,P2=R_+R_,F1=D+R_,pct=c.inc?[25
  s+=T(180,46,'Croisement 1',{s:14,b:1})+T(500,46,'Croisement 2',{s:14,b:1});
  s+=T(8,76,'P',{a:'start',s:14,b:1,f:'var(--ts)'})+gbox(c,125,72,P1,56)+T(185,76,'×',{s:18,b:1})+gbox(c,245,72,P2,56);
  s+=T(8,134,'Gamètes',{a:'start',s:13,c:'ts'})+gam(c,125,130,D)+gam(c,245,130,R_)+arw(125,90,125,114,'var(--tp)',2)+arw(245,90,245,114,'var(--tp)',2);
- s+=arw(125,146,178,182,'var(--tp)',2)+arw(245,146,192,182,'var(--tp)',2)+T(8,202,'F1',{a:'start',s:14,b:1,f:'var(--ts)'})+gbox(c,185,198,F1,56)+tl(185,236,'100 % '+(c.inc?c.pm:c.pd),22,{s:14,b:1,f:VT,h:18});
+ s+=arw(125,149,175,175,'var(--tp)',2)+arw(245,149,195,175,'var(--tp)',2)+T(8,202,'F1',{a:'start',s:14,b:1,f:'var(--ts)'})+gbox(c,185,198,F1,56)+tl(185,236,'100 % '+(c.inc?c.pm:c.pd),22,{s:14,b:1,f:VT,h:18});
  if(e>=3){var X1=[420,580];s+=gbox(c,X1[0],72,F1,56)+T(500,76,'×',{s:18,b:1})+gbox(c,X1[1],72,F1,56);
   [[X1[0]-22,D],[X1[0]+22,R_],[X1[1]-22,D],[X1[1]+22,R_]].forEach(function(g){s+=gam(c,g[0],130,g[1])});
   s+=arw(X1[0],90,X1[0],114,'var(--tp)',2)+arw(X1[1],90,X1[1],114,'var(--tp)',2);
   var G=[D+D,D+R_,R_+D,R_+R_],gx=[385,455,525,595];G.forEach(function(g,i){s+=gbox(c,gx[i],198,g.split('').sort(function(a,b){return a===D?-1:1}).join(''),56)});
   s+=tl(500,236,c.inc?'25 % '+c.pd+' · 50 % '+c.pm+' · 25 % '+c.pr:'75 % '+c.pd+' · 25 % '+c.pr,32,{s:14,b:1,f:VT,h:18});
-  s+=tl(340,292,'Allèles : '+D+' → '+c.pd+(c.inc?'':' (dominant)')+' ; '+R_+' → '+c.pr+(c.inc?' ; '+D+R_+' → '+c.pm:' (récessif)')+'.',80,{s:13.5,h:19,c:'ts'})+tl(340,322,'La reproduction sexuée mélange les allèles des deux parents : chaque gamète n’en porte qu’un, la fécondation les réunit.',80,{s:13.5,h:19,f:BL,b:1})}
- else s+=T(500,150,'?',{s:34,b:1,f:OR})+T(500,190,'Croisement 2 : complétez le modèle à l’étape 3',{s:13,c:'ts'})+tl(340,296,'Les parents de lignée pure donnent des gamètes identiques ; l’hybride '+F1+' donne deux types de gamètes.',80,{s:13.5,h:19,c:'ts'});
+  s+=tl(340,292,'Allèles : '+D+' → '+c.pd+(c.inc?'':' (dominant)')+' ; '+R_+' → '+c.pr+(c.inc?' ; '+D+R_+' → '+c.pm:' (récessif)')+'.',86,{s:13.5,h:19,c:'ts'})+tl(340,322,'La reproduction sexuée mélange les allèles des deux parents : chaque gamète n’en porte qu’un, la fécondation les réunit.',86,{s:13.5,h:19,f:BL,b:1})}
+ else s+=T(500,150,'?',{s:34,b:1,f:OR})+T(500,190,'Croisement 2 : complétez le modèle à l’étape 3',{s:13,c:'ts'})+tl(340,296,'Les parents de lignée pure donnent des gamètes identiques ; l’hybride '+F1+' donne deux types de gamètes.',86,{s:13.5,h:19,c:'ts'});
  return s}
 svtTask({id:'s3t1',ch:3,n:1,page:58,title:'Expliquer le rôle de la reproduction sexuée dans la transmission des caractères héréditaires',
  desc:'Chaque individu possède deux allèles pour un gène, chaque gamète n’en contient qu’un. À la fécondation, les allèles des deux parents se rassemblent : c’est ainsi que les caractères héréditaires se transmettent.',
@@ -1559,10 +1559,29 @@ svtTask({id:'s5t2',ch:5,n:2,page:106,title:'Expliquer la réponse du système ne
   return s}});
 
 /* ============ Chapitre 5 · Tâche 3 : comportements et système neuromusculaire ============ */
-function brain(cx,cy,act,col){var s='<ellipse cx="'+cx+'" cy="'+cy+'" rx="58" ry="42" style="fill:#fbe3ea;stroke:#b15d74;stroke-width:2.2"/>',cc=function(a){var r=Math.round(140+(232-140)*a),g=Math.round(196+(69-196)*a),b=Math.round(242+(60-242)*a);return 'rgba('+r+','+g+','+b+','+(.35+.55*a)+')'};
- [[-24,-8,18],[8,-16,20],[26,8,16],[-6,14,15]].forEach(function(p){s+=C(cx+p[0],cy+p[1],p[2]*(.7+.5*act),cc(act),'none')});
+function brain(cx,cy,act,col){var id='bg'+Math.round(cx)+Math.round(act*10),s='',k,ac=function(a){var r=Math.round(255),g=Math.round(214-170*a),b=Math.round(60-40*a);return 'rgb('+r+','+g+','+b+')'};
+ s+='<defs><radialGradient id="'+id+'" cx=".5" cy=".42" r=".65"><stop offset="0" stop-color="#9aa0aa"/><stop offset=".7" stop-color="#6d727d"/><stop offset="1" stop-color="#3f434c"/></radialGradient>'+
+ '<radialGradient id="'+id+'h" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="'+ac(act)+'" stop-opacity=".95"/><stop offset=".6" stop-color="'+ac(act)+'" stop-opacity=".55"/><stop offset="1" stop-color="'+ac(act)+'" stop-opacity="0"/></radialGradient></defs>';
+ s+='<ellipse cx="'+cx+'" cy="'+(cy+2)+'" rx="62" ry="46" style="fill:#000;opacity:.18"/>';
+ s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="62" ry="46" style="fill:#14161b;stroke:#cfd3da;stroke-width:3"/>';
+ s+='<path d="M'+(cx-52)+' '+(cy+4)+'C'+(cx-56)+' '+(cy-30)+' '+(cx-24)+' '+(cy-42)+' '+cx+' '+(cy-42)+'C'+(cx+24)+' '+(cy-42)+' '+(cx+56)+' '+(cy-30)+' '+(cx+52)+' '+(cy+4)+'C'+(cx+54)+' '+(cy+28)+' '+(cx+30)+' '+(cy+40)+' '+cx+' '+(cy+38)+'C'+(cx-30)+' '+(cy+40)+' '+(cx-54)+' '+(cy+28)+' '+(cx-52)+' '+(cy+4)+'Z" style="fill:url(#'+id+');stroke:#aab0ba;stroke-width:1"/>';
+ s+='<path d="M'+cx+' '+(cy-42)+'V'+(cy+38)+'" style="stroke:#262a31;stroke-width:1.6;fill:none"/>';
+ for(k=-1;k<=1;k+=2){var g='M'+(cx+k*8)+' '+(cy-34)+'q'+(k*14)+' 6 '+(k*20)+' 0 q'+(k*10)+' 10 '+(k*12)+' 18 q'+(k*-8)+' 8 '+(k*-16)+' 14 q'+(k*14)+' 8 '+(k*26)+' 2 M'+(cx+k*10)+' '+(cy+20)+'q'+(k*14)+' 8 '+(k*26)+' 0 M'+(cx+k*14)+' '+(cy-6)+'q'+(k*12)+' -6 '+(k*24)+' 2';
+  s+='<path d="'+g+'" style="fill:none;stroke:#2b2f37;stroke-width:1.5;stroke-linecap:round"/>';
+  s+='<path d="M'+(cx+k*6)+' '+(cy-10)+'q'+(k*3)+' -8 '+(k*10)+' -6 l'+(k*4)+' 14 q'+(k*-6)+' 8 '+(k*-12)+' 2z" style="fill:#15171c;opacity:.9"/>'}
+ [[-26,-14,17],[22,-18,19],[30,6,14],[-10,16,15],[-32,8,12]].forEach(function(q,n){var rr=q[2]*(.55+.65*act);s+='<circle cx="'+(cx+q[0])+'" cy="'+(cy+q[1])+'" r="'+rr+'" style="fill:url(#'+id+'h);opacity:'+(n<3?1:.3+.7*act)+'"/>'});
+ s+='<path d="M'+(cx-40)+' '+(cy-28)+'Q'+cx+' '+(cy-48)+' '+(cx+40)+' '+(cy-28)+'" style="fill:none;stroke:#fff;stroke-width:2;opacity:.25"/>';
  return s}
-function fibres(cx,cy,bad){var s='',i;for(i=0;i<5;i++){var h=bad?[8,14,6,12,9][i]:12,off=bad?[0,10,-8,6,-4][i]:0;s+='<rect x="'+(cx-60+off)+'" y="'+(cy-34+i*17)+'" width="120" height="'+h+'" rx="6" style="fill:'+(bad?'#d9a3a3':'#e9a99a')+';stroke:#a65a4d;stroke-width:1.5"/>';if(bad&&i%2===0)s+=L(cx-10+off,cy-34+i*17,cx+8+off,cy-22+i*17,RG,2)}return s}
+function fibres(cx,cy,bad){var id='fb'+Math.round(cx)+(bad?'b':'g'),s='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(bad?'#e8b7b0':'#f4b9a8')+'"/><stop offset=".45" stop-color="'+(bad?'#c9857f':'#d9806c')+'"/><stop offset="1" stop-color="'+(bad?'#9a524c':'#a8503f')+'"/></linearGradient></defs>',i,k;
+ var H=bad?[11,16,8,14,10]:[14,14,14,14,14],OF=bad?[0,12,-10,8,-6]:[0,0,0,0,0],X0=cx-62,W=124;
+ for(i=0;i<5;i++){var y=cy-36+i*17,h=H[i],x=X0+OF[i],w=W-(bad&&i%2===0?22:0);
+  s+='<rect x="'+x+'" y="'+(y+2)+'" width="'+w+'" height="'+h+'" rx="'+(h/2)+'" style="fill:#000;opacity:.13"/>';
+  s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(h/2)+'" style="fill:url(#'+id+');stroke:'+(bad?'#7d3b36':'#8a3d2f')+';stroke-width:1.3"/>';
+  for(k=9;k<w-8;k+=6)s+='<line x1="'+(x+k)+'" y1="'+(y+2)+'" x2="'+(x+k)+'" y2="'+(y+h-2)+'" style="stroke:rgba(255,255,255,.22);stroke-width:1.4"/>';
+  s+='<ellipse cx="'+(x+22+((i*37)%60))+'" cy="'+(y+h*.35)+'" rx="4" ry="'+Math.max(1.8,h*.14)+'" style="fill:#5b2a5e;opacity:.75"/>';
+  s+='<rect x="'+(x+4)+'" y="'+(y+1.5)+'" width="'+(w-8)+'" height="'+(h*.25)+'" rx="'+(h*.12)+'" style="fill:#fff;opacity:.28"/>';
+  if(bad&&i%2===0){var tx=x+w;s+='<path d="M'+tx+' '+y+'l7 '+(h*.25)+'l-5 '+(h*.25)+'l8 '+(h*.25)+'l-6 '+(h*.25)+'" style="fill:none;stroke:#C23B3A;stroke-width:2;stroke-linejoin:round"/>'+'<path d="M'+(tx+14)+' '+(y+1)+'q-3 '+(h/2)+' 0 '+(h-2)+'" style="fill:none;stroke:#C23B3A;stroke-width:1.4;stroke-dasharray:2 2"/>'}}
+ return s}
 var CP=[
  {lab:'Exemple : manque de sommeil',k:'brain',l1:'Personne reposée',a1:.9,l2:'En manque de sommeil',a2:.25,bars:[['Bons dormeurs',8],['Mauvais dormeurs',46]],bt:'% d’élèves qui s’endorment souvent en classe (valeurs d’illustration)',
   g1:'L’IRM montre une activité intense des zones de la réflexion chez la personne reposée, mais très réduite chez celle qui manque de sommeil.',g2:'Le graphique montre que les mauvais dormeurs s’endorment bien plus souvent en classe.',
@@ -1592,7 +1611,7 @@ svtTask({id:'s5t3',ch:5,n:3,page:110,title:'Justifier l’effet de comportements
   if(c.bars){var mx=Math.max.apply(null,c.bars.map(function(b){return b[1]})),n=c.bars.length,bw=Math.min(80,260/n-16);
    c.bars.forEach(function(b,j){var h=b[1]/mx*80,x0=380+j*(290/n)+(290/n-bw)/2;s+=R(x0,112-h,bw,h,['#6aa6e0','#e0a14a','#C23B3A'][j%3],'none',3,0)+T(x0+bw/2,106-h,String(b[1]).replace('.',','),{s:12,b:1,f:undefined})+T(x0+bw/2,127,b[0],{s:11})});
    s+=L(375,112,670,112,GRIS,1.5);wrap(c.bt,46).forEach(function(l,j){s+=T(525,146+j*14,l,{s:11,c:'ts'})})}
-  else c.txt.forEach(function(t,j){wrap(t,36).forEach(function(l,k){s+=T(380,48+j*34+k*16,(k?'  ':'• ')+l,{a:'start',s:13})})});
+  else{var yy=44;c.txt.forEach(function(t){wrap(t,40).forEach(function(l,k){s+=T(380,yy,(k?'  ':'• ')+l,{a:'start',s:14.5});yy+=22});yy+=12})}
   if(e===0)s+=T(340,205,'Observez les deux documents.',{s:15,c:'ts'});
   if(e===1)s+=blk(190,['Argument 1 : '+c.g1],72,14,OR).svg;
   if(e===2){r=blk(184,['Argument 1 : '+c.g1],72,14,OR);s+=r.svg+blk(r.y+6,['Argument 2 : '+c.g2],72,14,BL).svg}
@@ -2334,13 +2353,20 @@ function xVerify(){var a=curA(),f=$('fiche'),fb=f.querySelector('.xfb'),ok=false
  else if(a.num){ans=parseFloat(String($('xnin').value).replace(',','.').replace(/\s/g,''));if(isNaN(ans)){fb.textContent='Entre un nombre.';fb.className='xfb';return}
   var tol=a.num.tol!=null?a.num.tol:Math.max(Math.abs(a.num.ans)*0.005,0.005);ok=Math.abs(ans-a.num.ans)<=tol}
  fb.textContent=ok?'✓ Bravo, c’est juste !':'✗ Pas tout à fait : regarde la correction.';fb.className='xfb '+(ok?'ok':'ko');xStep('all')}
-function reset(){S={};t=0;if(A.init)A.init(S,V);last=0;draw()}
+function resetIn(){(A.in||[]).forEach(function(i){if(i.t!=='range'&&i.t&&i.t!=='sli')return;var el=$('in_'+i.k);if(!el)return;V[i.k]=i.val;el.value=i.val;var v=$('iv_'+i.k);if(v)v.textContent=String(i.val).replace('.',',')})}
+function reset(){resetIn();S={};t=0;if(A.init)A.init(S,V);last=0;draw()}
 function frame(ts){if(!A){raf=null;return}var dt=last?Math.min(50,ts-last):16;last=ts;if(!pause){var d=dt*speed;t+=d;if(A.step)A.step(S,V,d/1000)}if(ts-lastD>33){draw();lastD=ts}raf=requestAnimationFrame(frame)}
+function leftAlign(){var sm=$('sim');if(!sm)return;var al=[];var ts=[].slice.call(sm.querySelectorAll('text')).filter(function(t){return !t.closest('defs,g[transform]')&&t.getAttribute('text-anchor')==='middle'&&Math.abs(+t.getAttribute('x')-340)<=2&&+t.getAttribute('y')>=100}).sort(function(a,b){return a.getAttribute('y')-b.getAttribute('y')}),last=-99;
+ ts.forEach(function(t){var b;try{b=t.getBBox()}catch(e){return}var y=+t.getAttribute('y');if(b.width>=250||(y-last>0&&y-last<=26)){t.setAttribute('text-anchor','start');t.setAttribute('x',22);last=y;al.push(t)}});
+ var gs=[],g=null;al.forEach(function(t){var cs=getComputedStyle(t),pv=g&&g[g.length-1],ok=false;if(pv){var cp=getComputedStyle(pv),gap=t.getAttribute('y')-pv.getAttribute('y'),bh=0;try{bh=pv.getBBox().height}catch(e){}ok=cs.fontSize===cp.fontSize&&cs.fill===cp.fill&&cs.fontWeight===cp.fontWeight&&gap>0&&gap<=1.35*bh&&!/^[•\s\u00a0]/.test(t.textContent)&&!/^[•\s\u00a0]/.test(pv.textContent)}if(ok)g.push(t);else{g=[t];gs.push(g)}});
+ gs.forEach(function(g){if(g.length<2)return;var orig=g.map(function(t){return t.textContent}),words=orig.join(' ').split(' '),lines=[],cur='',pr=g[0];words.forEach(function(w){var ts=cur?cur+' '+w:w;pr.textContent=ts;if(cur&&pr.getComputedTextLength()>634){lines.push(cur);cur=w}else cur=ts});lines.push(cur);
+  if(lines.length>g.length){g.forEach(function(t,i){t.textContent=orig[i]});return}
+  g.forEach(function(t,i){if(i<lines.length)t.textContent=lines[i];else t.parentNode.removeChild(t)})})}
 function fitBox(){var sm=$('sim');if(!sm)return;var rs=[].slice.call(sm.querySelectorAll('rect')).filter(function(r){return !r.closest('defs,pattern,mask,clipPath')}).map(function(r){return{x:+r.getAttribute('x')||0,y:+r.getAttribute('y')||0,w:+r.getAttribute('width')||0,h:+r.getAttribute('height')||0}}).filter(function(r){return r.w>36&&r.h>14&&r.w<660});
  if(!rs.length)return;sm.querySelectorAll('text').forEach(function(t){if(t.closest('defs,g[transform]'))return;var b;try{b=t.getBBox()}catch(e){return}if(!b.width)return;var cx=b.x+b.width/2,cy=b.y+b.height/2,best=null;rs.forEach(function(r){if(cx>r.x&&cx<r.x+r.w&&cy>r.y&&cy<r.y+r.h&&(!best||r.w*r.h<best.w*best.h))best=r});if(!best)return;
  var rt=Math.min((best.w-12)/b.width,(best.h-4)/b.height);if(rt<1){rt=Math.max(.62,rt);t.style.fontSize=((parseFloat(getComputedStyle(t).fontSize)||12)*rt)+'px'}})}
 function fitTxt(){var sm=$('sim'),vb=sm.viewBox&&sm.viewBox.baseVal;if(!vb||!vb.width)return;var W=vb.width,M=6,av=W-2*M;sm.querySelectorAll('text').forEach(function(t){if(t.closest('defs,symbol,marker,pattern,g[transform]'))return;var b;try{b=t.getBBox()}catch(e){return}if(!b.width||(b.x>=M&&b.x+b.width<=W-M))return;var an=t.getAttribute('text-anchor')||'start';if(an==='start'&&b.x>=M&&b.x+b.width>W-M){var rt=(W-M-b.x)/b.width;if(rt>=.7){t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)||12)*rt*.99+'px';return}}if(b.width>av){var fs=parseFloat(getComputedStyle(t).fontSize)||12;t.style.fontSize=(fs*av/b.width*.97)+'px';b=t.getBBox()}var dx=b.x<M?M-b.x:(b.x+b.width>W-M?W-M-(b.x+b.width):0);if(dx)t.setAttribute('transform',(t.getAttribute('transform')||'')+' translate('+dx+',0)')})}
-function draw(){if(!A)return;var o=A.draw(S,V,t);$('sim').innerHTML=habille(o.svg);fitBox();fitTxt();
+function draw(){if(!A)return;var o=A.draw(S,V,t);$('sim').innerHTML=habille(o.svg);leftAlign();fitBox();fitTxt();
  $('pmt').parentNode.style.display=((o.m&&o.m.length)||o.st)?'':'none';
  $('pmt').innerHTML=(o.m||[]).map(function(x){return '<div class="m"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>'}).join('');
  var s=o.st,el=$('pst');if(s){var K={ok:['var(--bg2)','var(--tg)'],warn:['var(--bw)','var(--tw)'],bad:['var(--bd)','var(--td)'],info:['var(--bn)','var(--ts)']}[s[1]||'info'];el.textContent=s[0];el.style.background=K[0];el.style.color=K[1];el.style.display=''}else el.style.display='none'}
