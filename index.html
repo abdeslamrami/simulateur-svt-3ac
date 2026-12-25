@@ -2143,11 +2143,11 @@ var A3=[
   cl:'L’extension forme des failles normales : le terrain s’affaisse.'}];
 function t3fig(c,e){var s=R(14,64,270,150,'var(--bg)',GRIS,6,1.5),i,k=e>=1?1:.5;
  if(c.type==='ext'){var d=e>=2?26:0;
-  s+=R(40,120,100,60,'#d9c9a3','#77736c',0,2)+R(150+d,120+d*.9,100,60,'#cbb88c','#77736c',0,2)+R(40,100,100,20,'#b9a47a','#77736c',0,2)+R(150+d,100+d*.9,100,20,'#b9a47a','#77736c',0,2);
+  s+=strat(40,120,100,60,'#d9c9a3',71)+strat(150+d,120+d*.9,100,60,'#cbb88c',72)+strat(40,100,100,20,'#b9a47a',73)+strat(150+d,100+d*.9,100,20,'#b9a47a',74)+(e>=2?L(140,100,150,120+d*.9,RD,3):'');
   s+=arw(40,86,14+26,86,BL,2.5)+arw(250+d,86,290-14,86,BL,2.5)+T(150,56,'extension',{s:13,b:1,f:BL})}
  else{var cp=e>=2?30:0;
-  if(c.type==='pli'){var h=e>=2?30:6;s+=PA('M30 170Q90 '+(170-h*2)+' 150 170T270 170',OR,4)+PA('M30 188Q90 '+(188-h*2)+' 150 188T270 188',GRIS,4)+PA('M30 206Q90 '+(206-h*2)+' 150 206T270 206',BL,4)}
-  else{s+=R(30,150,(240-cp),50,'#d9c9a3','#77736c',0,2)+R(30,130,(240-cp),20,'#b9a47a','#77736c',0,2);
+  if(c.type==='pli'){var h=e>=2?30:6,cols=['#d8b27a','#c9c0a0','#a9bfd2'],q;[140,157,174].forEach(function(y,j){q='M30 '+y+'Q90 '+(y-h*1.4)+' 150 '+y+'T270 '+y;s+=P(q+'L270 '+(y+16)+'Q210 '+(y+16+h*1.4)+' 150 '+(y+16)+'T30 '+(y+16)+'Z','#6b675d',1.2,cols[j])+PA(q,'rgba(255,255,255,.5)',1.5)});}
+  else{s+=strat(30,150,(240-cp),50,'#d9c9a3',75)+strat(30,130,(240-cp),20,'#b9a47a',76);
    if(e>=2)s+=PA('M'+(30+(240-cp))+' 130L'+(30+(240-cp))+' 150',RD,3)+L(120,130,150,200,RD,3)}
   s+=arw(14,110,14+cp+34,110,BL,2.5)+arw(286,110,286-cp-34,110,BL,2.5)+T(150,56,'compression',{s:13,b:1,f:BL})}
  return s+T(150,230,e>=3?c.cl.split(' : ')[0].slice(0,34)+'…':'schéma du protocole',{s:12,c:'ts'}).replace(/<text[^>]*>.*<\/text>/,function(m){return e>=3?'':m})}
@@ -2254,6 +2254,19 @@ var A6=[
   cl:'Du marin au continental : la mer a reculé, régression marine.'},
  {lab:'Variante : la mer avance',L:[['Argile à plantes','Végétaux terrestres','Continental','#cfa97f',''],['Sable à huîtres','Huîtres','Littoral','#e3d29c',''],['Calcaire à ammonites','Ammonites','Mer peu profonde à profonde','#c9c6bc','']],
   cl:'Du continental à la mer : la mer a avancé, transgression marine.'}];
+
+function strat(x,y,w,h,col,sd){var i,s='<defs><linearGradient id="sg'+sd+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>';
+ s+=R(x,y,w,h,col,'#77736c',0,1.5)+R(x,y,w,h,'url(#sg'+sd+')','none',0,0);
+ for(i=0;i<26;i++)s+=C(x+4+hz(sd+i)*(w-8),y+4+hz(sd+i+50)*(h-8),.8+hz(sd+i+90)*.9,'rgba(60,52,40,.38)');
+ s+=PA('M'+x+' '+(y+h*.5)+'Q'+(x+w*.3)+' '+(y+h*.5-3)+' '+(x+w*.6)+' '+(y+h*.5)+'T'+(x+w)+' '+(y+h*.48),'rgba(60,52,40,.25)',1);return s}
+function fos(t,cx,cy){t=(t||'').toLowerCase();var i,s='',k='#4a4338',f='rgba(255,250,235,.9)';
+ if(/ammonite/.test(t)){s+=C(cx,cy,12,f,k,1.4)+C(cx,cy,8,'none',k,1)+C(cx,cy,4,'none',k,1);for(i=0;i<8;i++)s+=L(cx+4*Math.cos(i*.785),cy+4*Math.sin(i*.785),cx+12*Math.cos(i*.785),cy+12*Math.sin(i*.785),k,.8)}
+ else if(/hu[iî]tre/.test(t)){s+=P('M'+(cx-11)+' '+(cy+7)+'Q'+(cx-14)+' '+(cy-8)+' '+cx+' '+(cy-10)+'Q'+(cx+14)+' '+(cy-8)+' '+(cx+11)+' '+(cy+7)+'Q'+cx+' '+(cy+12)+' '+(cx-11)+' '+(cy+7)+'Z',k,1.4,f);for(i=-2;i<=2;i++)s+=PA('M'+(cx+i*4)+' '+(cy+9)+'Q'+(cx+i*3)+' '+cy+' '+(cx+i*1.5)+' '+(cy-8),k,.8)}
+ else if(/limn|planorb|c[eé]rith|gast/.test(t)){s+=P('M'+(cx-10)+' '+(cy+8)+'Q'+(cx-12)+' '+(cy-8)+' '+(cx+2)+' '+(cy-10)+'Q'+(cx+12)+' '+(cy-6)+' '+(cx+10)+' '+(cy+4)+'Q'+(cx+6)+' '+(cy+10)+' '+(cx-10)+' '+(cy+8)+'Z',k,1.4,f)+PA('M'+(cx-4)+' '+(cy+4)+'Q'+(cx-5)+' '+(cy-4)+' '+(cx+2)+' '+(cy-4)+'Q'+(cx+6)+' '+cy+' '+(cx+2)+' '+(cy+3),k,1)}
+ else if(/plante|v[eé]g[eé]t|feuill/.test(t)){s+=P('M'+(cx-12)+' '+(cy+6)+'Q'+cx+' '+(cy-14)+' '+(cx+12)+' '+(cy-6)+'Q'+(cx+2)+' '+(cy+10)+' '+(cx-12)+' '+(cy+6)+'Z',k,1.2,'rgba(70,100,50,.6)')+PA('M'+(cx-12)+' '+(cy+6)+'L'+(cx+10)+' '+(cy-5),k,1)+PA('M'+(cx-3)+' '+(cy+2)+'L'+cx+' '+(cy-6)+'M'+(cx+3)+' '+cy+'L'+(cx+7)+' '+(cy+4),k,.8)}
+ else if(/coral|coraux|polypier/.test(t)){s+=PA('M'+cx+' '+(cy+10)+'L'+cx+' '+(cy-4)+'M'+cx+' '+(cy+2)+'L'+(cx-8)+' '+(cy-8)+'M'+cx+' '+(cy+4)+'L'+(cx+9)+' '+(cy-6),k,2.4)+C(cx,cy-6,2,f,k,1)+C(cx-8,cy-9,2,f,k,1)+C(cx+9,cy-7,2,f,k,1)}
+ else s+=P('M'+(cx-9)+' '+(cy+6)+'Q'+(cx-10)+' '+(cy-8)+' '+cx+' '+(cy-8)+'Q'+(cx+10)+' '+(cy-8)+' '+(cx+9)+' '+(cy+6)+'Z',k,1.3,f)+PA('M'+cx+' '+(cy-8)+'L'+cx+' '+(cy+6),k,.8);
+ return s}
 svtTask({id:'s7t6',ch:7,n:6,page:174,title:'Changement de l’environnement et fossiles',
  desc:'Un fossile de faciès indique l’environnement où vivait l’organisme ; une succession de fossiles différents dans un même site traduit un changement d’environnement (régression ou transgression marine).',
  list:A6,lab:function(c){return c.lab},
@@ -2264,7 +2277,7 @@ svtTask({id:'s7t6',ch:7,n:6,page:174,title:'Changement de l’environnement et f
  rep:'Binôme : littoral puis lac d’eau douce : régression marine.\nSeul : marin peu profond puis continental : régression marine.',
  ret:['Un fossile de faciès renseigne sur le milieu de vie (ex. coraux : mer chaude et peu profonde ; huîtres : littoral).','Régression : la mer recule ; transgression : la mer avance. Les fossiles des couches successives le montrent.'],
  draw:function(c,e){var n=c.L.length,h=Math.min(56,Math.floor(178/n)),y0=56,s=T(130,38,'Couches (la plus récente en haut)',{s:12,c:'ts'}),i,ry=[];
-  for(i=0;i<n;i++){var l=c.L[n-1-i],y=y0+i*h;s+=R(24,y,212,h,l[3],'#77736c',0,1.5)+T(130,y+h/2+(l[4]?-2:5),l[0],{s:13,b:1})+(l[4]?T(130,y+h/2+14,l[4],{s:11,c:'ts'}):'')}
+  for(i=0;i<n;i++){var l=c.L[n-1-i],y=y0+i*h;s+=strat(24,y,212,h,l[3],40+i*13)+fos(l[1],216,y+h/2)+T(120,y+h/2+(l[4]?-2:5),l[0],{s:13,b:1})+(l[4]?T(130,y+h/2+14,l[4],{s:11,c:'ts'}):'')}
   s+=T(130,y0+n*h+18,'↑ plus récent · plus ancien ↓',{s:12,c:'ts'});
   var cw=[96,170,130],x0=262;if(e>=1){s+=tabl(x0,50,cw,24,[['Couche','Fossile','Environnement']],{s:12});
    for(i=0;i<n;i++){var l=c.L[i],yy=74+i*(n===3?48:54),f=wr(l[1],25),v=wr(l[2],19);
