@@ -1006,6 +1006,9 @@ function fleur(c,e){var s='',pet=c.pet,ps=c.pes;
  s+=PA('M340 304L340 296','#5f8f2f',1.5)+PA('M300 288C285 284 272 278 262 272','#5f8f2f',1.2)+PA('M380 288C395 284 408 278 418 272','#5f8f2f',1.2);
  s+='<ellipse cx="340" cy="262" rx="25" ry="31" style="fill:url(#flov);stroke:#4C7A18;stroke-width:2"/><ellipse cx="340" cy="266" rx="16" ry="21" style="fill:rgba(255,255,255,.35);stroke:#7fb34c;stroke-width:1"/>';
  s+=C(331,258,5.5,'#f5f0b0','#9a8f30',1.5)+C(349,258,5.5,'#f5f0b0','#9a8f30',1.5)+C(340,276,5.5,'#f5f0b0','#9a8f30',1.5)+C(331,258,1.8,'#b09a30')+C(349,258,1.8,'#b09a30')+C(340,276,1.8,'#b09a30');
+ s+='<ellipse cx="340" cy="262" rx="20.5" ry="27" style="fill:none;stroke:#3f7216;stroke-width:6;stroke-dasharray:1.6 2.6;opacity:.55"/><ellipse cx="340" cy="264" rx="15" ry="21" style="fill:#f4f9e4;stroke:#6f9f3d;stroke-width:1.2"/>'+L(340,156,340,246,'#3f7216',1.4).replace('style="','style="stroke-dasharray:3 2;')+L(333,254,324,258,'#9a8f30',1.2)+L(347,254,356,258,'#9a8f30',1.2)+L(340,270,340,264,'#9a8f30',1.2);
+ s+=C(331,258,5.5,'#f5f0b0','#9a8f30',1.5)+C(349,258,5.5,'#f5f0b0','#9a8f30',1.5)+C(340,276,5.5,'#f5f0b0','#9a8f30',1.5)+C(331,258,1.8,'#b09a30')+C(349,258,1.8,'#b09a30')+C(340,276,1.8,'#b09a30');
+ s+=PA('M322 296L358 296','#5f8f2f',2)+PA('M318 288Q340 300 362 288','#5f8f2f',1.4);
  s+='<ellipse cx="298" cy="170" rx="10" ry="17" style="fill:url(#flan);stroke:#a07c00;stroke-width:2"/><ellipse cx="382" cy="170" rx="10" ry="17" style="fill:url(#flan);stroke:#a07c00;stroke-width:2"/>'+L(298,156,298,184,'#a07c00',1)+L(382,156,382,184,'#a07c00',1);
  s+='<ellipse cx="340" cy="150" rx="15" ry="9" style="fill:#e86a8a;stroke:#a03050;stroke-width:2"/>'+C(333,147,2,'#f7a9bd')+C(340,145,2,'#f7a9bd')+C(347,147,2,'#f7a9bd')+C(336,152,1.8,'#f7a9bd')+C(344,152,1.8,'#f7a9bd');
  s+=C(284,136,4,'#f0c93a','#a07c00',1)+C(298,128,4,'#f0c93a','#a07c00',1)+C(291,121,4,'#f0c93a','#a07c00',1)+C(337,143,3.5,'#f0c93a','#a07c00',1)+C(304,138,3,'#f0c93a','#a07c00',1);
@@ -1013,7 +1016,7 @@ function fleur(c,e){var s='',pet=c.pet,ps=c.pes;
  s+=tag(e,5,350,150,442,128,'Stigmate','start')+tag(e,6,344,205,456,188,'Style','start')+tag(e,7,362,258,456,252,'Ovaire','start')+tag(e,8,347,276,456,300,'Ovule','start')+tag(e,9,292,124,238,104,'Grain de pollen','end');
  return s}
 function flDraw(c,e){var s='';
- if(e<=1){s=fleur(c,e)+T(340,24,'Schéma simplifié d’une fleur',{s:14,b:1});
+ if(e<=1){s=fleur(c,e)+T(340,24,'Coupe longitudinale d’une fleur',{s:14,b:1});
   s+=e===0?T(340,346,'Identifiez les constituants numérotés.',{s:14,c:'ts'}):T(340,346,'Tous les constituants sont identifiés.',{s:14,c:'ts'});return s}
  if(e===2){s=T(340,34,'Constituants classés par organe',{s:15,b:1})+tabl(60,56,[240,320],52,[['Organe','Constituants'],['Organe de reproduction mâle','Étamine : anthère, filet'],['Organe de reproduction femelle','Pistil : stigmate, style, ovaire']],{s:15,b0:1});
   s+=T(340,250,'L’étamine produit les grains de pollen (gamète mâle) ;',{s:14,c:'ts'})+T(340,272,'le pistil contient les ovules (gamète femelle).',{s:14,c:'ts'});
