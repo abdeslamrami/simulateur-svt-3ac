@@ -2068,7 +2068,16 @@ svtTask({id:'s7t1',ch:7,n:1,page:150,title:'Expliquer l’apparition de la vie s
   return s}});
 
 /* ---------- s7t2 · Facteurs géodynamiques externes ---------- */
-function rock(x,y,w,h,f){return R(x,y,w,h,f||'#b9b6ac','#77736c',6,2)}
+var D2='<defs><linearGradient id="rkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d5c8"/><stop offset=".55" stop-color="#aaa597"/><stop offset="1" stop-color="#77726a"/></linearGradient><linearGradient id="wtr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ef"/><stop offset="1" stop-color="#2a6fae"/></linearGradient><linearGradient id="clf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2d9bd"/><stop offset=".6" stop-color="#cbbf9d"/><stop offset="1" stop-color="#a99c78"/></linearGradient><linearGradient id="snd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0dfae"/><stop offset="1" stop-color="#cdb57c"/></linearGradient></defs>';
+function rockP(x,y,w,h,sd){var B=[[0,.3],[.14,.06],[.5,0],[.88,.1],[1,.45],[.94,.9],[.52,1],[.1,.95],[0,.7]],p=B.map(function(b,i){return [x+w*Math.min(1,Math.max(0,b[0]+(hz(sd+i)-.5)*.1)),y+h*Math.min(1,Math.max(0,b[1]+(hz(sd+i+5)-.5)*.1))]});
+ return 'M'+p.map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('L')+'Z'}
+function rock(x,y,w,h,f){var sd=Math.round(x*3+y),d=rockP(x,y,w,h,sd),i,s=P(d,'#5f5b52',1.8,'url(#rkg)');
+ s+=P('M'+(x+w*.1)+' '+(y+h*.32)+'L'+(x+w*.16)+' '+(y+h*.1)+'L'+(x+w*.5)+' '+(y+h*.03)+'L'+(x+w*.7)+' '+(y+h*.08)+'L'+(x+w*.4)+' '+(y+h*.3)+'Z','none',0,'rgba(255,255,255,.35)');
+ s+=P('M'+(x+w*.95)+' '+(y+h*.5)+'L'+(x+w*.92)+' '+(y+h*.88)+'L'+(x+w*.52)+' '+(y+h*.97)+'L'+(x+w*.7)+' '+(y+h*.6)+'Z','none',0,'rgba(40,36,30,.22)');
+ s+=PA('M'+(x+w*.3)+' '+(y+h*.45)+'L'+(x+w*.45)+' '+(y+h*.58)+'L'+(x+w*.42)+' '+(y+h*.8),'#6a665c',1);
+ for(i=0;i<9;i++)s+=C(x+w*(.12+hz(sd+i+20)*.76),y+h*(.15+hz(sd+i+40)*.7),.9+hz(sd+i)*.9,'#6b675d');
+ return s}
+function waveP(x0,x1,y,a){var d='M'+x0+' '+y,x;for(x=x0;x<x1;x+=50)d+='Q'+(x+12)+' '+(y-a)+' '+(x+25)+' '+y+'T'+(x+50)+' '+y;return d}
 var A2=[
  {lab:'Exemple : eau de pluie et roche calcaire',iv:'le type d’eau : pluie (acide) ou robinet, 8 jours.',dv:'les trous de dissolution sur le calcaire.',res:'Seul le bloc arrosé d’eau de pluie a des trous.',cl:['L’eau de pluie, légèrement acide, dissout le calcaire :','elle forme des conduits puis des grottes.'],
   dr:function(e){var s=T(110,60,'Eau de pluie',{s:14,b:1,f:BL})+T(270,60,'Eau du robinet',{s:14,b:1,f:BL}),i;
@@ -2077,8 +2086,9 @@ var A2=[
    return s+T(110,236,e>=2?'trous de dissolution':'bloc de calcaire',{s:13,c:'ts'})+T(270,236,e>=2?'surface intacte':'bloc de calcaire',{s:13,c:'ts'})}},
  {lab:'Binôme : le vent et les rochers champignons',iv:'la vitesse du vent (8 à 24 m/s), soufflerie avec sable.',dv:'l’érosion éolienne (masse de roche usée).',res:'Plus le vent est rapide, plus l’érosion augmente, surtout à la base.',cl:['Le sable, près du sol, use la base de la roche :','il se forme un rocher en champignon.'],
   dr:function(e){var s='',i;for(i=0;i<3;i++)s+=arw(30,100+i*30,96,100+i*30,BL,2.5);s+=T(62,76,'vent + sable',{s:13,b:1,f:BL});
-   if(e>=2)s+=P('M170 214L196 214L204 150Q150 148 150 118Q165 92 210 92Q262 92 270 120Q262 150 218 150L222 214L290 214',GRIS,0,'none')+P('M170 214L192 214L202 156Q140 150 140 120Q155 88 215 88Q285 88 292 122Q285 156 224 156L234 214L262 214Z','#77736c',2,'#b9b6ac');
-   else s+=P('M150 214L150 100Q150 92 158 92L262 92Q270 92 270 100L270 214Z','#77736c',2,'#b9b6ac');
+   s+=P('M20 214L330 214L330 226L20 226Z','none',0,'url(#snd)');
+   if(e>=2)s+=P('M170 214L192 214L202 156Q140 150 140 120Q155 88 215 88Q285 88 292 122Q285 156 224 156L234 214L262 214Z','#5f5b52',2,'url(#rkg)')+PA('M150 112Q215 100 280 114','#8d887b',1)+PA('M146 128Q215 118 288 130','#8d887b',1)+PA('M176 180L230 178','#8d887b',1)+P('M160 100Q200 88 250 92L220 100Z','none',0,'rgba(255,255,255,.35)');
+   else s+=P('M150 214L150 100Q150 92 158 92L262 92Q270 92 270 100L270 214Z','#5f5b52',2,'url(#rkg)')+PA('M152 130L268 130','#8d887b',1)+PA('M152 165L268 165','#8d887b',1)+PA('M152 190L268 190','#8d887b',1);
    for(i=0;i<7;i++)s+=C(120+hz(i)*60,190+hz(i+9)*22,2.5,'#c9a227');
    return s+L(110,214,330,214,GRIS,3)+T(220,240,e>=2?'rocher champignon':'roche avant l’érosion',{s:13,c:'ts'})}},
  {lab:'Seul : le gel et le dégel des roches',iv:'le gel et dégel (10 fois) ; l’autre lot est témoin.',dv:'la fissuration et les fragments produits.',res:'Le lot témoin reste intact ; l’autre est fissuré.',cl:['L’eau gèle dans les fissures et augmente de volume : la roche éclate.','Les fragments s’accumulent au pied de la montagne.'],
@@ -2088,9 +2098,15 @@ var A2=[
     else s+=rock(x+8,168,34,40)+rock(x+56,172,34,36)});
    return s+T(110,246,'roches intactes',{s:13,c:'ts'})+T(270,246,e>=2?'roches fissurées':'roches',{s:13,c:'ts'})}},
  {lab:'Variante : les vagues et la falaise',iv:'galets et sable dans les vagues, ou eau seule.',dv:'le creusement de la base de la falaise.',res:'La vague chargée de galets creuse plus vite.',cl:['Les vagues chargées frappent la base de la falaise :','elle se creuse, s’effondre et recule.'],
-  dr:function(e){var s=R(20,170,150,60,'rgba(55,138,221,.35)','none',0,0),i;
-   s+=PA('M20 170Q45 150 70 170T120 170T170 170',EAU,3);for(i=0;i<5;i++)s+=C(60+i*20,196+(i%2)*8,5,'#9a9485','#6b675d');
-   s+=P(e>=2?'M170 60L300 60L300 230L170 230L170 188Q196 178 196 168L170 150Z':'M170 60L300 60L300 230L170 230Z','#77736c',2,'#c8c5bb');
+  dr:function(e){var s=P(waveP(20,170,168,8)+'L170 232L20 232Z','none',0,'url(#wtr)'),i;
+   s+=PA(waveP(20,170,184,6),'rgba(255,255,255,.45)',1.4)+PA(waveP(30,170,202,5),'rgba(255,255,255,.3)',1.2)+PA(waveP(20,170,168,8),'#e9f6fd',2.4);
+   [[44,160],[94,160],[144,160]].forEach(function(p){s+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="14" ry="4" style="fill:#fff;opacity:.85"/>'});
+   for(i=0;i<5;i++)s+=P('M'+(52+i*20)+' '+(206+(i%2)*8)+'a6 4.5 0 1 1 .1 0Z','#5f5b52',1,'url(#rkg)');
+   s+=P(e>=2?'M170 62L300 62L300 232L170 232L170 192Q198 182 198 170L170 150Z':'M170 62L300 62L300 232L170 232Z','#6b6350',2,'url(#clf)');
+   s+=P('M170 62L300 62L300 72Q270 78 235 72Q200 78 170 72Z','#4C7A18',1,'#78a83c');
+   [96,128,160,192].forEach(function(y,k){s+=PA('M170 '+y+'Q215 '+(y+(k%2?5:-5))+' 300 '+y,'#9b8f6c',1.2)});
+   s+=PA('M215 72L222 110M262 80L256 130','#8a7e5c',1);
+   if(e>=2){s+=P('M170 192Q198 182 198 170L170 150L170 192Z','none',0,'rgba(60,50,30,.35)');s+=rock(206,212,24,18)+rock(232,218,18,13)}
    return s+arw(90,140,160,150,BL,2.5)+T(100,128,'vague + galets',{s:13,b:1,f:BL})+T(236,252,e>=2?'base creusée':'falaise',{s:13,c:'ts'})}}];
 svtTask({id:'s7t2',ch:7,n:2,page:157,title:'Changements des paysages : facteurs géodynamiques externes',
  desc:'L’eau, le vent, le gel et les vagues usent les roches (érosion) : leur action modèle les paysages.',
@@ -2102,7 +2118,7 @@ svtTask({id:'s7t2',ch:7,n:2,page:157,title:'Changements des paysages : facteurs 
  rep:'Binôme : variable indépendante = vitesse du vent ; dépendante = érosion ; le sable, près du sol, use surtout la base.\nSeul : variable indépendante = gel-dégel ; dépendante = fissuration ; l’eau gèle, augmente de volume et fait éclater la roche.',
  ret:['Les agents d’érosion externes sont surtout l’eau (pluie, vagues, glace) et le vent.','Un protocole précise la variable que l’on fait varier et celle que l’on observe.'],
  draw:function(c,e){
-  var s=c.dr(e),p=pn(385,52,[['Variable indépendante :',BL,1]],30,13).svg;
+  var s=D2+c.dr(e),p=pn(385,52,[['Variable indépendante :',BL,1]],30,13).svg;
   if(e>=1)p=pn(385,52,[['Variable indépendante',BL,1],[c.iv,null,0]],31,13,19).svg+pn(385,160,[['Variable dépendante',OR,1],[c.dv,null,0]],31,13,19).svg;
   if(e>=2){var rs=wr('Résultat : '+c.res,76);p+=rs.map(function(l,i){return T(20,274+i*20,l,{a:'start',s:14,b:1,f:GN})}).join('')}
   if(e>=3){var cs=wr('Conclusion : '+c.cl.join(' '),88);p+=cs.map(function(l,i){return T(20,320+i*19,l,{a:'start',s:13,b:1,f:BL})}).join('')}
