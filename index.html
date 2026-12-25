@@ -307,7 +307,16 @@ html.pres #proj.xf #pdesc{font-size:clamp(16px,1.45vw,21px)!important;line-heigh
 html[data-theme="dark"] #smenu{background:#262624;color:#eceae3;border-color:#45443f}
 #prnav>button:not(.on){display:none!important}
 #prnav>button.on::after{content:" ▾"}
-#bmat,#matbox{display:none!important}#sim svg rect[rx]{filter:drop-shadow(0 1.5px 1.8px rgba(25,35,60,.18))}#sim svg path[stroke-linecap],#sim svg polyline{stroke-linejoin:round}#sim svg text{text-rendering:geometricPrecision}</style>
+#bmat,#matbox{display:none!important}#sim svg rect[rx]{filter:drop-shadow(0 1.5px 1.8px rgba(25,35,60,.18))}#sim svg path[stroke-linecap],#sim svg polyline{stroke-linejoin:round}#sim svg text{text-rendering:geometricPrecision}
+/* === Mode tableau : finition pro === */
+html.tab #sim{background-color:#fbfaf6;background-image:linear-gradient(rgba(120,125,140,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,125,140,.07) 1px,transparent 1px);background-size:32px 32px;border:1px solid rgba(60,70,95,.22);border-radius:16px;box-shadow:0 10px 30px -18px rgba(20,30,60,.45),inset 0 0 0 1px rgba(255,255,255,.7)}
+html.tab svg text:not([style*="fill:#"]){stroke-width:1.6px;stroke-opacity:.55}
+html.tab #sim svg text{letter-spacing:.1px}
+html.tab #pdesc{background:linear-gradient(180deg,var(--bg) 82%,rgba(255,255,255,0));border-left:5px solid #1f5fa8;border-radius:0 10px 10px 0;line-height:1.42;color:#1d2433;font-weight:500}
+html.tab .card{border-radius:14px;border:1px solid rgba(60,70,95,.18);box-shadow:0 6px 20px -14px rgba(20,30,60,.4)}
+html.tab .pgrid{gap:16px;padding:12px 16px}
+html.tab #sim svg rect[rx]{filter:drop-shadow(0 2px 2.5px rgba(25,35,60,.2))}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -574,11 +583,11 @@ function gaxes(x,y,w,h,xs,ys,xlabs){var s='',v,k=0,X=function(v){return x+(v-xs[
 /* ============ 101 · Palier 1 ============ */
 /* r1t1 */
 var V1=[
- {lab:'Exemple : productivité des céréales',ti:'Productivité des céréales selon la pluie',A:'La quantité de pluie',B:'La productivité des céréales',typ:'mesurable',why:'on la mesure avec un outil de mesure (q/ha).'},
- {lab:'Binôme : taille d’une plante',ti:'Taille d’une plante selon les arrosages',A:'Le nombre d’arrosages par jour',B:'La taille de la plante',typ:'mesurable',why:'on la mesure avec une règle (cm).'},
- {lab:'Seul : couleur des oranges',ti:'Couleur des oranges selon la saison',A:'La saison (le mois)',B:'La couleur des oranges',typ:'observable',why:'on l’observe sans outil de mesure (vert, jaune, orange).'},
- {lab:'Variante : mouches et température',ti:'Activité des mouches selon la température',A:'La température',B:'Le nombre de mouches actives',typ:'mesurable',why:'on le compte : c’est une valeur chiffrée.'},
- {lab:'Variante : cœur et effort',ti:'Rythme du cœur selon l’effort',A:'L’effort physique',B:'La fréquence cardiaque',typ:'mesurable',why:'on la mesure (battements par minute).'}];
+ {lab:'Exemple : productivité des céréales',ti:'Productivité des céréales selon la pluie',A:'La quantité de pluie',B:'La productivité des céréales',typ:'mesurable',why:'on la mesure (q/ha).'},
+ {lab:'Binôme : taille d’une plante',ti:'Taille d’une plante selon les arrosages',A:'Le nombre d’arrosages par jour',B:'La taille de la plante',typ:'mesurable',why:'on la mesure (cm).'},
+ {lab:'Seul : couleur des oranges',ti:'Couleur des oranges selon la saison',A:'La saison (le mois)',B:'La couleur des oranges',typ:'observable',why:'on l’observe, sans la mesurer.'},
+ {lab:'Variante : mouches et température',ti:'Activité des mouches selon la température',A:'La température',B:'Le nombre de mouches actives',typ:'mesurable',why:'on la compte (valeur chiffrée).'},
+ {lab:'Variante : cœur et effort',ti:'Rythme du cœur selon l’effort',A:'L’effort physique',B:'La fréquence cardiaque',typ:'mesurable',why:'on la mesure (battements/min).'}];
 svtTask({id:'r1t1',ch:101,n:1,page:5,title:'Identifier la variable dépendante et la variable indépendante',
  desc:'Dans une étude, la variable indépendante est la cause que l’on fait varier ; la variable dépendante est l’effet que l’on mesure ou observe.',
  list:V1,lab:function(c){return c.lab},
@@ -629,10 +638,10 @@ svtTask({id:'r1t2',ch:101,n:2,page:8,title:'Lire un tableau simple',
 
 /* r1t3 : construire un tableau simple */
 var V3=[
- {lab:'Exemple : tubercules de pomme de terre',nm:'Document : nombre de tubercules dans une plantule de pomme de terre',xs:'Âge de la plantule (jours)',ys:'Nombre de tubercules',xu:'j',xp:'l’âge de la plantule',yp:'le nombre de tubercules',X:[1,5,10,20,30],Y:[1,1,6,9,11]},
- {lab:'Binôme : germination de lentilles',nm:'Document : longueur de la plantule de lentille chaque jour',xs:'Âge de la plantule (jours)',ys:'Longueur plantule (cm)',xu:'j',xp:'l’âge de la plantule',yp:'la longueur de la plantule',X:[1,2,3,4,5,6,7],Y:[0.5,1,2,3,4.5,6,7]},
- {lab:'Seul : mouches actives',nm:'Document : mouches actives à différentes températures',xs:'Température (°C)',ys:'Nombre de mouches actives',xu:'°C',xp:'la température',yp:'le nombre de mouches actives',X:[0,5,10,15,20,25],Y:[0,1,3,6,8,9]},
- {lab:'Variante : plantules et engrais',nm:'Document : plantules germées selon la quantité d’engrais',xs:'Engrais (mg/j)',ys:'Plantules germées',xu:'mg/j',xp:'la quantité d’engrais',yp:'le nombre de plantules germées',X:[0,2,4,8,10,15],Y:[3,5,8,12,14,13]}];
+ {lab:'Exemple : tubercules de pomme de terre',nm:'Tubercules d’une plantule de pomme de terre',xs:'Âge de la plantule (jours)',ys:'Nombre de tubercules',xu:'j',xp:'l’âge de la plantule',yp:'le nombre de tubercules',X:[1,5,10,20,30],Y:[1,1,6,9,11]},
+ {lab:'Binôme : germination de lentilles',nm:'Longueur de la plantule de lentille par jour',xs:'Âge de la plantule (jours)',ys:'Longueur plantule (cm)',xu:'j',xp:'l’âge de la plantule',yp:'la longueur de la plantule',X:[1,2,3,4,5,6,7],Y:[0.5,1,2,3,4.5,6,7]},
+ {lab:'Seul : mouches actives',nm:'Mouches actives selon la température',xs:'Température (°C)',ys:'Nombre de mouches actives',xu:'°C',xp:'la température',yp:'le nombre de mouches actives',X:[0,5,10,15,20,25],Y:[0,1,3,6,8,9]},
+ {lab:'Variante : plantules et engrais',nm:'Plantules germées selon l’engrais',xs:'Engrais (mg/j)',ys:'Plantules germées',xu:'mg/j',xp:'la quantité d’engrais',yp:'le nombre de plantules germées',X:[0,2,4,8,10,15],Y:[3,5,8,12,14,13]}];
 svtTask({id:'r1t3',ch:101,n:3,page:11,title:'Construire un tableau simple',
  desc:'Pour construire un tableau simple : je repère les deux variables, je compte les lignes (2) et les colonnes (nombre de mesures + 1), je reporte les valeurs, puis je donne un titre.',
  list:V3,lab:function(c){return c.lab},
@@ -647,10 +656,10 @@ svtTask({id:'r1t3',ch:101,n:3,page:11,title:'Construire un tableau simple',
   for(j=0;j<n;j++)cw.push(cwv);
   s=T(340,26,c.nm,{s:14,c:'ts'});
   for(i=0;i<n;i++){s+=R(cx0+i*90,38,84,52,'var(--bn)',GRIS,8,1.5)+T(cx0+i*90+42,60,nf(c.X[i])+' '+c.xu,{s:13,b:1,f:BL})+T(cx0+i*90+42,80,nf(c.Y[i]),{s:13,b:1,f:OR})}
-  s+=rev(e,[[1,120,'Variable indépendante : '+c.xs,BL,15],[1,144,'Variable dépendante : '+c.ys,OR,15],[1,168,'Colonnes : '+n+' + 1 = '+(n+1)+'   ·   Lignes : 2 (une par variable)','var(--tp)',15]]);
+  s+=rev(e,[[1,120,'Variable indépendante : '+c.xs,BL,15],[1,144,'Variable dépendante : '+c.ys,OR,15],[1,168,'Colonnes : '+n+' + 1 = '+(n+1)+' · Lignes : 2','var(--tp)',15]]);
   if(e>=2)s+=tabl(x0,184,cw,34,[[c.xs].concat(c.X.map(nf)),[c.ys].concat(c.Y.map(nf))],{b0:1});
   s+=rev(e,[[3,278,'Titre : Variation de '+c.yp+' en fonction de '+c.xp,VERT,15]]);
-  if(e>=3)s+=T(340,306,'Modèle : Variation de (variable dépendante) en fonction de (variable indépendante)',{s:13,c:'ts'});
+  if(e>=3)s+=T(340,306,'Variation de (dépendante) en fonction de (indépendante)',{s:13,c:'ts'});
   return s}});
 
 /* ============ 102 · Graphiques ============ */
@@ -677,13 +686,13 @@ function gdraw(c,e,multi){
  else s+=courbe(ax,c.pts,ROUGE,3,true);
  if(e===2||e===3&&!multi)c.rd.forEach(function(r){if(e===3&&r!==c.a&&r!==c.b)return;var px=ax.X(r),py=ax.Y(intp(c.pts,r)),col=e===3?ROUGE:VERT;s+=L(px,py,px,gy+gh,col,1.8,'5 4')+L(gx,py,px,py,col,1.8,'5 4')+C(px,py,5,col)});
  s+=T(340,336,c.ti,{s:13,c:'ts'});
- if(e===0)pn=pan(430,62,[['Je lis le titre du graphique, puis les deux axes.',null,1],['Titre : de quoi dépend quoi ?']],28);
+ if(e===0)pn=pan(430,62,[['Je lis le titre et les axes.',null,1],['Titre : de quoi dépend quoi ?']],28);
  if(e===1)pn=pan(430,62,[['Axe horizontal : variable indépendante',BL,1],[c.xn+(c.xu?' ('+c.xu+')':''),BL],['Axe vertical : variable dépendante',OR,1],[c.yn+' ('+c.yu+')',OR]],28);
  if(e===2){items=[['Je relève des valeurs :',null,1]];c.rd.forEach(function(r){items.push([ux(c,r)+' → '+nf(intp(c.pts,r))+' '+c.yu,VERT,1])});pn=pan(430,62,items,28)}
  if(e===3){
   if(multi){items=[['Il y a '+(c.pts.length-1)+' segments :',null,1]];for(i=0;i<c.pts.length-1;i++)items.push([segT(c,c.pts[i][0],c.pts[i+1][0]),SC[i%4],1]);pn=pan(430,62,items,31)}
   else{var ya=intp(c.pts,c.a),yb=intp(c.pts,c.b),d=yb-ya;
-   items=[['Je décris :',null,1],[segT(c,c.pts[0][0],c.pts[c.pts.length-1][0]),null],['Variation de '+(c.cat?lbx(c,c.a).toLowerCase():lbx(c,c.a))+' à '+(c.cat?ux(c,c.b).toLowerCase():ux(c,c.b))+' :',ROUGE,1],[d>=0?nf(yb)+' − '+nf(ya)+' = '+nf(d)+' '+c.yu:nf(ya)+' − '+nf(yb)+' = '+nf(-d)+' '+c.yu,ROUGE,1],[cap(c.yp)+' a '+(d>=0?'augmenté':'diminué')+' de '+nf(Math.abs(d))+'\u00a0'+c.yu+'.',null]];
+   items=[[segT(c,c.pts[0][0],c.pts[c.pts.length-1][0]),null],['Variation de '+(c.cat?lbx(c,c.a).toLowerCase():lbx(c,c.a))+' à '+(c.cat?ux(c,c.b).toLowerCase():ux(c,c.b))+' :',ROUGE,1],[d>=0?nf(yb)+' − '+nf(ya)+' = '+nf(d)+' '+c.yu:nf(ya)+' − '+nf(yb)+' = '+nf(-d)+' '+c.yu,ROUGE,1],[cap(c.yp)+' a '+(d>=0?'augmenté':'diminué')+' de '+nf(Math.abs(d))+'\u00a0'+c.yu+'.',null]];
    pn=pan(430,62,items,30)}}
  return s+(pn?pn.svg:'')}
 svtTask({id:'r2t1',ch:102,n:1,page:21,title:'Lire un graphique en courbe simple',
@@ -818,7 +827,7 @@ function c1draw(c,e){
  wrap(c.yl,42).forEach(function(l,j,A){s+=T(gx-4,gy-10-(A.length-1-j)*20,l,{a:'start',s:13,b:1,f:yc})});
  s+=courbe(ax,c.pts,ROUGE,3,true);
  s+=pic(c.k)+T(535,152,c.doc1,{s:13,c:'ts'});
- if(e===0)s+=T(340,300,c.doc2,{s:13,c:'ts'})+T(340,324,'Doc. 1 (photo) et Doc. 2 (graphique) : j’observe, je lis les axes.',{s:14});
+ if(e===0)s+=T(340,300,c.doc2,{s:13,c:'ts'})+T(340,324,'J’observe la photo et je lis les axes.',{s:14});
  if(e===1||e===2){pn=pan(396,178,[['Facteur : '+c.fac,BL,1],['Réaction : '+c.rea,OR,1]],37);s+=pn.svg}
  if(e===3){pn=pan(396,178,[['Rôle : '+c.rolep,VERT,1]].concat(c.maint?[['Maintenir : '+c.maint,null,1]]:[]),37);s+=pn.svg}
  if(e===1)s+=T(30,290,'Quand le facteur …, la réaction …, ce qui permet …, pour maintenir … .',{a:'start',s:14,c:'ts'});
@@ -826,32 +835,32 @@ function c1draw(c,e){
   if(e>=3)s+=phr(ph.y,'Cette réaction physiologique permet «'+c.subj+'» de s’adapter «'+c.adapt+'».',90).svg}
  return s}
 var CA=[
- {lab:'Exemple (animal) : cheval et chaleur',k:'cheval',doc1:'Doc. 1 : cheval qui transpire',doc2:'Doc. 2 : quantité de sueur selon la température extérieure',fac:'la chaleur (température extérieure en hausse)',rea:'augmentation de la quantité de sueur',
-  q1:'la température extérieure',v1:'augmente',r1:'la quantité de sueur',v2:'augmente',role:'de diminuer l’excès de chaleur',rolep:'diminuer l’excès de chaleur (élimination de la chaleur du corps)',maint:'une température corporelle stable à 38 °C',subj:'au cheval',adapt:'aux fortes chaleurs',
+ {lab:'Exemple (animal) : cheval et chaleur',k:'cheval',doc1:'Doc. 1 : cheval qui transpire',doc2:'Doc. 2 : sueur selon la température',fac:'la chaleur',rea:'plus de sueur',
+  q1:'la température extérieure',v1:'augmente',r1:'la quantité de sueur',v2:'augmente',role:'de diminuer l’excès de chaleur',rolep:'diminuer l’excès de chaleur',maint:'une température stable (38 °C)',subj:'au cheval',adapt:'aux fortes chaleurs',
   xs:[15,45,5],ys:[0,2000,500],xl:'Température extérieure (°C)',yl:'Quantité de sueur (mL/h)',pts:[[15,50],[20,100],[25,250],[30,600],[35,1100],[40,1600],[45,1950]]},
- {lab:'Binôme (animal) : chien et froid',k:'chien',doc1:'Doc. 1 : frissons chez le chien',doc2:'Doc. 2 : intensité des frissons selon la température extérieure',fac:'le froid (température extérieure en baisse)',rea:'augmentation de l’intensité des frissons',
-  q1:'la température extérieure',v1:'diminue',r1:'l’intensité des frissons',v2:'augmente',role:'de produire de la chaleur',rolep:'produire de la chaleur',maint:'une température corporelle stable autour de 38 °C',subj:'au chien',adapt:'au froid',
+ {lab:'Binôme (animal) : chien et froid',k:'chien',doc1:'Doc. 1 : frissons chez le chien',doc2:'Doc. 2 : frissons selon la température',fac:'le froid',rea:'frissons plus intenses',
+  q1:'la température extérieure',v1:'diminue',r1:'l’intensité des frissons',v2:'augmente',role:'de produire de la chaleur',rolep:'produire de la chaleur',maint:'une température stable (38 °C)',subj:'au chien',adapt:'au froid',
   xs:[-5,20,5],ys:[0,90,10],xl:'Température extérieure (°C)',yl:'Intensité des frissons (contractions/min)',pts:[[-5,85],[0,70],[5,50],[10,30],[15,12],[20,0]]},
- {lab:'Seul (animal) : ours brun et jeûne',k:'ours',doc1:'Doc. 1 : ours brun en hibernation',doc2:'Doc. 2 : réserves libérées selon la durée du jeûne',fac:'le manque de nourriture (durée du jeûne)',rea:'augmentation de la libération des réserves énergétiques',
-  q1:'la durée du jeûne',v1:'augmente',r1:'la libération des réserves énergétiques',v2:'augmente',role:'de fournir l’énergie nécessaire au corps',rolep:'fournir l’énergie nécessaire au corps',maint:'une glycémie stable autour de 1 g/L',subj:'à l’ours brun',adapt:'au manque de nourriture',
+ {lab:'Seul (animal) : ours brun et jeûne',k:'ours',doc1:'Doc. 1 : ours brun en hibernation',doc2:'Doc. 2 : réserves libérées selon le jeûne',fac:'le manque de nourriture',rea:'libération accrue des réserves',
+  q1:'la durée du jeûne',v1:'augmente',r1:'la libération des réserves',v2:'augmente',role:'de fournir l’énergie nécessaire au corps',rolep:'fournir l’énergie nécessaire au corps',maint:'une glycémie stable (1 g/L)',subj:'à l’ours brun',adapt:'au manque de nourriture',
   xs:[0,30,6],ys:[0,500,100],xl:'Durée du jeûne (h)',yl:'Réserves énergétiques libérées (g)',pts:[[0,0],[6,90],[12,200],[18,310],[24,400],[30,480]]},
- {lab:'Variante (animal) : chameau et manque d’eau',k:'chameau',doc1:'Doc. 1 : chameau en milieu aride',doc2:'Doc. 2 : quantité d’urine selon la durée de manque d’eau',fac:'le manque d’eau (durée de privation)',rea:'diminution de la quantité d’urine',
-  q1:'la durée du manque d’eau',v1:'augmente',r1:'la quantité d’urine',v2:'diminue',role:'d’économiser l’eau',rolep:'économiser l’eau du corps',maint:'une quantité d’eau relativement stable dans l’organisme',subj:'au chameau',adapt:'au manque d’eau',
+ {lab:'Variante (animal) : chameau et manque d’eau',k:'chameau',doc1:'Doc. 1 : chameau en milieu aride',doc2:'Doc. 2 : urine selon le manque d’eau',fac:'le manque d’eau',rea:'moins d’urine',
+  q1:'la durée du manque d’eau',v1:'augmente',r1:'la quantité d’urine',v2:'diminue',role:'d’économiser l’eau',rolep:'économiser l’eau',maint:'une quantité d’eau stable',subj:'au chameau',adapt:'au manque d’eau',
   xs:[0,60,12],ys:[0,140,20],xl:'Durée de manque d’eau (h)',yl:'Quantité d’urine produite (mL/h)',pts:[[0,120],[12,100],[24,70],[36,45],[48,30],[60,20]]}];
 var CP=[
- {lab:'Exemple (végétal) : tomate et sécheresse',k:'tomate',doc1:'Doc. 1 : tomate flétrie · stomate fermé',doc2:'Doc. 2 : fermeture des stomates selon l’humidité du sol',fac:'l’humidité du sol (quantité d’eau)',rea:'fermeture progressive des stomates',
+ {lab:'Exemple (végétal) : tomate et sécheresse',k:'tomate',doc1:'Doc. 1 : tomate flétrie · stomate fermé',doc2:'Doc. 2 : stomates selon l’humidité du sol',fac:'l’humidité du sol',rea:'fermeture des stomates',
   q1:'l’humidité du sol',v1:'diminue',r1:'les stomates',v2:'se ferment progressivement',role:'de limiter la perte d’eau',rolep:'limiter la perte d’eau',maint:'un équilibre hydrique',subj:'à la plante',adapt:'au stress hydrique',
   xs:[0,90,10],ys:[0,100,10],xl:'Humidité du sol (%)',yl:'Fermeture des stomates (%)',pts:[[0,100],[10,95],[20,80],[30,60],[40,40],[50,25],[60,12],[70,5],[80,2],[90,0]]},
- {lab:'Binôme (végétal) : élodée et lumière',k:'elodee',doc1:'Doc. 1 : chloroplastes d’élodée',doc2:'Doc. 2 : chloroplastes contre la paroi éclairée selon l’éclairement',fac:'l’intensité lumineuse',rea:'déplacement des chloroplastes dans les cellules',
-  q1:'l’intensité lumineuse',v1:'augmente',r1:'les chloroplastes',v2:'quittent la paroi éclairée pour se placer sur les côtés des cellules',role:'de protéger la plante de l’excès de lumière',rolep:'optimiser la capture de lumière (faible éclairement) ou protéger la plante (forte lumière)',maint:'',subj:'à la plante',adapt:'aux variations de lumière',
+ {lab:'Binôme (végétal) : élodée et lumière',k:'elodee',doc1:'Doc. 1 : chloroplastes d’élodée',doc2:'Doc. 2 : chloroplastes selon l’éclairement',fac:'l’intensité lumineuse',rea:'déplacement des chloroplastes',
+  q1:'l’intensité lumineuse',v1:'augmente',r1:'les chloroplastes',v2:'se placent sur les côtés des cellules',role:'de protéger la plante de l’excès de lumière',rolep:'capter la lumière (faible) ou protéger la plante (forte)',maint:'',subj:'à la plante',adapt:'aux variations de lumière',
   xs:[300,1000,100],ys:[0,100,20],xl:'Intensité lumineuse (lux)',yl:'Chloroplastes regroupés contre la paroi éclairée (%)',pts:[[300,90],[400,85],[500,75],[600,55],[700,35],[800,20],[900,12],[1000,8]]},
- {lab:'Seul (végétal) : haricot et lumière',k:'haricot',doc1:'Doc. 1 : plante de haricot',doc2:'Doc. 2 : orientation de la tige selon la durée d’exposition',fac:'l’ensoleillement (durée d’exposition à la lumière)',rea:'orientation de la tige vers la lumière',
-  q1:'la durée d’exposition à la lumière',v1:'augmente',r1:'la tige de haricot',v2:'s’oriente de plus en plus vers la lumière',role:'de recevoir plus de lumière',rolep:'recevoir plus de lumière',maint:'une quantité suffisante de lumière',subj:'à la plante',adapt:'à l’ensoleillement',
+ {lab:'Seul (végétal) : haricot et lumière',k:'haricot',doc1:'Doc. 1 : plante de haricot',doc2:'Doc. 2 : orientation de la tige',fac:'l’ensoleillement',rea:'tige orientée vers la lumière',
+  q1:'la durée d’exposition à la lumière',v1:'augmente',r1:'la tige de haricot',v2:'s’oriente vers la lumière',role:'de recevoir plus de lumière',rolep:'recevoir plus de lumière',maint:'une quantité suffisante de lumière',subj:'à la plante',adapt:'à l’ensoleillement',
   xs:[0,10,2],ys:[0,100,20],xl:'Durée d’exposition à la lumière (h/jour)',yl:'Orientation de la tige vers la lumière (°)',pts:[[0,0],[2,25],[4,50],[6,70],[8,85],[10,90]]},
- {lab:'Variante (végétal) : tournesol et soleil',k:'tournesol',doc1:'Doc. 1 : capitule de tournesol',doc2:'Doc. 2 : orientation de la tête selon l’heure de la journée',fac:'l’ensoleillement (position du soleil)',rea:'orientation du capitule vers la lumière',
-  q1:'la position du soleil',v1:'change (de l’est vers l’ouest)',r1:'le capitule',v2:'s’oriente progressivement, en suivant le soleil',role:'de recevoir le maximum de lumière pour la photosynthèse',rolep:'recevoir le maximum de lumière pour la photosynthèse',maint:'',subj:'au tournesol',adapt:'à l’ensoleillement',
+ {lab:'Variante (végétal) : tournesol et soleil',k:'tournesol',doc1:'Doc. 1 : capitule de tournesol',doc2:'Doc. 2 : orientation selon l’heure',fac:'la position du soleil',rea:'capitule orienté vers la lumière',
+  q1:'la position du soleil',v1:'change (de l’est vers l’ouest)',r1:'le capitule',v2:'suit le soleil',role:'de recevoir un maximum de lumière',rolep:'recevoir un maximum de lumière',maint:'',subj:'au tournesol',adapt:'à l’ensoleillement',
   xs:[6,18,3],ys:[0,180,20],xl:'Heure de la journée (h)',yl:'Orientation de la tête de la plante (°)',pts:[[6,30],[9,60],[12,90],[15,120],[18,150]]},
- {lab:'Variante (végétal) : maïs et privation d’eau',k:'mais',doc1:'Doc. 1 : feuilles de maïs (étalée / enroulée)',doc2:'Doc. 2 : indice d’enroulement selon la durée de privation d’eau',fac:'le manque d’eau (durée de privation)',rea:'enroulement des feuilles',
+ {lab:'Variante (végétal) : maïs et privation d’eau',k:'mais',doc1:'Doc. 1 : feuilles de maïs (étalée / enroulée)',doc2:'Doc. 2 : enroulement selon la privation d’eau',fac:'le manque d’eau',rea:'enroulement des feuilles',
   q1:'la durée de privation d’eau',v1:'augmente',r1:'l’indice d’enroulement des feuilles',v2:'augmente',role:'de réduire la surface d’évaporation',rolep:'réduire la surface d’évaporation',maint:'l’équilibre hydrique de la plante',subj:'au maïs',adapt:'à la sécheresse',
   xs:[0,8,2],ys:[1,5,1],xl:'Durée de privation d’eau (jours)',yl:'Indice d’enroulement foliaire',pts:[[0,1],[2,2],[4,3.5],[6,4.5],[8,5]]}];
 svtTask({id:'s1t1',ch:1,n:1,page:8,title:'Justifier la réaction physiologique d’un animal face à un facteur du milieu',
@@ -919,7 +928,7 @@ function tag(e,n,px,py,tx,ty,name,anc,given){var a=anc||(tx<px?'end':tx>px?'star
  var s=L(px,py,tx,ty-4,'var(--ta)',1.4)+C(px,py,3.2,'var(--ta)');
  if(sh)return s+T(tx+(a==='end'?-3:a==='start'?3:0),ty+3,name,{a:a,s:14,b:1,f:BL});
  return s+C(tx,ty-4,11,'var(--bg)','var(--ta)',2)+T(tx,ty+1,String(n),{s:13,b:1,f:BL})}
-var FN={testicule:'Produit les spermatozoïdes (gamètes mâles).',ovaire:'Produit les ovules (gamètes femelles).',spermiducte:'Conduit les spermatozoïdes vers l’urètre.',urètre:'Conduit le sperme vers l’extérieur du corps.',pénis:'Dépose les spermatozoïdes dans le vagin de la femelle.',oviducte:'Conduit l’ovule de l’ovaire vers l’utérus.',utérus:'Assure le développement de l’embryon.',spB:'Conduit les spermatozoïdes vers le cloaque.',ovB:'Conduit l’ovule puis l’œuf jusqu’au cloaque.',clM:'Évacue les spermatozoïdes dans le cloaque de la femelle.',clF:'Reçoit les spermatozoïdes et libère les œufs dans le milieu extérieur.'};
+var FN={testicule:'Produit les spermatozoïdes (gamètes mâles).',ovaire:'Produit les ovules (gamètes femelles).',spermiducte:'Conduit les spermatozoïdes vers l’urètre.',urètre:'Conduit le sperme vers l’extérieur du corps.',pénis:'Dépose les spermatozoïdes dans le vagin.',oviducte:'Conduit l’ovule de l’ovaire vers l’utérus.',utérus:'Assure le développement de l’embryon.',spB:'Conduit les spermatozoïdes vers le cloaque.',ovB:'Conduit l’ovule puis l’œuf jusqu’au cloaque.',clM:'Transmet les spermatozoïdes au cloaque femelle.',clF:'Reçoit les spermatozoïdes, libère les œufs.'};
 
 /* ============ Chapitre 2 · Tâche 3 : organes reproducteurs des animaux ============ */
 function mamM(ox,oy,e){var s='<g transform="translate('+ox+','+oy+')">';
@@ -958,8 +967,8 @@ function anDraw(c,e){var s='';
  if(e<=1){s=T(180,28,'Doc. 1 : appareil génital du '+c.m,{s:14,b:1})+T(510,28,'Doc. 2 : appareil génital de la '+c.f,{s:14,b:1});
   s+=(c.t==='m'?mamM(30,48,e)+mamF(360,48,e):birdM(30,48,e)+birdF(360,48,e));
   if(e===0)s+=T(340,346,'Identifiez les organes numérotés sur chaque document.',{s:14,c:'ts'});
-  else s+=T(340,346,'Les organes sont identifiés : mâle à gauche, femelle à droite.',{s:14,c:'ts'});return s}
- if(e===2){s=T(340,34,'Les organes des documents 1 et 2, classés par rôle',{s:15,b:1})+tabl(40,52,[200,200,200],48,[['','Mâle','Femelle'],['Gonades',c.gon[0],c.gon[1]],['Conduits',c.cond[0],c.cond[1]],['Organes d’accouplement',c.acc[0],c.acc[1]]],{s:15,b0:1});
+  else s+=T(340,346,'Organes identifiés : mâle à gauche, femelle à droite.',{s:14,c:'ts'});return s}
+ if(e===2){s=T(340,34,'Organes classés par rôle',{s:15,b:1})+tabl(40,52,[200,200,200],48,[['','Mâle','Femelle'],['Gonades',c.gon[0],c.gon[1]],['Conduits',c.cond[0],c.cond[1]],['Organes d’accouplement',c.acc[0],c.acc[1]]],{s:15,b0:1});
   return s+T(340,282,'Gonades : produisent les gamètes ; conduits : les transportent ;',{s:14,c:'ts'})+T(340,304,'organes d’accouplement : permettent la rencontre des gamètes.',{s:14,c:'ts'})}
  s=T(340,28,'Relier chaque organe à sa fonction',{s:15,b:1});
  c.pr.forEach(function(p,i){var y=48+i*74;s+=box(40,y,170,50,p[0],'rgba(55,138,221,.15)',{s:15,b:1})+arw(214,y+25,262,y+25,BL)+R(266,y,380,50,'var(--bn)',GRIS,10,1.5)+tl(456,y+22,FN[p[1]],46,{s:13.5,h:17})});
@@ -977,7 +986,7 @@ svtTask({id:'s2t3',ch:2,n:3,page:22,title:'Identifier les organes reproducteurs 
 
 
 /* ============ Tâche 4 : organes reproducteurs d'une plante à fleurs ============ */
-var FF={stigmate:'Reçoit les grains de pollen.',anthère:'Produit et libère les grains de pollen.',filet:'Supporte l’anthère.',style:'Permet le passage des gamètes mâles vers les ovules.',ovaire:'Contient les ovules ; après fécondation, il devient le fruit.',ovule:'Contient le gamète femelle (l’oosphère).',pollen:'Produit le gamète mâle.'};
+var FF={stigmate:'Reçoit les grains de pollen.',anthère:'Produit et libère les grains de pollen.',filet:'Supporte l’anthère.',style:'Conduit les gamètes mâles vers les ovules.',ovaire:'Contient les ovules ; devient le fruit.',ovule:'Contient le gamète femelle (l’oosphère).',pollen:'Produit le gamète mâle.'};
 var FL=[
  {lab:'Exemple : fleur du livret (schéma simplifié)',pet:'rgba(232,120,170,.55)',pes:'#b04a80',pr:[['Ovaire','ovaire'],['Stigmate','stigmate'],['Anthère','anthère'],['Filet','filet']]},
  {lab:'Binôme : fleur à pétales violets',pet:'rgba(150,110,210,.55)',pes:'#6a3fb0',pr:[['Filet','filet'],['Stigmate','stigmate'],['Anthère','anthère'],['Style','style']]},
@@ -991,14 +1000,23 @@ function fleur(c,e){var s='',pet=c.pet,ps=c.pes;
  s+='<rect x="336" y="156" width="8" height="106" rx="3" style="fill:#9cc96b;stroke:#5f8f2f;stroke-width:1.5"/><ellipse cx="340" cy="262" rx="25" ry="31" style="fill:rgba(130,200,95,.85);stroke:#4C7A18;stroke-width:2"/>';
  s+='<ellipse cx="340" cy="150" rx="15" ry="9" style="fill:#e86a8a;stroke:#a03050;stroke-width:2"/>'+C(331,258,5.5,'#f5f0b0','#9a8f30',1.5)+C(349,258,5.5,'#f5f0b0','#9a8f30',1.5)+C(340,276,5.5,'#f5f0b0','#9a8f30',1.5);
  s+=C(284,136,4,'#e8c030','#a07c00',1)+C(298,128,4,'#e8c030','#a07c00',1)+C(291,121,4,'#e8c030','#a07c00',1)+C(337,143,3.5,'#e8c030','#a07c00',1);
+ s+='<defs><linearGradient id="flg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient><radialGradient id="flov" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#d9efb5"/><stop offset="1" stop-color="#7fb34c"/></radialGradient><radialGradient id="flan" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#d9a312"/></radialGradient></defs>';
+ s+='<path d="M333 292C262 292 248 196 278 122C302 170 322 218 333 252Z" style="fill:url(#flg);stroke:none"/><path d="M347 292C418 292 432 196 402 122C378 170 358 218 347 252Z" style="fill:url(#flg);stroke:none"/>';
+ s+=PA('M326 280C290 250 276 190 280 140',ps,1,'none')+PA('M318 282C282 262 262 220 266 170',ps,1,'none')+PA('M354 280C390 250 404 190 400 140',ps,1,'none')+PA('M362 282C398 262 418 220 414 170',ps,1,'none');
+ s+=PA('M340 304L340 296','#5f8f2f',1.5)+PA('M300 288C285 284 272 278 262 272','#5f8f2f',1.2)+PA('M380 288C395 284 408 278 418 272','#5f8f2f',1.2);
+ s+='<ellipse cx="340" cy="262" rx="25" ry="31" style="fill:url(#flov);stroke:#4C7A18;stroke-width:2"/><ellipse cx="340" cy="266" rx="16" ry="21" style="fill:rgba(255,255,255,.35);stroke:#7fb34c;stroke-width:1"/>';
+ s+=C(331,258,5.5,'#f5f0b0','#9a8f30',1.5)+C(349,258,5.5,'#f5f0b0','#9a8f30',1.5)+C(340,276,5.5,'#f5f0b0','#9a8f30',1.5)+C(331,258,1.8,'#b09a30')+C(349,258,1.8,'#b09a30')+C(340,276,1.8,'#b09a30');
+ s+='<ellipse cx="298" cy="170" rx="10" ry="17" style="fill:url(#flan);stroke:#a07c00;stroke-width:2"/><ellipse cx="382" cy="170" rx="10" ry="17" style="fill:url(#flan);stroke:#a07c00;stroke-width:2"/>'+L(298,156,298,184,'#a07c00',1)+L(382,156,382,184,'#a07c00',1);
+ s+='<ellipse cx="340" cy="150" rx="15" ry="9" style="fill:#e86a8a;stroke:#a03050;stroke-width:2"/>'+C(333,147,2,'#f7a9bd')+C(340,145,2,'#f7a9bd')+C(347,147,2,'#f7a9bd')+C(336,152,1.8,'#f7a9bd')+C(344,152,1.8,'#f7a9bd');
+ s+=C(284,136,4,'#f0c93a','#a07c00',1)+C(298,128,4,'#f0c93a','#a07c00',1)+C(291,121,4,'#f0c93a','#a07c00',1)+C(337,143,3.5,'#f0c93a','#a07c00',1)+C(304,138,3,'#f0c93a','#a07c00',1);
  s+=tag(e,1,274,205,206,214,'Pétale','end',true)+tag(e,2,296,166,228,150,'Anthère','end')+tag(e,3,310,240,232,262,'Filet','end')+tag(e,4,270,284,212,306,'Sépale','end',true);
  s+=tag(e,5,350,150,442,128,'Stigmate','start')+tag(e,6,344,205,456,188,'Style','start')+tag(e,7,362,258,456,252,'Ovaire','start')+tag(e,8,347,276,456,300,'Ovule','start')+tag(e,9,292,124,238,104,'Grain de pollen','end');
  return s}
 function flDraw(c,e){var s='';
- if(e<=1){s=fleur(c,e)+T(340,24,'Schéma simplifié d’une fleur de plante à fleurs',{s:14,b:1});
-  s+=e===0?T(340,346,'Identifiez les constituants numérotés (pétale et sépale sont donnés).',{s:14,c:'ts'}):T(340,346,'Tous les constituants sont identifiés.',{s:14,c:'ts'});return s}
- if(e===2){s=T(340,34,'Les constituants du schéma, classés par organe',{s:15,b:1})+tabl(60,56,[240,320],52,[['Organe','Constituants'],['Organe de reproduction mâle','Étamine : anthère, filet'],['Organe de reproduction femelle','Pistil : stigmate, style, ovaire']],{s:15,b0:1});
-  s+=T(340,250,'L’étamine produit les grains de pollen (gamète mâle) ;',{s:14,c:'ts'})+T(340,272,'le pistil contient les ovules (gamète femelle : l’oosphère).',{s:14,c:'ts'});
+ if(e<=1){s=fleur(c,e)+T(340,24,'Schéma simplifié d’une fleur',{s:14,b:1});
+  s+=e===0?T(340,346,'Identifiez les constituants numérotés.',{s:14,c:'ts'}):T(340,346,'Tous les constituants sont identifiés.',{s:14,c:'ts'});return s}
+ if(e===2){s=T(340,34,'Constituants classés par organe',{s:15,b:1})+tabl(60,56,[240,320],52,[['Organe','Constituants'],['Organe de reproduction mâle','Étamine : anthère, filet'],['Organe de reproduction femelle','Pistil : stigmate, style, ovaire']],{s:15,b0:1});
+  s+=T(340,250,'L’étamine produit les grains de pollen (gamète mâle) ;',{s:14,c:'ts'})+T(340,272,'le pistil contient les ovules (gamète femelle).',{s:14,c:'ts'});
   return s+T(340,320,'Le périanthe (pétales et sépales) est un organe protecteur.',{s:14,c:'ts'})}
  s=T(340,28,'Relier chaque constituant à sa fonction',{s:15,b:1});
  c.pr.forEach(function(p,i){var y=48+i*74;s+=box(40,y,170,50,p[0],'rgba(55,138,221,.15)',{s:15,b:1})+arw(214,y+25,262,y+25,BL)+R(266,y,380,50,'var(--bn)',GRIS,10,1.5)+tl(456,y+22,FF[p[1]],46,{s:13.5,h:17})});
@@ -1040,16 +1058,16 @@ function fecLabels(kind,k,x0,e){var cx=x0+100,s='';if(e<1)return s;
  else{if(k===0)s+=nm(x0+42,128,'a',CA)+nm(x0+148,258,'b',CB);if(k===1)s+=nm(x0+108,125,'a',CA)+nm(x0+148,258,'b',CB);if(k===2)s+=nm(x0+148,258,'c',CZ)}
  return s}
 var FEC=[
- {lab:'Exemple : l’oursin',kind:'animal',an:'a : spermatozoïde · b : ovule · c : zygote (cellule-œuf)',cp:['un seul spermatozoïde pénètre dans le cytoplasme de l’ovule','le noyau du spermatozoïde fusionne avec le noyau de l’ovule','formation d’un zygote (une cellule-œuf)'],fin:'un nouvel individu (une larve d’oursin)'},
- {lab:'Binôme : la tomate',kind:'plant',an:'a : gamète mâle (grain de pollen) · b : oosphère · c : zygote',cp:['le grain de pollen germe : le tube pollinique atteint l’ovule','le gamète mâle pénètre dans l’oosphère','fusion des noyaux : formation d’un zygote'],fin:'une nouvelle plante de tomate'},
- {lab:'Seul : les fougères',kind:'fern',an:'a : spermatozoïde (anthérozoïde) · b : oosphère · c : zygote',cp:['en présence d’eau, le spermatozoïde nage vers l’archégone','le spermatozoïde pénètre dans l’oosphère','fusion des noyaux : formation d’un zygote'],fin:'une nouvelle fougère'},
- {lab:'Variante : le chat',kind:'animal',an:'a : spermatozoïde · b : ovule · c : zygote (cellule-œuf)',cp:['un spermatozoïde pénètre dans l’ovule de la chatte','le noyau du spermatozoïde fusionne avec le noyau de l’ovule','formation d’un zygote (une cellule-œuf)'],fin:'un chaton'},
- {lab:'Variante : le haricot',kind:'plant',an:'a : gamète mâle (grain de pollen) · b : oosphère · c : zygote',cp:['le grain de pollen germe : le tube pollinique atteint l’ovule','le gamète mâle pénètre dans l’oosphère','fusion des noyaux : formation d’un zygote'],fin:'une nouvelle plante de haricot'}];
+ {lab:'Exemple : l’oursin',kind:'animal',an:'a : spermatozoïde · b : ovule · c : zygote (cellule-œuf)',cp:['un spermatozoïde pénètre dans l’ovule','les noyaux du spermatozoïde et de l’ovule fusionnent','formation du zygote (cellule-œuf)'],fin:'un nouvel individu (une larve d’oursin)'},
+ {lab:'Binôme : la tomate',kind:'plant',an:'a : gamète mâle (grain de pollen) · b : oosphère · c : zygote',cp:['le tube pollinique atteint l’ovule','le gamète mâle pénètre dans l’oosphère','fusion des noyaux : formation d’un zygote'],fin:'une nouvelle plante de tomate'},
+ {lab:'Seul : les fougères',kind:'fern',an:'a : spermatozoïde (anthérozoïde) · b : oosphère · c : zygote',cp:['dans l’eau, le spermatozoïde nage vers l’archégone','le spermatozoïde pénètre dans l’oosphère','fusion des noyaux : formation d’un zygote'],fin:'une nouvelle fougère'},
+ {lab:'Variante : le chat',kind:'animal',an:'a : spermatozoïde · b : ovule · c : zygote (cellule-œuf)',cp:['un spermatozoïde pénètre dans l’ovule de la chatte','les noyaux du spermatozoïde et de l’ovule fusionnent','formation du zygote (cellule-œuf)'],fin:'un chaton'},
+ {lab:'Variante : le haricot',kind:'plant',an:'a : gamète mâle (grain de pollen) · b : oosphère · c : zygote',cp:['le tube pollinique atteint l’ovule','le gamète mâle pénètre dans l’oosphère','fusion des noyaux : formation d’un zygote'],fin:'une nouvelle plante de haricot'}];
 function fecDraw(c,e){var s='',i,x;
  for(i=0;i<3;i++){x=i*220+10;s+=R(x,40,200,226,'rgba(255,255,255,.55)',GRIS,10,1.5)+C(x+16,56,11,BL)+T(x+16,61,String(i+1),{s:13,b:1,f:'#fff'});s+=fecPanel(c.kind,i,x,e)+fecLabels(c.kind,i,x,e);if(i<2)s+=arw(x+204,150,x+226,150,'var(--tp)',2.5)}
- s+=T(340,22,e>=1?c.an:'Document 2 : les trois étapes de la fécondation',{s:14,b:1,f:e>=1?BL:undefined});
+ s+=T(340,22,e>=1?c.an:'Doc. 2 : les 3 étapes de la fécondation',{s:14,b:1,f:e>=1?BL:undefined});
  if(e>=2)for(i=0;i<3;i++)s+=tl(i*220+110,286,['D’abord, ','Ensuite, ','Enfin, '][i]+c.cp[i],27,{s:13,h:17,f:'var(--tp)'});
- if(e>=3)s+=T(340,350,'La fécondation se déroule en 3 étapes : le zygote se développe pour former '+c.fin+'.',{s:13.5,b:1,f:VT});
+ if(e>=3)s+=T(340,350,'Fécondation en 3 étapes : le zygote forme '+c.fin+'.',{s:13.5,b:1,f:VT});
  return s}
 svtTask({id:'s2t5',ch:2,n:5,page:31,title:'Décrire les étapes de la fécondation',
  desc:'La fécondation est la fusion du noyau du gamète mâle avec le noyau du gamète femelle ; elle forme un zygote (cellule-œuf) qui se développe en un nouvel individu.',
@@ -1067,12 +1085,12 @@ svtTask({id:'s2t5',ch:2,n:5,page:31,title:'Décrire les étapes de la fécondati
 var HA=['Production des gamètes','Rencontre des gamètes','Fécondation et formation du zygote','Développement de l’embryon','Formation d’un nouvel individu'];
 var HP=['Production des gamètes','Pollinisation et rencontre des gamètes','Fécondation et formation du zygote','Développement de l’embryon','Formation d’un nouvel individu'];
 var RE=[
- {lab:'Exemple : le Chihuahua',h:HA,d:['Les ovaires produisent les ovules (gamète femelle) ; les testicules produisent les spermatozoïdes (gamètes mâles).','Les gamètes se rencontrent à l’intérieur du corps de la chienne.','Le noyau d’un spermatozoïde fusionne avec le noyau d’un ovule pour former un zygote.','Les chiens sont vivipares : l’embryon se développe dans l’utérus.','Après deux mois de gestation, le fœtus devient un chiot par la naissance.'],sum:'Fécondation interne · animal vivipare · naissance'},
- {lab:'Binôme : la poule',h:HA,d:['L’ovaire produit les ovules ; les testicules produisent les spermatozoïdes.','Les gamètes se rencontrent à l’intérieur du corps de la poule.','Le noyau d’un spermatozoïde fusionne avec le noyau d’un ovule : zygote.','Les poules sont ovipares : l’embryon se développe dans l’œuf.','Après 21 jours d’incubation, l’embryon devient un poussin par l’éclosion.'],sum:'Fécondation interne · animal ovipare · éclosion'},
- {lab:'Seul : la courge',h:HP,d:['L’ovaire (fleur femelle) produit les ovules ; les anthères (fleur mâle) contiennent les grains de pollen qui produisent les gamètes mâles.','Après la pollinisation puis la croissance du tube pollinique, les gamètes se rencontrent au niveau de l’ovule.','Le noyau du gamète mâle fusionne avec le noyau de l’oosphère : zygote.','L’ovaire devient un fruit (la courge) et l’ovule devient une graine qui contient l’embryon.','Après la germination de la graine, l’embryon devient une plante adulte par la croissance.'],sum:'Plante à fleurs · pollinisation · fruit et graines'},
- {lab:'Variante : la truite',h:HA,d:['Les ovaires produisent les ovules ; les testicules produisent les spermatozoïdes.','Les gamètes se rencontrent dans l’eau, à l’extérieur du corps de la truite.','Le noyau d’un spermatozoïde fusionne avec le noyau d’un ovule : zygote.','Les truites sont ovipares : l’embryon se développe dans l’œuf.','Après 4 à 8 semaines, l’embryon devient un alevin par l’éclosion.'],sum:'Fécondation externe · animal ovipare · éclosion'},
- {lab:'Variante : le pommier',h:HP,d:['L’ovaire produit les ovules ; les anthères contiennent les grains de pollen qui produisent les gamètes mâles.','Les mouches des fleurs transportent le pollen ; après la pollinisation, le tube pollinique conduit le gamète mâle à l’ovule.','Le noyau du gamète mâle fusionne avec le noyau de l’oosphère : zygote.','Le zygote se développe dans une graine ; l’ovaire se transforme en pomme.','Si les conditions sont favorables (eau), la graine germe : l’embryon devient une plantule puis un pommier adulte.'],sum:'Plante à fleurs · pollinisation par les insectes · fruit et graines'},
- {lab:'Variante : l’oursin',h:HA,d:['Les mâles et les femelles libèrent leurs gamètes dans l’eau de mer.','Les gamètes se rencontrent dans l’eau, à l’extérieur du corps (fécondation externe).','Le noyau d’un spermatozoïde fusionne avec le noyau d’un ovule : zygote.','L’embryon se développe dans l’eau de mer.','Après 3 à 4 jours, l’embryon devient une larve d’oursin.'],sum:'Fécondation externe · développement dans l’eau de mer'}];
+ {lab:'Exemple : le Chihuahua',h:HA,d:['Les ovaires produisent les ovules ; les testicules, les spermatozoïdes.','Les gamètes se rencontrent dans le corps de la chienne.','Les noyaux du spermatozoïde et de l’ovule fusionnent : zygote.','Les chiens sont vivipares : l’embryon se développe dans l’utérus.','Après deux mois de gestation, naissance du chiot.'],sum:'Fécondation interne · animal vivipare · naissance'},
+ {lab:'Binôme : la poule',h:HA,d:['L’ovaire produit les ovules ; les testicules produisent les spermatozoïdes.','Les gamètes se rencontrent dans le corps de la poule.','Les noyaux du spermatozoïde et de l’ovule fusionnent : zygote.','Les poules sont ovipares : l’embryon se développe dans l’œuf.','Après 21 jours d’incubation, éclosion du poussin.'],sum:'Fécondation interne · animal ovipare · éclosion'},
+ {lab:'Seul : la courge',h:HP,d:['L’ovaire produit les ovules ; les anthères contiennent le pollen (gamètes mâles).','Après pollinisation, le tube pollinique amène les gamètes à l’ovule.','Les noyaux du gamète mâle et de l’oosphère fusionnent : zygote.','L’ovaire devient fruit ; l’ovule devient graine contenant l’embryon.','Après germination, l’embryon grandit en plante adulte.'],sum:'Plante à fleurs · pollinisation · fruit et graines'},
+ {lab:'Variante : la truite',h:HA,d:['Les ovaires produisent les ovules ; les testicules produisent les spermatozoïdes.','Les gamètes se rencontrent dans l’eau, hors du corps.','Les noyaux du spermatozoïde et de l’ovule fusionnent : zygote.','Les truites sont ovipares : l’embryon se développe dans l’œuf.','Après 4 à 8 semaines, éclosion de l’alevin.'],sum:'Fécondation externe · animal ovipare · éclosion'},
+ {lab:'Variante : le pommier',h:HP,d:['L’ovaire produit les ovules ; les anthères contiennent le pollen.','Les mouches transportent le pollen ; le tube pollinique mène le gamète mâle à l’ovule.','Les noyaux du gamète mâle et de l’oosphère fusionnent : zygote.','Le zygote devient graine ; l’ovaire devient pomme.','Avec de l’eau, la graine germe : plantule, puis pommier adulte.'],sum:'Plante à fleurs · pollinisation par les insectes · fruit et graines'},
+ {lab:'Variante : l’oursin',h:HA,d:['Mâles et femelles libèrent leurs gamètes dans l’eau de mer.','Les gamètes se rencontrent dans l’eau (fécondation externe).','Les noyaux du spermatozoïde et de l’ovule fusionnent : zygote.','L’embryon se développe dans l’eau de mer.','Après 3 à 4 jours, l’embryon devient une larve d’oursin.'],sum:'Fécondation externe · développement dans l’eau de mer'}];
 function reDraw(c,e){var s='',i,y,show=[0,2,4,5,5][0];
  for(i=0;i<5;i++){y=22+i*60;var vis=(i<2&&e>=1)||(i>=2&&i<4&&e>=2)||(i===4&&e>=3);
   s+=C(30,y+10,13,vis?BL:'var(--bg)',BL,2)+T(30,y+15,String(i+1),{s:14,b:1,f:vis?'#fff':BL})+T(56,y+15,c.h[i],{a:'start',s:14.5,b:1,f:BL});
@@ -1144,7 +1162,7 @@ function heDraw(c,e){var s='',D=c.D,R_=c.R,P1=D+D,P2=R_+R_,F1=D+R_,pct=c.inc?[25
  if(e<=1){
   s+=R(30,48,300,130,'var(--bn)',GRIS,12,1.5)+T(180,74,'Croisement 1 : lignées pures',{s:14,b:1})+tl(180,100,c.pa+' × '+c.pb.toLowerCase()+' : tous les descendants (F1) ont '+(c.inc?c.pm:c.pd)+'.',36,{s:13.5,h:19});
   s+=R(350,48,300,130,'var(--bn)',GRIS,12,1.5)+T(500,74,'Croisement 2 : F1 × F1',{s:14,b:1})+tl(500,100,c.inc?'Descendants (F2) : '+c.n1+' '+c.pd+', '+c.n2+' '+c.pm+', '+c.n3+' '+c.pr+'.':'Descendants (F2) : '+c.n1+' '+c.pd+' et '+c.n2+' '+c.pr+'.',34,{s:13.5,h:19});
-  if(e>=1){var tot=c.inc?c.n1+c.n2+c.n3:c.n1+c.n2;s+=T(340,208,'On observe : '+(c.inc?'trois phénotypes différents.':'deux phénotypes différents.'),{s:14,b:1,f:OR})+T(340,240,'Proportions en F2 : '+(c.inc?(100*c.n1/tot)+' % '+c.pd+' · '+(100*c.n2/tot)+' % '+c.pm+' · '+(100*c.n3/tot)+' % '+c.pr:(100*c.n1/tot)+' % '+c.pd+' · '+(100*c.n2/tot)+' % '+c.pr),{s:14,b:1,f:VT})+T(340,266,'('+(c.inc?c.n1+'/'+tot+', '+c.n2+'/'+tot+', '+c.n3+'/'+tot:c.n1+'/'+tot+' et '+c.n2+'/'+tot)+' × 100)',{s:13.5,c:'ts'})+tl(340,300,c.inc?'Aucun allèle n’est dominant : l’hybride RB a un phénotype intermédiaire.':'Le phénotype '+c.pd+' est dominant ; le phénotype '+c.pr+' est récessif et réapparaît en F2.',70,{s:13.5,h:19,c:'ts'})}
+  if(e>=1){var tot=c.inc?c.n1+c.n2+c.n3:c.n1+c.n2;s+=T(340,208,'On observe '+(c.inc?'trois':'deux')+' phénotypes.',{s:14,b:1,f:OR})+T(340,240,'Proportions en F2 : '+(c.inc?(100*c.n1/tot)+' % '+c.pd+' · '+(100*c.n2/tot)+' % '+c.pm+' · '+(100*c.n3/tot)+' % '+c.pr:(100*c.n1/tot)+' % '+c.pd+' · '+(100*c.n2/tot)+' % '+c.pr),{s:14,b:1,f:VT})+T(340,266,'('+(c.inc?c.n1+'/'+tot+', '+c.n2+'/'+tot+', '+c.n3+'/'+tot:c.n1+'/'+tot+' et '+c.n2+'/'+tot)+' × 100)',{s:13.5,c:'ts'})+tl(340,300,c.inc?'Pas de dominance : phénotype intermédiaire.':'Dominant : '+c.pd+' ; récessif : '+c.pr+' (réapparaît en F2).',70,{s:13.5,h:19,c:'ts'})}
   else s+=T(340,230,'Que remarque-t-on ?',{s:18,b:1,f:OR});
   return s}
  /* e >= 2 : modèles de croisement */
@@ -1157,8 +1175,8 @@ function heDraw(c,e){var s='',D=c.D,R_=c.R,P1=D+D,P2=R_+R_,F1=D+R_,pct=c.inc?[25
   s+=arw(X1[0],90,X1[0],114,'var(--tp)',2)+arw(X1[1],90,X1[1],114,'var(--tp)',2);
   var G=[D+D,D+R_,R_+D,R_+R_],gx=[385,455,525,595];G.forEach(function(g,i){s+=gbox(c,gx[i],198,g.split('').sort(function(a,b){return a===D?-1:1}).join(''),56)});
   s+=tl(500,236,c.inc?'25 % '+c.pd+' · 50 % '+c.pm+' · 25 % '+c.pr:'75 % '+c.pd+' · 25 % '+c.pr,32,{s:14,b:1,f:VT,h:18});
-  s+=tl(340,292,'Allèles : '+D+' → '+c.pd+(c.inc?'':' (dominant)')+' ; '+R_+' → '+c.pr+(c.inc?' ; '+D+R_+' → '+c.pm:' (récessif)')+'.',86,{s:13.5,h:19,c:'ts'})+tl(340,322,'La reproduction sexuée mélange les allèles des deux parents : chaque gamète n’en porte qu’un, la fécondation les réunit.',86,{s:13.5,h:19,f:BL,b:1})}
- else s+=T(500,150,'?',{s:34,b:1,f:OR})+T(500,190,'Croisement 2 : complétez le modèle à l’étape 3',{s:13,c:'ts'})+tl(340,296,'Les parents de lignée pure donnent des gamètes identiques ; l’hybride '+F1+' donne deux types de gamètes.',86,{s:13.5,h:19,c:'ts'});
+  s+=tl(340,292,'Allèles : '+D+' → '+c.pd+(c.inc?'':' (dominant)')+' ; '+R_+' → '+c.pr+(c.inc?' ; '+D+R_+' → '+c.pm:' (récessif)')+'.',86,{s:13.5,h:19,c:'ts'})+tl(340,322,'Chaque gamète porte un allèle ; la fécondation réunit ceux des deux parents.',86,{s:13.5,h:19,f:BL,b:1})}
+ else s+=T(500,150,'?',{s:34,b:1,f:OR})+T(500,190,'Croisement 2 : voir l’étape 3',{s:13,c:'ts'})+tl(340,296,'Lignées pures : gamètes identiques ; l’hybride '+F1+' : deux types.',86,{s:13.5,h:19,c:'ts'});
  return s}
 svtTask({id:'s3t1',ch:3,n:1,page:58,title:'Expliquer le rôle de la reproduction sexuée dans la transmission des caractères héréditaires',
  desc:'Chaque individu possède deux allèles pour un gène, chaque gamète n’en contient qu’un. À la fécondation, les allèles des deux parents se rassemblent : c’est ainsi que les caractères héréditaires se transmettent.',
@@ -1190,10 +1208,10 @@ function adDraw(c,e){var s='',cap=['1. Isolement du gène '+c.g,'2. Transfert da
  s+=arw(494,106,540,106,'var(--tp)',2.5);
  s+=R(544,46,116,120,'var(--bn)',e>=2?VT:GRIS,14,e>=2?2.5:1.5)+(e>=2?tl(602,96,c.out,13,{s:13.5,b:1,f:VT,h:18}):T(602,106,'?',{s:34,b:1,f:OR}));
  s+=T(602,184,'organisme obtenu',{s:13,c:'ts'});
- s+=tl(340,218,'Les scientifiques isolent le gène '+c.g+' ('+c.car+') chez '+c.don.toLowerCase()+' et le transfèrent dans l’ADN d’une '+c.cell+'.',84,{s:13.5,h:19});
- if(e>=1)s+=T(340,268,'Gène transféré : '+c.g+' (responsable de '+c.car+').',{s:14,b:1,f:BL});
+ s+=tl(340,218,'Le gène '+c.g+' ('+c.car+') est isolé chez '+c.don.toLowerCase()+' puis transféré dans l’ADN d’une '+c.cell+'.',84,{s:13.5,h:19});
+ if(e>=1)s+=T(340,268,'Gène transféré : '+c.g+' ('+c.car+').',{s:14,b:1,f:BL});
  if(e>=2)s+=T(340,292,'Résultat : '+c.res+'.',{s:14,b:1,f:OR});
- if(e>=3)s+=tl(340,320,'Déduction : l’ADN porte les gènes responsables des caractères héréditaires : il est le support de l’information génétique.',78,{s:13.5,h:19,b:1,f:VT});
+ if(e>=3)s+=tl(340,320,'Déduction : l’ADN porte les gènes, support de l’information génétique.',78,{s:13.5,h:19,b:1,f:VT});
  return s}
 svtTask({id:'s3t2',ch:3,n:2,page:62,title:'Déduire le rôle de l’ADN dans la transmission des caractères héréditaires',
  desc:'L’ADN est une molécule présente dans les chromosomes qui porte l’information génétique. Un gène transféré d’une espèce à une autre peut faire apparaître un caractère chez l’espèce receveuse.',
@@ -1288,17 +1306,17 @@ svtTask({id:'s4t3',ch:4,n:3,page:72,title:'Expliquer les variations des caractè
  ret:['Une mutation modifie la séquence d’ADN d’un gène et crée un nouvel allèle (allèle muté).','Types de mutations : substitution, addition, délétion.','La diversité des phénotypes dans une population s’explique par des mutations.'],
  draw:function(c,e){
   var s='',x0=20,i,wp=300,wa=Math.round(wp*c.pa/100),wb=wp-wa,mut=c.mutIsA?c.A:c.B,wil=c.mutIsA?c.B:c.A;
-  s+=T(170,18,'Doc. 1 · pourcentages dans la population',{s:13,c:'ts'})+R(x0,30,wa,40,c.ca,GRIS,0,1.5)+R(x0+wa,30,wb,40,c.cb,GRIS,0,1.5);
+  s+=T(170,18,'Doc. 1 · % dans la population',{s:13,c:'ts'})+R(x0,30,wa,40,c.ca,GRIS,0,1.5)+R(x0+wa,30,wb,40,c.cb,GRIS,0,1.5);
   s+=T(x0+wa/2,57,c.pa+' %',{s:17,b:1,f:c.ca==='#e6cfa3'||c.ca==='#e8c777'||c.ca==='#9ec5e8'?'#222':'#fff'})+T(x0+wa+wb/2,57,c.pb+' %',{s:17,b:1,f:'#fff'});
   s+=R(x0,86,14,14,c.ca,GRIS,2,1.2)+T(x0+22,98,Mj(c.A),{a:'start',s:14})+R(x0,110,14,14,c.cb,GRIS,2,1.2)+T(x0+22,122,Mj(c.B),{a:'start',s:14});
   s+=T(502,18,'Doc. 2 · séquences du gène '+c.gene+' (un brin)',{s:13,c:'ts'})+T(360,48,'Allèle 1',{a:'start',s:13,b:1,f:BL})+T(360,108,'Allèle 2',{a:'start',s:13,b:1,f:BL});
   for(i=0;i<10;i++){s+=cell(360+i*29,56,c.a1[i],e>=2&&i===c.i)+cell(360+i*29,116,c.a2[i],e>=2&&i===c.i)}
   if(e>=2){s+=T(360+c.i*29+13,160,'▲ '+c.type.split(' ')[0],{s:14,b:1,f:RG})}
   var r;
-  if(e===0)s+=T(340,215,'Observez le Doc. 1 (proportions) et le Doc. 2 (séquences d’ADN).',{s:16,c:'ts'});
-  else if(e===1){r=blk(205,['Le caractère étudié : '+c.car+'.','Les phénotypes : '+c.A+' et '+c.B+'.','Le pourcentage des individus à '+c.A+' ('+c.pa+' %) est '+(c.pa>c.pb?'plus élevé':'plus faible')+' que celui des individus à '+c.B+' ('+c.pb+' %).'],62,16);s+=r.svg}
-  else if(e===2){r=blk(205,['Je compare les deux allèles : '+c.type+'.','L’allèle 1 (sauvage, phénotype « '+c.wild+' ») devient l’allèle 2 (muté, phénotype « '+c.mut+' »).'],62,16,OR);s+=r.svg}
-  else{r=blk(200,['La diversité des phénotypes dans cette population s’explique par une mutation de type '+c.type+' dans l’allèle sauvage ('+c.wild+'). Elle a produit un nouvel allèle muté, entraînant l’apparition du phénotype « '+c.mut+' ».'],58,16,VT);s+=r.svg}
+  if(e===0)s+=T(340,215,'Observez le Doc. 1 et le Doc. 2.',{s:16,c:'ts'});
+  else if(e===1){r=blk(205,['Caractère étudié : '+c.car+'.','Phénotypes : '+c.A+' et '+c.B+'.',c.A+' : '+c.pa+' %, '+c.B+' : '+c.pb+' %.'],62,16);s+=r.svg}
+  else if(e===2){r=blk(205,['Je compare les deux allèles : '+c.type+'.','Allèle 1 (sauvage) : « '+c.wild+' » ; allèle 2 (muté) : « '+c.mut+' ».'],62,16,OR);s+=r.svg}
+  else{r=blk(200,['Une mutation (' +c.type+') de l’allèle sauvage a produit un allèle muté, d’où le phénotype « '+c.mut+' ».'],58,16,VT);s+=r.svg}
   return s}});
 
 /* ============ Chapitre 4 · Tâche 4 : sélection naturelle ============ */
@@ -1328,11 +1346,11 @@ svtTask({id:'s4t4',ch:4,n:4,page:76,title:'Expliquer l’effet de la sélection 
   if(e>=1){s+=courbe(ax,c.X.map(function(x,k){return [x,c.A[k]]}),VT,3,true)+courbe(ax,c.X.map(function(x,k){return [x,c.B[k]]}),OR,3,true);
    s+=T(405,282,'■ '+c.as,{a:'start',s:13,b:1,f:VT})+T(525,282,'■ '+c.bs,{a:'start',s:13,b:1,f:OR})}
   else s+=T(525,300,'Je construis le graphique',{s:14,c:'ts'});
-  if(e>=1)s+=T(525,306,'Évolution du nombre au fil du temps',{s:12,c:'ts'});
-  if(e===0){r=blk(150,[c.ctx],34,14,undefined,170);s+=r.svg;s+=blk(214,['Je construis un graphique : je trace les axes, je les gradue, je repère chaque valeur du tableau, je relie les points et j’écris un titre.'],38,13,undefined,170).svg}
+  if(e>=1)s+=T(525,306,'Évolution au fil du temps',{s:12,c:'ts'});
+  if(e===0){r=blk(150,[c.ctx],34,14,undefined,170);s+=r.svg;s+=blk(214,['Je trace les axes, place les points, les relie, puis j’écris un titre.'],38,13,undefined,170).svg}
   else if(e===1){s+=blk(148,['Force évolutive : la sélection naturelle.','Avantage : '+c.av+'.'],36,14,OR,170).svg}
   else if(e===2){s+=blk(148,['Les '+c.an.toLowerCase()+' augmentent de '+c.A[0]+' à '+c.A[n-1]+c.u+' ; les '+c.bn.toLowerCase()+' diminuent de '+c.B[0]+' à '+c.B[n-1]+c.u+'.'],36,14,undefined,170).svg+blk(220,['Effet : le nombre de '+c.who+' augmente.'],36,14,OR,170).svg}
-  else{s+=blk(148,['La sélection naturelle favorise les '+c.who+', car '+c.av+'. Ils '+c.ev+' que les autres. Au fil des générations, le nombre d’individus portant ce caractère devient plus grand.'],37,14,VT,170).svg}
+  else{s+=blk(148,['La sélection naturelle favorise les '+c.who+' : '+c.av+'. Ils '+c.ev+' que les autres.'],37,14,VT,170).svg}
   return s}});
 
 /* ============ Chapitre 4 · Tâche 5 : existence relative des organismes ============ */
@@ -1376,8 +1394,8 @@ svtTask({id:'s4t5',ch:4,n:5,page:80,title:'Déduire l’existence relative des d
   else s+=nested(20,148,640,130,c.sp.map(function(p){return p[1]}),c.at,e);
   if(e===0)s+=T(340,306,'Doc. 2 · tableau d’attributs (✔ présent, ✘ absent)',{s:13,c:'ts'});
   if(e===1)s+=blk(300,['Du plus ancien au plus récent : '+c.sp.map(function(p){return p[1]}).join(' → ')+'.'],70,14,OR).svg;
-  if(e===2)s+=blk(300,['Groupes emboîtés : tous ont « '+c.at[0].toLowerCase()+' » ; chaque boîte intérieure ajoute un attribut.'],70,14,BL).svg;
-  if(e===3)s+=blk(296,['Je suppose que ces espèces sont apparentées, parce qu’elles partagent des attributs communs, et que de nouveaux caractères apparaissent au fil du temps.'],74,14,VT).svg;
+  if(e===2)s+=blk(300,['Tous ont « '+c.at[0].toLowerCase()+' » ; chaque boîte ajoute un attribut.'],70,14,BL).svg;
+  if(e===3)s+=blk(296,['Ces espèces sont apparentées : elles partagent des attributs, et de nouveaux apparaissent avec le temps.'],74,14,VT).svg;
   return s}});
 
 /* ============ Chapitre 4 · Tâche 6 : liens de parenté ============ */
@@ -1433,9 +1451,9 @@ svtTask({id:'s4t6',ch:4,n:6,page:84,title:'Établir les liens de parenté entre 
    cw=[220].concat(inf.leaves.map(function(){return Math.floor(420/nl)}));
    s+=T(340,16,'Tableau d’attributs (✔ présent, ✘ absent) · † fossile : '+c.fos,{s:13,c:'ts'})+tabl(20,26,cw,26,rows,{s:12});
    if(e===1){var y=36+rows.length*26+22;s+=blk(y,inf.leaves.filter(function(l){return l!==c.fos}).map(function(l){var k=0;inf.attrs.forEach(function(a){if(a[1].indexOf(l)>=0&&a[1].indexOf(c.fos)>=0)k++});return l+' partage '+k+' attribut'+(k>1?'s':'')+' avec '+c.fos}),70,14,l=>undefined).svg}
-   else s+=T(340,36+rows.length*26+28,'Combien d’attributs le fossile partage-t-il avec chaque espèce actuelle ?',{s:15,b:1})}
+   else s+=T(340,36+rows.length*26+28,'Combien d’attributs le fossile partage-t-il avec chaque espèce ?',{s:15,b:1})}
   else{s+=treeSvg(c,inf,e===3?[c.fos,inf.best]:null);
-   if(e===3)s+=blk(308,['L’espèce actuelle la plus proche est : '+inf.best+' ('+inf.bn+' attributs communs avec '+c.fos+').'],62,15,VT).svg}
+   if(e===3)s+=blk(308,['Espèce la plus proche : '+inf.best+' ('+inf.bn+' attributs communs avec '+c.fos+').'],62,15,VT).svg}
   return s}});
 
 /* ============ Chapitre 4 · exercices et quiz ============ */
@@ -1477,6 +1495,12 @@ var NM=[
   tr:['Œil'],tc:['Cerveau','Moelle épinière'],tn:['Nerf'],te:['Muscles du bras'],sit:'Une joueuse observe la trajectoire du ballon, saute et détend le bras pour smasher.'},
  {lab:'Variante : sonnerie',stim:'Sonnerie (son)',rec:'Oreille',cs:'Nerf auditif',cen:'Cerveau',cm:'Moelle épinière et nerf moteur',exe:'Muscles de la main',
   tr:['Oreille'],tc:['Cerveau','Moelle épinière'],tn:['Nerf auditif','Nerf moteur'],te:['Muscles de la main'],sit:'Un élève entend la sonnerie et range ses affaires dans son cartable.'}];
+function neuron(){var s='<defs><radialGradient id="nrs" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffe3a8"/><stop offset="1" stop-color="#e29a3b"/></radialGradient></defs>',i,c='#c98a2f';
+ [[-60,-30],[-70,-8],[-62,18],[-52,34]].forEach(function(d,k){s+=PA('M0 0Q'+(d[0]/2)+' '+(d[1]/2+(k%2?6:-6))+' '+d[0]+' '+d[1],c,2.2)+PA('M'+d[0]+' '+d[1]+'l-12 '+(d[1]<0?-8:7)+'M'+d[0]+' '+d[1]+'l-13 '+(k%2?-2:3),c,1.6)});
+ s+=PA('M12 0L400 0',c,3)+'<path d="M12 0L400 0" style="fill:none;stroke:#e8dcc0;stroke-width:9;stroke-dasharray:34 5;stroke-linecap:round;opacity:.9"/><path d="M12 0L400 0" style="fill:none;stroke:#b8a678;stroke-width:1;stroke-dasharray:34 5;transform:translateY(-4.5px)"/>';
+ s+='<ellipse cx="0" cy="0" rx="22" ry="19" style="fill:url(#nrs);stroke:'+c+';stroke-width:2"/>'+C(-3,-1,7,'#c9772a','#8a5314',1.5);
+ for(i=0;i<4;i++)s+=PA('M400 0Q'+(416+i*2)+' '+(-18+i*12)+' '+(436)+' '+(-26+i*17),c,2)+C(438,-26+i*17,3.5,'#e86a8a','#a03050',1);
+ return s}
 function nmChain(c,e){var s='',bx=[c.stim,c.rec,c.cs,c.cen,c.cm,c.exe],hd=['Stimulus','Récepteur','Conducteur sensitif','Centre nerveux','Conducteur moteur','Organe d’exécution'],
  fl=['var(--bn)','#dbeaf8','#e4f0d6','#fbe7c9','#e4f0d6','#f4d6d6'],i,x,w=96,g=13;
  for(i=0;i<6;i++){x=16+i*(w+g);
@@ -1497,11 +1521,12 @@ svtTask({id:'s5t1',ch:5,n:1,page:102,title:'Identifier les composantes du systè
  draw:function(c,e){
   var s=nmChain(c,e),cw=[160,160,160,160],i;
   s+=blk(126,['Situation : '+c.sit],84,12,'var(--ts)').svg;
-  if(e===0)s+=blk(190,['Quels organes interviennent ? Observez : '+[].concat(c.tr,c.tc,c.tn,c.te).join(', ')+'.'],72,15).svg;
+  if(e===0)s+=blk(190,['Quels organes interviennent ? '+[].concat(c.tr,c.tc,c.tn,c.te).join(', ')+'.'],72,15).svg;
   if(e>=2){var hd=['Récepteurs','Centres nerveux','Conducteurs','Organes d’exécution'],cl=[c.tr.join(', '),c.tc.join(', '),c.tn.join(', '),c.te.join(', ')];
    for(i=0;i<4;i++){s+=R(20+i*160,164,160,26,'var(--ba)',GRIS,0,1.2)+T(100+i*160,182,hd[i],{s:13,b:1})+R(20+i*160,190,160,56,'var(--bg)',GRIS,0,1.2);wrap(cl[i],19).forEach(function(l,j,a){s+=T(100+i*160,218-(a.length-1)*8+j*16,l,{s:13})})}}
-  if(e===1)s+=blk(190,['Les organes qui interviennent : '+[].concat(c.tr,c.tc,c.tn,c.te).join(', ')+'.'],72,15,OR).svg;
-  if(e===3)s+=blk(274,['Le message part du récepteur ('+c.rec.toLowerCase()+'), circule dans le nerf sensitif jusqu’au centre nerveux, puis dans le nerf moteur jusqu’au muscle qui répond.'],68,14,VT).svg;
+  if(e===1)s+=blk(190,['Organes : '+[].concat(c.tr,c.tc,c.tn,c.te).join(', ')+'.'],72,15,OR).svg;
+  if(e!==3)s+='<g transform="translate(170 312) scale(.9)">'+neuron()+'</g>'+T(110,352,'Dendrites',{s:11,f:BL,a:'middle'})+T(176,352,'Corps cellulaire',{s:11,f:BL,a:'start'})+T(380,352,'Axone entouré de myéline',{s:11,f:BL,a:'middle'})+T(560,352,'Terminaisons',{s:11,f:BL,a:'middle'});
+  if(e===3)s+=blk(274,['Récepteur ('+c.rec.toLowerCase()+') → nerf sensitif → centre nerveux → nerf moteur → muscle.'],68,14,VT).svg;
   return s}});
 
 /* ============ Chapitre 5 · Tâche 2 : réponse à une stimulation (dysfonctionnements) ============ */
@@ -1554,7 +1579,7 @@ svtTask({id:'s5t2',ch:5,n:2,page:106,title:'Expliquer la réponse du système ne
   if(e===1||e===2){s+=T(x,40,'Examen médical (IRM)',{s:14,b:1,f:BL});
    for(i=0;i<2;i++){s+=R(265+i*200,52,190,28,'var(--ba)',GRIS,0,1.2)+T(360+i*200,71,['Résultats attendus','Résultats obtenus'][i],{s:13,b:1})+R(265+i*200,80,190,70,'var(--bg)',GRIS,0,1.2);
     wrap([c.att,c.obt][i],22).forEach(function(l,j,a){s+=T(360+i*200,118-(a.length-1)*8+j*17,l,{s:13})})}}
-  if(e===2)s+=blk(190,['Les résultats obtenus correspondent aux résultats attendus : l’hypothèse est validée.'],38,15,VT,x).svg;
+  if(e===2)s+=blk(190,['Résultats obtenus = résultats attendus : hypothèse validée.'],38,15,VT,x).svg;
   if(e===3){c.ch.forEach(function(t,k){var y=16+k*84;s+=R(270,y,380,52,k===3?'#f6d9d9':'var(--bn)',k===3?RG:GRIS,10,1.8);wrap(t,46).forEach(function(l,j,a){s+=T(460,y+27-(a.length-1)*8+j*17,l,{s:13,b:1})});if(k<3)s+=arw(460,y+54,460,y+80,GRIS,2.5)})}
   return s}});
 
@@ -1584,17 +1609,17 @@ function fibres(cx,cy,bad){var id='fb'+Math.round(cx)+(bad?'b':'g'),s='<defs><li
  return s}
 var CP=[
  {lab:'Exemple : manque de sommeil',k:'brain',l1:'Personne reposée',a1:.9,l2:'En manque de sommeil',a2:.25,bars:[['Bons dormeurs',8],['Mauvais dormeurs',46]],bt:'% d’élèves qui s’endorment souvent en classe (valeurs d’illustration)',
-  g1:'L’IRM montre une activité intense des zones de la réflexion chez la personne reposée, mais très réduite chez celle qui manque de sommeil.',g2:'Le graphique montre que les mauvais dormeurs s’endorment bien plus souvent en classe.',
-  syn:'Le manque de sommeil diminue l’activité du cerveau et réduit la vigilance.',pro:'Dormir au moins 8 heures par nuit et éviter les écrans avant le coucher.'},
+  g1:'L’IRM : activité intense chez la personne reposée, très réduite sans sommeil.',g2:'Les mauvais dormeurs s’endorment bien plus souvent en classe.',
+  syn:'Le manque de sommeil réduit l’activité du cerveau et la vigilance.',pro:'Dormir 8 heures par nuit, sans écrans avant le coucher.'},
  {lab:'Binôme : méthamphétamines',k:'brain',l1:'Patient témoin',a1:.35,l2:'Sous méthamphétamines',a2:1,txt:['Stimulation artificielle de la zone du plaisir','Dérèglement du jugement','Mouvements perturbés'],
-  g1:'L’IRM du patient sous méthamphétamines montre une activité de la zone du plaisir bien plus élevée que celle du témoin.',g2:'Le Doc. 2 indique que la drogue stimule artificiellement cette zone et perturbe le jugement et les mouvements.',
-  syn:'La drogue dérègle le fonctionnement du cerveau et nuit aux performances du système nerveux.',pro:'Éviter toute consommation de drogues pour préserver ses capacités de jugement.'},
+  g1:'L’IRM : zone du plaisir bien plus active que chez le témoin.',g2:'La drogue stimule cette zone et perturbe jugement et mouvements.',
+  syn:'La drogue dérègle le cerveau et nuit aux performances nerveuses.',pro:'Éviter toute drogue pour préserver son jugement.'},
  {lab:'Seul : alcool',k:'brain',l1:'Individu normal',a1:.85,l2:'Individu alcoolique',a2:.3,bars:[['0,1 à 0,5 g/L',2.7],['0,5 à 0,8 g/L',6.3],['0,8 à 1,2 g/L',7.6]],bt:'Risque d’accident multiplié par…',
-  g1:'L’IRM de l’individu alcoolique montre une activité cérébrale nettement plus faible que celle de l’individu normal.',g2:'Le risque d’accident est multiplié par 2,7 puis 6,3 puis 7,6 quand l’alcoolémie augmente.',
-  syn:'L’alcool ralentit le cerveau, allonge le temps de réaction et augmente fortement le risque d’accident.',pro:'Ne pas consommer d’alcool avant de conduire.'},
+  g1:'L’IRM : activité cérébrale nettement plus faible chez l’alcoolique.',g2:'Le risque d’accident est multiplié par 2,7, 6,3 puis 7,6.',
+  syn:'L’alcool ralentit le cerveau et augmente le risque d’accident.',pro:'Ne pas consommer d’alcool avant de conduire.'},
  {lab:'Variante : stéroïdes anabolisants',k:'muscle',l1:'Patient témoin',l2:'Sous stéroïdes',txt:['Muscles qui grossissent artificiellement','Fibres musculaires et tendons fragilisés','Commande nerveuse des mouvements perturbée'],
-  g1:'Chez le patient sous stéroïdes, les fibres musculaires sont irrégulières et fragilisées par rapport au témoin.',g2:'Le Doc. 2 précise que la croissance artificielle fragilise fibres et tendons et perturbe la commande nerveuse.',
-  syn:'L’abus de stéroïdes nuit aux performances du système neuromusculaire (déchirures, ruptures de tendons, fatigue nerveuse).',pro:'Pratiquer un entraînement physique progressif et adapté.'}];
+  g1:'Sous stéroïdes, les fibres sont irrégulières et fragilisées.',g2:'La croissance artificielle fragilise fibres et tendons.',
+  syn:'Les stéroïdes nuisent au système neuromusculaire (déchirures, tendons rompus).',pro:'Pratiquer un entraînement physique progressif et adapté.'}];
 svtTask({id:'s5t3',ch:5,n:3,page:110,title:'Justifier l’effet de comportements sur le système neuromusculaire',
  desc:'Certains comportements (sport, sommeil, alimentation saine) protègent le système neuromusculaire ; d’autres (manque de sommeil, alcool, drogues, dopage) perturbent la communication nerveuse. On justifie avec deux arguments tirés des documents.',
  list:CP,lab:function(c){return c.lab},
@@ -1605,7 +1630,7 @@ svtTask({id:'s5t3',ch:5,n:3,page:110,title:'Justifier l’effet de comportements
  rep:'Binôme : activité de la zone du plaisir plus élevée sous drogue ; stimulation artificielle et perturbation du jugement ; la drogue nuit au système nerveux. Comportement protecteur : éviter toute drogue.\nSeul : activité cérébrale réduite chez l’alcoolique ; risque d’accident multiplié jusqu’à ×7,6 ; l’alcool nuit au système nerveux. Comportement protecteur : pas d’alcool avant de conduire.',
  ret:['Certains comportements perturbent la communication nerveuse (manque de sommeil, bruit, alcool, drogues, dopage).','Sport régulier, bon sommeil et alimentation saine protègent le système neuromusculaire.'],
  draw:function(c,e){
-  var s=T(175,16,'Doc. 1 · '+(c.k==='brain'?'IRM du cerveau (rouge = activité élevée)':'micro-anatomie des fibres musculaires'),{s:12,c:'ts'}),i,r;
+  var s=T(175,16,'Doc. 1 · '+(c.k==='brain'?'IRM (rouge = activité élevée)':'fibres musculaires'),{s:12,c:'ts'}),i,r;
   [[90,c.l1,c.a1,0],[260,c.l2,c.a2,1]].forEach(function(p){s+=(c.k==='brain'?brain(p[0],70,p[2]):fibres(p[0],70,p[3]))+T(p[0],136,p[1],{s:12,b:1})});
   s+=T(505,16,'Doc. 2',{s:12,c:'ts'});
   if(c.bars){var mx=Math.max.apply(null,c.bars.map(function(b){return b[1]})),n=c.bars.length,bw=Math.min(80,260/n-16);
@@ -1713,11 +1738,11 @@ svtTask({id:'s6t4',ch:6,n:4,page:120,title:'Identifier les changements qui survi
     s+=T(290,y+5,r[0],{a:'end',s:14,b:sec,f:sec?GN:undefined});
     if(e>=1){if(r[3])s+=C(X(r[1]),y,8,sec?GN:BL,'none');else s+=R(X(r[1]),y-8,X(18)-X(r[1]),16,sec?'rgba(76,122,24,.45)':'rgba(55,138,221,.4)',sec?GN:BL,8,1.5)}});
    var yb=70+n*28+12;s+=T(340,yb+14,'Taille : '+c.cm,{s:14,c:'ts'});
-   if(e>=2){var sc=c.rows.filter(function(r){return r[2]}).map(function(r){return r[0].toLowerCase()});s+=T(340,yb+42,'Caractères sexuels secondaires : '+sc.join(', '),{s:14,b:1,f:GN})}
-   else if(e===0)s+=T(340,yb+42,'Décrivez la taille et les changements en fonction de l’âge.',{s:14,f:BL});
-   else s+=T(340,yb+42,'Chaque barre indique l’âge moyen d’apparition du changement.',{s:14,f:BL});
+   if(e>=2){var sc=c.rows.filter(function(r){return r[2]}).map(function(r){return r[0].toLowerCase()});s+=T(340,yb+42,'Caractères secondaires : '+sc.join(', '),{s:14,b:1,f:GN})}
+   else if(e===0)s+=T(340,yb+42,'Décrivez les changements selon l’âge.',{s:14,f:BL});
+   else s+=T(340,yb+42,'Barre : âge moyen d’apparition.',{s:14,f:BL});
    return s}
-  s=T(340,24,'Doc. 2 : appareil reproducteur '+(c.sx==='fille'?'femelle':'mâle'),{s:15,b:1})+c.app(e)+T(340,350,e>=3?'Légende : '+c.leg:'Complétez la légende : '+c.leg,{s:14,b:1,f:BL});
+  s=T(340,24,'Doc. 2 : appareil reproducteur '+(c.sx==='fille'?'femelle':'mâle'),{s:15,b:1})+c.app(e)+T(340,350,e>=3?'Légende : '+c.leg:'Légende à compléter : '+c.leg,{s:14,b:1,f:BL});
   return s}});
 
 /* ================= Tâche 5 : rôles des ovaires et des testicules ================= */
@@ -1736,8 +1761,8 @@ function foll(x,y){var s='<defs><radialGradient id="og" cx=".4" cy=".35" r=".85"
  s+='<path d="M'+(x+22)+' '+(y+12)+'C'+(x+40)+' '+(y+4)+' '+(x+60)+' '+(y+20)+' '+(x+52)+' '+(y+38)+'C'+(x+40)+' '+(y+52)+' '+(x+14)+' '+(y+46)+' '+(x+14)+' '+(y+28)+'Z" style="fill:#EBC34E;stroke:#a5802a;stroke-width:1.6"/><path d="M'+(x+26)+' '+(y+22)+'C'+(x+40)+' '+(y+18)+' '+(x+44)+' '+(y+30)+' '+(x+38)+' '+(y+38)+'" style="fill:none;stroke:#c9962c;stroke-width:1.2"/>';
  return s}
 var P5=[
- {lab:'Exemple : le testicule',k:'t',t:'Le testicule',p1:'Production des spermatozoïdes',p1d:'dans les tubes séminifères, de façon continue, de la puberté à la fin de la vie',p2:'Sécrétion de testostérone',p2d:'par les cellules interstitielles ; hormone qui stimule la production des spermatozoïdes et donne les caractères masculins (voix, pilosité, musculature)'},
- {lab:'Binôme : l’ovaire',k:'o',t:'L’ovaire',p1:'Production d’ovules',p1d:'de façon cyclique (environ tous les 28 jours) au moment de l’ovulation',p2:'Sécrétion d’œstrogènes et de progestérone',p2d:'hormones qui donnent les caractères féminins (seins, bassin) et contrôlent le cycle de l’utérus (règles)'},
+ {lab:'Exemple : le testicule',k:'t',t:'Le testicule',p1:'Production des spermatozoïdes',p1d:'dans les tubes séminifères, en continu dès la puberté',p2:'Sécrétion de testostérone',p2d:'par les cellules interstitielles ; caractères masculins (voix, pilosité)'},
+ {lab:'Binôme : l’ovaire',k:'o',t:'L’ovaire',p1:'Production d’ovules',p1d:'cycliquement (environ 28 jours), à l’ovulation',p2:'Sécrétion d’œstrogènes et de progestérone',p2d:'caractères féminins (seins, bassin) et cycle de l’utérus'},
  {lab:'Seul : l’expérience de Berthold (coq)',k:'b',t:'Expérience de Berthold (1848)',p1:'',p1d:'',p2:'',p2d:''}];
 function ber(e){var s='',k,col=['Coq normal','Chapon (testicules retirés)','Chapon + testicule réimplanté'],cr=[1,0.25,1],nom=['développées','réduites','développées'],i;
  for(i=0;i<3;i++){var x=120+i*220;
@@ -1758,8 +1783,8 @@ svtTask({id:'s6t5',ch:6,n:5,page:124,title:'Identifier les rôles des ovaires et
  ret:['Le testicule produit les spermatozoïdes et la testostérone.','L’ovaire produit les ovules et les œstrogènes et la progestérone.','Les hormones sexuelles agissent à distance par la voie sanguine.'],
  draw:function(c,e){var s;
   if(c.k==='b'){s=T(340,26,c.t,{s:15,b:1})+ber(e);
-   s+=txt(285,e===0?'Observez la crête des trois coqs à 4 mois.':e===1?'Sans testicules, les caractères sexuels II ne se développent pas.':'Testicule réimplanté : nerfs coupés, circulation du sang rétablie.',e===0?undefined:e===1?OR:BL,15);
-   if(e>=3)s+=txt(322,'Conclusion : le testicule agit par une hormone transportée par le sang.',GN,15);
+   s+=txt(285,e===0?'Observez la crête des trois coqs.':e===1?'Sans testicules : crête réduite.':'Testicule réimplanté : sang rétabli, nerfs coupés.',e===0?undefined:e===1?OR:BL,15);
+   if(e>=3)s+=txt(322,'Le testicule agit par une hormone (voie sanguine).',GN,15);
    return s}
   var X=c.k==='t'?190:190,s2=T(340,26,c.t+' : coupe et fonctions',{s:15,b:1});
   s=s2+(c.k==='t'?tube(X,150,e):foll(X,150));
@@ -1787,10 +1812,10 @@ function strip6(e,sel){var s='',i;for(i=0;i<5;i++){var x=68+i*136;
   if(i<4)s+=arw(x+60,114,x+76,114,GRIS,2)}
  return s}
 var P6=[
- {lab:'Exemple : la pilule contraceptive',st:0,obs:'Cette pilule empêche la rencontre entre le spermatozoïde et l’ovule.',cl:'La rencontre des deux gamètes correspond à la fécondation.',ev:['Fécondation : le spermatozoïde et l’ovule fusionnent dans la trompe pour former la cellule-œuf.','Nidation : l’embryon se divise, migre et s’implante dans un repli de l’endomètre.'],con:'La pilule agit pendant la fécondation, première étape de la formation d’un nouveau-né.'},
- {lab:'Binôme : la fausse couche précoce',st:2,obs:'À 6 semaines, l’embryon est expulsé hors de l’utérus.',cl:'6 semaines après la fécondation : on est dans la phase embryonnaire (jusqu’à 3 mois).',ev:['Phase embryonnaire : l’embryon acquiert tous ses organes pendant les trois premiers mois.','Phase fœtale : le fœtus, relié par le cordon et le placenta, grandit et se développe.'],con:'La fausse couche se produit pendant la phase embryonnaire.'},
- {lab:'Seul : les contractions de la naissance',st:4,obs:'Des contractions dilatent le col de l’utérus, puis le bébé est expulsé.',cl:'Dilatation, expulsion puis délivrance : ce sont les phases de l’accouchement.',ev:['Phase fœtale : le fœtus se développe pendant six mois avec les échanges du placenta.','Accouchement : dilatation du col, expulsion du bébé, puis délivrance.'],con:'Cet événement correspond à l’accouchement, après environ neuf mois de grossesse.'},
- {lab:'Variante : le placenta et le cordon',st:3,obs:'Le bébé est relié à sa mère par le cordon ombilical et le placenta.',cl:'Le placenta est une surface d’échange : cela caractérise le fœtus.',ev:['Nidation : l’embryon s’implante dans l’endomètre.','Phase fœtale : le fœtus est relié à l’organisme maternel par le cordon et le placenta.'],con:'Cette relation mère-fœtus existe pendant la phase fœtale.'}];
+ {lab:'Exemple : la pilule contraceptive',st:0,obs:'La pilule empêche la rencontre spermatozoïde-ovule.',cl:'Rencontre des gamètes = fécondation.',ev:['Fécondation : le spermatozoïde et l’ovule fusionnent dans la trompe pour former la cellule-œuf.','Nidation : l’embryon se divise, migre et s’implante dans un repli de l’endomètre.'],con:'La pilule agit pendant la fécondation.'},
+ {lab:'Binôme : la fausse couche précoce',st:2,obs:'À 6 semaines, l’embryon est expulsé.',cl:'6 semaines : phase embryonnaire (jusqu’à 3 mois).',ev:['Phase embryonnaire : l’embryon acquiert tous ses organes pendant les trois premiers mois.','Phase fœtale : le fœtus, relié par le cordon et le placenta, grandit et se développe.'],con:'La fausse couche : phase embryonnaire.'},
+ {lab:'Seul : les contractions de la naissance',st:4,obs:'Contractions, dilatation du col, expulsion du bébé.',cl:'Dilatation, expulsion, délivrance : accouchement.',ev:['Phase fœtale : le fœtus se développe pendant six mois avec les échanges du placenta.','Accouchement : dilatation du col, expulsion du bébé, puis délivrance.'],con:'C’est l’accouchement, après environ 9 mois.'},
+ {lab:'Variante : le placenta et le cordon',st:3,obs:'Cordon ombilical et placenta relient bébé et mère.',cl:'Le placenta, surface d’échange, caractérise le fœtus.',ev:['Nidation : l’embryon s’implante dans l’endomètre.','Phase fœtale : le fœtus est relié à l’organisme maternel par le cordon et le placenta.'],con:'Cette relation existe pendant la phase fœtale.'}];
 svtTask({id:'s6t6',ch:6,n:6,page:127,title:'Décrire les évènements depuis la fécondation jusqu’à la naissance',
  desc:'La formation d’un nouveau-né se déroule en cinq étapes : fécondation, nidation, phase embryonnaire, phase fœtale et accouchement.',
  list:P6,lab:function(c){return c.lab},
@@ -1802,17 +1827,17 @@ svtTask({id:'s6t6',ch:6,n:6,page:127,title:'Décrire les évènements depuis la 
  ret:['Fécondation → nidation → phase embryonnaire → phase fœtale → accouchement.','L’embryon acquiert tous ses organes pendant les trois premiers mois ; le fœtus est relié à la mère par le cordon et le placenta.'],
  draw:function(c,e){var s=T(340,30,'Les étapes de la formation d’un nouveau-né',{s:15,b:1})+strip6(e,c.st);
   if(e>=1){s+=T(340,208,'Observation : '+c.obs,{s:13.5})}
-  if(e===0)s+=T(340,208,'Repérez l’événement étudié dans les documents.',{s:14,c:'ts'});
+  if(e===0)s+=T(340,208,'Repérez l’événement étudié.',{s:14,c:'ts'});
   if(e>=2){var a=par(340,236,c.cl,70,{s:13.5,b:1,f:BL,lh:20});s+=a.svg}
   if(e>=3)s+=par(340,290,c.con,70,{s:14.5,b:1,f:GN,lh:21}).svg;
   return s}});
 
 /* ================= Tâche 7 : IST ================= */
 var P7=[
- {lab:'Exemple : le SIDA (VIH)',n:'SIDA',ag:'Virus de l’immunodéficience humaine (VIH)',ac:'Le VIH cible et détruit les lymphocytes T4 : le système immunitaire s’affaiblit et des maladies opportunistes apparaissent.',tr:['Voie sexuelle (rapports non protégés)','Voie sanguine (seringues, objets tranchants)','Voie mère-enfant (grossesse, accouchement, allaitement)'],pv:['Préservatif lors des rapports','Dépistage pour connaître son statut','Matériel médical stérile ou à usage unique']},
- {lab:'Binôme : la syphilis',n:'Syphilis',ag:'Bactérie Treponema pallidum',ac:'La maladie évolue en trois stades : chancre sur les organes génitaux, éruption et fièvre, puis complications neurologiques et cardiaques.',tr:['Contacts cutanés (piqûres, coupures)','Transfusion sanguine','Transmission de la mère à l’enfant'],pv:['Préservatif lors des rapports','Dépistage et traitement par antibiotiques','Éviter le contact avec le sang d’autrui']},
- {lab:'Seul : l’herpès génital',n:'Herpès',ag:'Virus Herpes simplex (HSV)',ac:'Le virus détruit des cellules (plaies, vésicules, brûlures) puis reste en latence dans les ganglions nerveux.',tr:['Contact direct avec les lésions','Contacts bucco-génitaux et muqueuses','Transmission uniquement entre humains'],pv:['Préservatif et éviter tout contact avec les lésions','Consulter un médecin dès les premiers symptômes','Éviter les rapports pendant les poussées']},
- {lab:'Variante : le HPV (papillomavirus)',n:'HPV',ag:'Papillomavirus humain (HPV)',ac:'Le virus infecte la peau et les muqueuses ; certaines souches peuvent provoquer un cancer du col de l’utérus.',tr:['Contact sexuel (même sans pénétration)','Contact cutané direct des muqueuses','Aucune transmission par les aliments'],pv:['Vaccination contre le HPV','Préservatif','Dépistage régulier chez la femme']}];
+ {lab:'Exemple : le SIDA (VIH)',n:'SIDA',ag:'Virus de l’immunodéficience humaine (VIH)',ac:'Il détruit les lymphocytes T4 : immunité affaiblie, maladies opportunistes.',tr:['Voie sexuelle (rapports non protégés)','Voie sanguine (seringues, objets tranchants)','Voie mère-enfant (grossesse, naissance, allaitement)'],pv:['Préservatif','Dépistage','Matériel stérile ou à usage unique']},
+ {lab:'Binôme : la syphilis',n:'Syphilis',ag:'Bactérie Treponema pallidum',ac:'Trois stades : chancre, éruption et fièvre, complications.',tr:['Contact cutané (piqûres, coupures)','Transfusion sanguine','De la mère à l’enfant'],pv:['Préservatif','Dépistage, antibiotiques','Éviter le sang d’autrui']},
+ {lab:'Seul : l’herpès génital',n:'Herpès',ag:'Virus Herpes simplex (HSV)',ac:'Il détruit des cellules (plaies, vésicules) puis reste latent.',tr:['Contact direct avec les lésions','Contacts bucco-génitaux, muqueuses','Uniquement entre humains'],pv:['Préservatif ; éviter les lésions','Consulter dès les premiers symptômes','Éviter les rapports pendant les poussées']},
+ {lab:'Variante : le HPV (papillomavirus)',n:'HPV',ag:'Papillomavirus humain (HPV)',ac:'Il infecte peau et muqueuses ; certaines souches causent le cancer du col.',tr:['Contact sexuel (même sans pénétration)','Contact direct des muqueuses','Aucune transmission par les aliments'],pv:['Vaccination contre le HPV','Préservatif','Dépistage régulier chez la femme']}];
 svtTask({id:'s6t7',ch:6,n:7,page:131,title:'Reconnaître les IST, leur mode de transmission et leur prévention',
  desc:'Une infection sexuellement transmissible (IST) est causée par un agent infectieux (virus, bactérie). On prévient sa transmission par des moyens adaptés à ses modes de transmission.',
  list:P7,lab:function(c){return c.lab},
@@ -1826,7 +1851,7 @@ svtTask({id:'s6t7',ch:6,n:7,page:131,title:'Reconnaître les IST, leur mode de t
   function rowT(t,f,items,col){var r=R(20,y-18,640,Math.max(38,items.length*22+10),f,col,8,1.5)+T(36,y+4,t,{a:'start',s:14,b:1,f:col});items.forEach(function(it,k){r+=T(190,y+4+k*22,it,{a:'start',s:13})});y+=Math.max(38,items.length*22+10)+12;return r}
   s+=rowT('Cause','rgba(55,138,221,.1)',[c.ag],BL);
   if(e>=1){var ac=wrap(c.ac,66);s+=rowT('Action sur le corps','rgba(239,159,39,.12)',ac,OR)}
-  else s+=T(340,124,'Quelle est la cause ? Quel est son effet sur le corps ?',{s:14,c:'ts'});
+  else s+=T(340,124,'Cause ? Effet sur le corps ?',{s:14,c:'ts'});
   if(e>=2)s+=rowT('Transmission','rgba(226,75,74,.1)',c.tr.map(function(t,i){return (i+1)+'. '+t}),ROUGE);
   if(e>=3)s+=rowT('Prévention','rgba(76,122,24,.12)',c.pv.map(function(t,i){return (i+1)+'. '+t}),GN);
   return s}});
@@ -1874,18 +1899,18 @@ function riskBand(e,c){var s='',lv=['faible','moyen','élevé'],i,y=292;
  return s+par(318,y+14,'Car '+c.why,48,{a:'start',s:13,lh:18}).svg}
 function cat(c,e){var g=gdCurve(c,e),s=g.s,i;
  if(e>=1){s+=R(400,50,262,92,'rgba(55,138,221,.1)',BL,10,1.5)+T(412,70,'Variation',{a:'start',s:13.5,b:1,f:BL});var a=par(412,90,c.dsc,38,{a:'start',s:12.5,lh:17});s+=a.svg}
- else s+=par(530,100,'Décrivez la variation en fonction de '+c.xn+'.',26,{s:13.5,f:BL}).svg;
+ else s+=par(530,100,'Décrivez la variation du graphique.',26,{s:13.5,f:BL}).svg;
  if(e>=2){s+=R(400,150,262,98,'rgba(239,159,39,.12)',OR,10,1.5)+T(412,170,c.nom,{a:'start',s:13.5,b:1,f:OR});s+=par(412,188,'Dangers : '+c.dg,38,{a:'start',s:12.5,lh:17}).svg}
  s+=riskBand(e,c);return s}
 var CT=[
  {lab:'Exemple : l’inondation de l’oued',ti:'Niveau de l’eau de l’oued en fonction des heures',xl:'Temps (h)',yl:'Niveau (m)',xs:[0,25,5],ys:[0,6,1],xn:'des heures',pts:[[0,.5],[1,.5],[6,.5],[10,2],[14,3.5],[20,5],[24,5]],cut:6,
-  dsc:'De 1 h à 6 h le niveau est constant (0,5 m). De 6 h à 20 h il augmente de 0,5 à 5 m.',nom:'Inondation',dg:'pertes humaines, quartiers et champs envahis, routes détruites.',risk:'élevé',why:'la hausse est brutale et provoque des dégâts humains et matériels importants.'},
+  dsc:'Niveau constant (0,5 m) jusqu’à 6 h, puis hausse jusqu’à 5 m.',nom:'Inondation',dg:'morts, quartiers inondés, routes détruites.',risk:'élevé',why:'hausse brutale, gros dégâts humains et matériels.'},
  {lab:'Binôme : l’incendie de forêt',ti:'Surface forestière touchée en fonction des jours',xl:'Temps (jours)',yl:'Surface (ha)',xs:[0,7,1],ys:[0,5000,1000],xn:'des jours',pts:[[0,0],[1,50],[2,300],[3,1200],[4,3000],[5,4200],[6,4400]],cut:2,
-  dsc:'Les premiers jours la surface est faible ; du 2e au 5e jour elle augmente très vite ; ensuite elle se stabilise.',nom:'Incendie de forêt',dg:'mort de personnes et d’animaux, forêts et habitations détruites.',risk:'élevé',why:'le feu se propage vite et touche des zones forestières et habitées.'},
+  dsc:'Faible d’abord, forte hausse du 2e au 5e jour, puis stable.',nom:'Incendie de forêt',dg:'morts, forêts et habitations détruites.',risk:'élevé',why:'le feu se propage vite près des habitations.'},
  {lab:'Seul : la sécheresse',ti:'Remplissage des barrages en fonction des mois',xl:'Temps (mois)',yl:'Remplissage (%)',xs:[0,12,2],ys:[0,100,20],xn:'des mois',pts:[[0,80],[2,72],[4,60],[6,45],[8,32],[10,24],[12,20]],cut:0,
-  dsc:'Le taux de remplissage diminue régulièrement de 80 % à 20 % en 12 mois.',nom:'Sécheresse',dg:'manque d’eau, sols secs, pertes agricoles, pénuries pour la population.',risk:'moyen',why:'le phénomène est lent mais prolongé : dégâts modérés qui peuvent devenir importants.'},
+  dsc:'Le remplissage baisse régulièrement de 80 % à 20 % en 12 mois.',nom:'Sécheresse',dg:'manque d’eau, sols secs, pertes agricoles.',risk:'moyen',why:'phénomène lent mais prolongé ; dégâts modérés.'},
  {lab:'Variante : la vague de chaleur',ti:'Température maximale en fonction des jours',xl:'Temps (jours)',yl:'T (°C)',xs:[0,8,2],ys:[20,50,10],xn:'des jours',pts:[[0,28],[2,31],[4,38],[6,45],[8,47]],cut:0,
-  dsc:'La température passe de 28 °C à 47 °C en huit jours.',nom:'Vague de chaleur',dg:'coups de chaleur, malaises, incendies, besoin accru en eau.',risk:'élevé',why:'la hausse est forte et la population est exposée.'}];
+  dsc:'La température passe de 28 °C à 47 °C en 8 jours.',nom:'Vague de chaleur',dg:'coups de chaleur, incendies, besoin accru en eau.',risk:'élevé',why:'forte hausse, population exposée.'}];
 svtTask({id:'s8t1',ch:8,n:1,page:202,title:'Identifier une catastrophe météorologique, ses risques et ses dangers',
  desc:'Une catastrophe météorologique est un phénomène dangereux dû à des conditions climatiques extrêmes. On évalue son risque d’après la fréquence, les dégâts et la population exposée.',
  list:CT,lab:function(c){return c.lab},
@@ -1899,13 +1924,13 @@ svtTask({id:'s8t1',ch:8,n:1,page:202,title:'Identifier une catastrophe météoro
 
 var CG=[
  {lab:'Exemple : le séisme d’Al Haouz',ti:'Nombre cumulé de morts en fonction des jours',xl:'Temps (jours)',yl:'Morts',xs:[0,10,2],ys:[0,3000,1000],xn:'des jours',pts:[[0,0],[1,1000],[2,1700],[3,2300],[4,2700],[5,3000],[7,3000],[10,3000]],cut:5,
-  dsc:'Du 1er au 5e jour le nombre de morts augmente de 1 000 à 3 000 ; ensuite il reste stable.',nom:'Séisme',dg:'effondrement d’habitations, morts, blessés, villages isolés.',risk:'élevé',why:'la secousse est brutale, les dégâts humains et matériels sont très importants.'},
+  dsc:'Les morts passent de 1 000 à 3 000 en 5 jours, puis restent stables.',nom:'Séisme',dg:'effondrements, morts, blessés, villages isolés.',risk:'élevé',why:'secousse brutale, dégâts très importants.'},
  {lab:'Binôme : l’éruption volcanique',ti:'Hauteur du panache de cendres en fonction des heures',xl:'Temps (h)',yl:'Hauteur (km)',xs:[0,10,2],ys:[0,20,5],xn:'des heures',pts:[[0,0],[1,8],[2,14],[4,20],[6,12],[8,6],[10,3]],cut:4,
-  dsc:'La hauteur augmente jusqu’à 20 km à la 4e heure, puis diminue.',nom:'Éruption volcanique',dg:'projection de lave, gaz et cendres, trafic aérien arrêté, villages évacués.',risk:'élevé',why:'le phénomène est brutal, avec lave, gaz et cendres sur une zone habitée.'},
+  dsc:'La hauteur monte à 20 km à la 4e heure, puis diminue.',nom:'Éruption volcanique',dg:'lave, gaz et cendres, trafic aérien arrêté.',risk:'élevé',why:'phénomène brutal sur une zone habitée.'},
  {lab:'Seul : le glissement de terrain',ti:'Déplacement du sol en fonction des jours de pluie',xl:'Temps (jours)',yl:'Déplacement (cm)',xs:[0,10,2],ys:[0,100,20],xn:'des jours',pts:[[0,0],[2,2],[4,5],[6,12],[8,60],[10,100]],cut:6,
-  dsc:'Le sol se déplace très peu pendant 6 jours puis très vite : de 12 cm à 100 cm.',nom:'Glissement de terrain',dg:'routes coupées, habitations détruites, victimes sur les pentes.',risk:'moyen',why:'le phénomène est localisé, mais brutal à la fin et les dégâts peuvent être importants.'},
+  dsc:'Peu de déplacement pendant 6 jours, puis très rapide : 12 à 100 cm.',nom:'Glissement de terrain',dg:'routes coupées, maisons détruites, victimes.',risk:'moyen',why:'localisé, mais brutal à la fin ; dégâts possibles.'},
  {lab:'Variante : le tsunami',ti:'Hauteur de l’eau près de la côte en fonction du temps',xl:'Temps (min)',yl:'Hauteur (m)',xs:[0,30,10],ys:[0,10,2],xn:'des minutes',pts:[[0,0],[5,.2],[10,8],[15,3],[20,1],[30,.3]],cut:10,
-  dsc:'La hauteur est quasi nulle puis atteint 8 m à la 10e minute avant de redescendre.',nom:'Tsunami',dg:'vagues géantes, côtes inondées, bateaux et bâtiments détruits.',risk:'élevé',why:'le phénomène est brutal et touche des littoraux très peuplés.'}];
+  dsc:'Hauteur quasi nulle, puis 8 m à la 10e minute, puis baisse.',nom:'Tsunami',dg:'vagues géantes, côtes inondées, bâtiments détruits.',risk:'élevé',why:'brutal, littoraux très peuplés.'}];
 svtTask({id:'s8t3',ch:8,n:3,page:210,title:'Identifier une catastrophe géologique, ses risques et ses dangers',
  desc:'Une catastrophe géologique est un événement naturel dangereux dû aux mouvements de la Terre ou aux changements du relief : séisme, éruption volcanique, glissement de terrain, tsunami.',
  list:CG,lab:function(c){return c.lab},
@@ -1933,10 +1958,10 @@ function mes(c,e){var s=bars(c,e);
  if(e>=3){s+=R(20,282,640,64,'rgba(55,138,221,.1)',BL,10,1.5)+T(32,304,'Type de mesure : '+c.typ,{a:'start',s:14,b:1,f:BL})+par(32,324,'Car '+c.car,94,{a:'start',s:12.5,lh:16}).svg}
  return s}
 var CM=[
- {lab:'Exemple : les digues contre les crues',ti:'Maisons inondées par année',yl:'Maisons inondées',y0:2018,nb:3,v:[90,115,140,85,60,50,40],mx:160,nom:'inondation',me:'construction de digues de protection',av:'le nombre de maisons inondées augmente jusqu’à 140 en 2020.',ap:'il diminue jusqu’à 40 en 2024.',typ:'prévention',car:'elle est mise en place avant la catastrophe pour réduire ses effets. Autre mesure : curer l’oued, interdire de construire en zone inondable.'},
- {lab:'Binôme : les pare-feux en forêt',ti:'Surface brûlée par année',yl:'Surface brûlée (ha)',y0:2018,nb:3,v:[1200,1800,2500,1500,900,700,500],mx:3000,nom:'incendie de forêt',me:'installation de pare-feux',av:'la surface brûlée augmente jusqu’à 2 500 ha en 2020.',ap:'elle diminue jusqu’à 500 ha en 2024.',typ:'prévention',car:'les pare-feux sont installés avant l’incendie pour limiter sa propagation. Autre mesure : surveillance, débroussaillage, interdiction du feu en été.'},
- {lab:'Seul : l’économie d’eau',ti:'Eau consommée par ménage et par année',yl:'Eau (m³)',y0:2018,nb:3,v:[180,190,200,170,150,140,130],mx:240,nom:'sécheresse',me:'campagnes de sensibilisation à l’économie d’eau',av:'la consommation augmente jusqu’à 200 m³ en 2020.',ap:'elle diminue jusqu’à 130 m³ en 2024.',typ:'prévention',car:'elle agit avant les pénuries pour réduire la consommation. Autre mesure : irrigation au goutte-à-goutte, dessalement de l’eau de mer.'},
- {lab:'Variante : l’hébergement des sinistrés',ti:'Durée de retour à la normale après une crue (jours)',yl:'Durée (jours)',y0:2018,nb:3,v:[30,35,40,20,14,10,7],mx:48,nom:'inondation',me:'centres d’hébergement et équipes de secours',av:'le retour à la normale prend jusqu’à 40 jours en 2020.',ap:'il ne dure plus que 7 jours en 2024.',typ:'gestion',car:'elle intervient pendant et après la catastrophe pour aider les victimes. Autre mesure : distribution d’eau et de vivres, relogement.'}];
+ {lab:'Exemple : les digues contre les crues',ti:'Maisons inondées par année',yl:'Maisons inondées',y0:2018,nb:3,v:[90,115,140,85,60,50,40],mx:160,nom:'inondation',me:'construction de digues',av:'hausse jusqu’à 140 maisons en 2020.',ap:'baisse jusqu’à 40 en 2024.',typ:'prévention',car:'elle agit avant la crue. Autre mesure : curer l’oued.'},
+ {lab:'Binôme : les pare-feux en forêt',ti:'Surface brûlée par année',yl:'Surface brûlée (ha)',y0:2018,nb:3,v:[1200,1800,2500,1500,900,700,500],mx:3000,nom:'incendie de forêt',me:'installation de pare-feux',av:'hausse jusqu’à 2 500 ha en 2020.',ap:'baisse jusqu’à 500 ha en 2024.',typ:'prévention',car:'ils agissent avant l’incendie. Autre mesure : surveillance, débroussaillage.'},
+ {lab:'Seul : l’économie d’eau',ti:'Eau consommée par ménage et par année',yl:'Eau (m³)',y0:2018,nb:3,v:[180,190,200,170,150,140,130],mx:240,nom:'sécheresse',me:'campagnes d’économie d’eau',av:'hausse jusqu’à 200 m³ en 2020.',ap:'baisse jusqu’à 130 m³ en 2024.',typ:'prévention',car:'elle agit avant les pénuries. Autre mesure : goutte-à-goutte, dessalement.'},
+ {lab:'Variante : l’hébergement des sinistrés',ti:'Durée de retour à la normale après une crue (jours)',yl:'Durée (jours)',y0:2018,nb:3,v:[30,35,40,20,14,10,7],mx:48,nom:'inondation',me:'centres d’hébergement et secours',av:'jusqu’à 40 jours en 2020.',ap:'seulement 7 jours en 2024.',typ:'gestion',car:'elle intervient après la catastrophe pour aider les victimes. Autre mesure : eau, vivres, relogement.'}];
 svtTask({id:'s8t2',ch:8,n:2,page:206,title:'Prévenir et gérer les risques liés aux catastrophes météorologiques',
  desc:'Une mesure de prévention agit avant la catastrophe pour réduire le risque ; une mesure de gestion agit pendant ou après pour limiter les dégâts et aider les victimes.',
  list:CM,lab:function(c){return c.lab},
@@ -1949,10 +1974,10 @@ svtTask({id:'s8t2',ch:8,n:2,page:206,title:'Prévenir et gérer les risques lié
  draw:function(c,e){return mes(c,e)}});
 
 var CP=[
- {lab:'Exemple : constructions parasismiques',ti:'Bâtiments endommagés après un séisme (%)',yl:'Bâtiments touchés (%)',y0:2016,nb:3,v:[60,70,65,35,25,15,10],mx:80,nom:'séisme',me:'normes de construction parasismique',av:'plus de 60 % des bâtiments sont touchés.',ap:'seulement 10 % en 2022.',typ:'prévention',car:'elle est appliquée avant le séisme. Autre mesure : éducation de la population, exercices d’évacuation.'},
- {lab:'Binôme : alerte et évacuation (tsunami)',ti:'Nombre de victimes par événement',yl:'Victimes',y0:2016,nb:3,v:[400,520,600,120,60,30,20],mx:700,nom:'tsunami',me:'système d’alerte et plan d’évacuation du littoral',av:'les victimes atteignent 600.',ap:'elles tombent à 20.',typ:'prévention',car:'l’alerte permet d’évacuer avant l’arrivée de la vague. Autre mesure : digues, zones refuges.'},
- {lab:'Seul : drainage et reboisement des pentes',ti:'Glissements de terrain par an',yl:'Glissements',y0:2016,nb:3,v:[12,15,20,12,8,5,3],mx:24,nom:'glissement de terrain',me:'drainage des eaux et reboisement des pentes',av:'il y a jusqu’à 20 glissements par an.',ap:'ils passent à 3.',typ:'prévention',car:'ces travaux stabilisent le sol avant les pluies. Autre mesure : interdire de construire sur les pentes instables.'},
- {lab:'Variante : secours après un séisme',ti:'Durée des opérations de secours (jours)',yl:'Durée (jours)',y0:2016,nb:3,v:[25,30,28,15,10,7,5],mx:40,nom:'séisme',me:'équipes de secours et centres d’hébergement',av:'les secours prennent jusqu’à 30 jours.',ap:'cinq jours seulement en 2022.',typ:'gestion',car:'elle intervient après le séisme pour sauver et abriter. Autre mesure : soins, tentes, distribution de vivres.'}];
+ {lab:'Exemple : constructions parasismiques',ti:'Bâtiments endommagés après un séisme (%)',yl:'Bâtiments touchés (%)',y0:2016,nb:3,v:[60,70,65,35,25,15,10],mx:80,nom:'séisme',me:'normes de construction parasismique',av:'plus de 60 % des bâtiments touchés.',ap:'seulement 10 % en 2022.',typ:'prévention',car:'elle agit avant le séisme. Autre mesure : exercices d’évacuation.'},
+ {lab:'Binôme : alerte et évacuation (tsunami)',ti:'Nombre de victimes par événement',yl:'Victimes',y0:2016,nb:3,v:[400,520,600,120,60,30,20],mx:700,nom:'tsunami',me:'alerte et évacuation du littoral',av:'jusqu’à 600 victimes.',ap:'20 victimes seulement.',typ:'prévention',car:'l’alerte permet d’évacuer avant la vague. Autre mesure : digues, zones refuges.'},
+ {lab:'Seul : drainage et reboisement des pentes',ti:'Glissements de terrain par an',yl:'Glissements',y0:2016,nb:3,v:[12,15,20,12,8,5,3],mx:24,nom:'glissement de terrain',me:'drainage et reboisement des pentes',av:'jusqu’à 20 glissements par an.',ap:'3 glissements par an.',typ:'prévention',car:'ils stabilisent le sol avant les pluies. Autre mesure : interdire de construire sur les pentes.'},
+ {lab:'Variante : secours après un séisme',ti:'Durée des opérations de secours (jours)',yl:'Durée (jours)',y0:2016,nb:3,v:[25,30,28,15,10,7,5],mx:40,nom:'séisme',me:'secours et centres d’hébergement',av:'secours jusqu’à 30 jours.',ap:'cinq jours seulement en 2022.',typ:'gestion',car:'elle intervient après le séisme. Autre mesure : soins, tentes, vivres.'}];
 svtTask({id:'s8t4',ch:8,n:4,page:214,title:'Prévenir et gérer les risques liés aux catastrophes géologiques',
  desc:'Contre les séismes, éruptions, glissements et tsunamis, on prévoit avant (construction, alerte, éducation) et on gère pendant et après (secours, hébergement).',
  list:CP,lab:function(c){return c.lab},
@@ -2002,16 +2027,16 @@ function pn(x,y,items,n,sz,lh,ig){var out='';lh=lh||21;items.forEach(function(it
 function cc(y,lines,col,sz){var o='';lines.forEach(function(l,i){o+=T(340,y+i*24,l,{s:sz||15,b:1,f:col})});return o}
 
 /* ---------- s7t1 · Apparition de la vie ---------- */
-var EV={'4.6':'formation de la Terre','4':'formation des océans','3.5':'apparition des cyanobactéries','2.4':'grande oxygénation (le dioxygène augmente)','0.5':'apparition des plantes terrestres','0.43':'apparition des arthropodes terrestres','0.38':'apparition des tétrapodes'};
+var EV={'4.6':'formation de la Terre','4':'formation des océans','3.5':'apparition des cyanobactéries','2.4':'grande oxygénation (O₂ augmente)','0.5':'apparition des plantes terrestres','0.43':'apparition des arthropodes terrestres','0.38':'apparition des tétrapodes'};
 var CV={O2:['Dioxygène (O₂)',GN,[[4.6,0],[2.5,0],[2,3],[1,5],[0.6,15],[0.4,21],[0,21]]],
  CO2:['Dioxyde de carbone (CO₂)',RD,[[4.6,45],[4,35],[2.5,20],[1,6],[0,1]]],
  H2O:['Vapeur d’eau (H₂O)',BL,[[4.6,40],[4,20],[3,6],[1,2],[0,1]]],
  N2:['Azote (N₂)','#7a6a99',[[4.6,10],[3,35],[2,60],[1,72],[0,78]]]};
 var A1=[
- {lab:'Exemple : de la Terre primitive à la Terre actuelle',cv:['O2','CO2','H2O'],ev:['4','0.5'],txt:['La Terre s’est refroidie : la vapeur d’eau s’est condensée et a formé les océans.','Les premiers êtres vivants sont apparus dans l’eau ; leur activité a augmenté le dioxygène.']},
- {lab:'Binôme : O₂, CO₂ et N₂',cv:['O2','CO2','N2'],ev:['3.5','0.43'],txt:['Les cyanobactéries (3,5 Ga) produisent du dioxygène par photosynthèse.','Le CO₂ diminue, le N₂ devient le gaz principal, le O₂ augmente.']},
- {lab:'Seul : la formation des océans',cv:['O2','CO2','H2O'],ev:['4','2.4'],txt:['La vapeur d’eau a diminué : elle s’est condensée en océans (il y a 4 Ga).','Il y a 2,4 Ga, le dioxygène augmente fortement : c’est la grande oxygénation.']},
- {lab:'Variante : la grande oxygénation',cv:['O2','CO2','N2'],ev:['3.5','2.4'],txt:['Les premiers organismes photosynthétiques vivent dans les océans.','Leur activité libère du O₂ : la Terre devient peu à peu favorable à la vie.']}];
+ {lab:'Exemple : de la Terre primitive à la Terre actuelle',cv:['O2','CO2','H2O'],ev:['4','0.5'],txt:['La Terre refroidie : la vapeur d’eau forme les océans.','Les premiers êtres vivants augmentent le dioxygène.']},
+ {lab:'Binôme : O₂, CO₂ et N₂',cv:['O2','CO2','N2'],ev:['3.5','0.43'],txt:['Les cyanobactéries (3,5 Ga) produisent du dioxygène.','CO₂ baisse, N₂ devient majoritaire, O₂ augmente.']},
+ {lab:'Seul : la formation des océans',cv:['O2','CO2','H2O'],ev:['4','2.4'],txt:['La vapeur d’eau se condense en océans (4 Ga).','À 2,4 Ga : grande oxygénation.']},
+ {lab:'Variante : la grande oxygénation',cv:['O2','CO2','N2'],ev:['3.5','2.4'],txt:['Les organismes photosynthétiques vivent dans les océans.','Ils libèrent du O₂ : la Terre devient favorable à la vie.']}];
 svtTask({id:'s7t1',ch:7,n:1,page:150,title:'Expliquer l’apparition de la vie sur Terre',
  desc:'La Terre primitive (chaude, sans océans, sans vie) a changé : refroidissement, océans, atmosphère modifiée par les premiers êtres vivants.',
  list:A1,lab:function(c){return c.lab},
@@ -2027,6 +2052,8 @@ svtTask({id:'s7t1',ch:7,n:1,page:150,title:'Expliquer l’apparition de la vie s
   for(v=0;v<=100;v+=20)s+=L(x0,Y(v),x0+w,Y(v),'#d8d6cc',1)+T(x0-6,Y(v)+5,String(v),{a:'end',s:13,c:'ts'});
   [4.6,4,3,2,1,0].forEach(function(t){s+=L(X(t),y0,X(t),y0+h,'#e6e4da',1)+T(X(t),y0+h+18,fr(t,t%1?1:0),{s:13,c:'ts'})});
   s+=L(x0,y0,x0,y0+h,GRIS,2)+L(x0,y0+h,x0+w,y0+h,GRIS,2)+T(x0+w,y0+h+38,'Temps (milliards d’années)',{a:'end',s:13,b:1})+T(x0-6,y0-10,'Atmosphère (%)',{a:'start',s:13,b:1});
+  s+='<defs><linearGradient id="vlc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7a6a"/><stop offset="1" stop-color="#5a4a3e"/></linearGradient><radialGradient id="vsm" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#9a9a9a" stop-opacity=".85"/><stop offset="1" stop-color="#cfcfcf" stop-opacity="0"/></radialGradient></defs>';
+  s+='<g transform="translate(250 66)"><ellipse cx="46" cy="-4" rx="22" ry="12" style="fill:url(#vsm)"/><ellipse cx="62" cy="-18" rx="17" ry="10" style="fill:url(#vsm)"/><ellipse cx="50" cy="-30" rx="12" ry="7" style="fill:url(#vsm)"/>'+PA('M0 68L36 22L46 26L56 22L92 68Z','#4a3b30',1.5,'url(#vlc)')+PA('M40 24Q46 40 44 52M50 24Q58 36 62 56','#e8521a',2.2)+PA('M36 22L46 26L56 22L50 18L42 18Z','#f2a03a',1,'#f2a03a')+T(46,86,'Volcanisme : dégazage',{s:11,f:'#7a3b12'})+'</g>';
   c.cv.forEach(function(k){var cu=CV[k],d=cu[2].map(function(p,j){return (j?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)}).join('');s+=PA(d,cu[1],3)});
   var lx=x0;c.cv.forEach(function(k){s+=L(lx,22,lx+22,22,CV[k][1],4)+T(lx+28,27,CV[k][0],{a:'start',s:13,f:CV[k][1],b:1});lx+=CV[k][0].length*7.4+48});
   if(e>=2)c.ev.forEach(function(t,j){s+=L(X(+t),y0,X(+t),y0+h,OR,2,'5 4')+C(X(+t),y0+h,5,OR)});
@@ -2040,24 +2067,24 @@ svtTask({id:'s7t1',ch:7,n:1,page:150,title:'Expliquer l’apparition de la vie s
 /* ---------- s7t2 · Facteurs géodynamiques externes ---------- */
 function rock(x,y,w,h,f){return R(x,y,w,h,f||'#b9b6ac','#77736c',6,2)}
 var A2=[
- {lab:'Exemple : eau de pluie et roche calcaire',iv:'le type d’eau versée : eau de pluie (légèrement acide) ou eau du robinet, pendant 8 jours.',dv:'les trous de dissolution à la surface de chaque bloc de calcaire.',res:'Seul le bloc arrosé d’eau de pluie présente des trous de dissolution.',cl:['L’eau de pluie, légèrement acide, dissout le calcaire : elle élargit les fissures','et forme, sur une longue période, des conduits puis des grottes.'],
+ {lab:'Exemple : eau de pluie et roche calcaire',iv:'le type d’eau : pluie (acide) ou robinet, 8 jours.',dv:'les trous de dissolution sur le calcaire.',res:'Seul le bloc arrosé d’eau de pluie a des trous.',cl:['L’eau de pluie, légèrement acide, dissout le calcaire :','elle forme des conduits puis des grottes.'],
   dr:function(e){var s=T(110,60,'Eau de pluie',{s:14,b:1,f:BL})+T(270,60,'Eau du robinet',{s:14,b:1,f:BL}),i;
    [0,1].forEach(function(k){var x=k?220:60;for(i=0;i<3;i++)s+=P('M'+(x+22+i*30)+' 80q-5 10 0 16q5 -6 0 -16Z',EAU,1.5,EAU)+L(x+22+i*30,100,x+22+i*30,128,EAU,1.5,'3 4');s+=rock(x,140,100,70,k?'#c8c5bb':'#bdb9ae')});
    if(e>=2)[[82,160],[100,176],[124,158],[138,182],[96,196],[116,200]].forEach(function(p){s+=C(p[0]-12,p[1],5,'#4a4742')});
    return s+T(110,236,e>=2?'trous de dissolution':'bloc de calcaire',{s:13,c:'ts'})+T(270,236,e>=2?'surface intacte':'bloc de calcaire',{s:13,c:'ts'})}},
- {lab:'Binôme : le vent et les rochers champignons',iv:'la vitesse du vent (8, 10, 12 … 24 m/s) dans une soufflerie chargée de sable, 15 min à chaque vitesse.',dv:'la quantité d’érosion éolienne (masse de roche usée).',res:'Plus le vent est rapide, plus l’érosion augmente ; elle agit surtout à la base du rocher.',cl:['Le vent chargé de sable use davantage la base de la roche (le sable est près du sol) :','il creuse un « pied » étroit et forme un rocher en champignon.'],
+ {lab:'Binôme : le vent et les rochers champignons',iv:'la vitesse du vent (8 à 24 m/s), soufflerie avec sable.',dv:'l’érosion éolienne (masse de roche usée).',res:'Plus le vent est rapide, plus l’érosion augmente, surtout à la base.',cl:['Le sable, près du sol, use la base de la roche :','il se forme un rocher en champignon.'],
   dr:function(e){var s='',i;for(i=0;i<3;i++)s+=arw(30,100+i*30,96,100+i*30,BL,2.5);s+=T(62,76,'vent + sable',{s:13,b:1,f:BL});
    if(e>=2)s+=P('M170 214L196 214L204 150Q150 148 150 118Q165 92 210 92Q262 92 270 120Q262 150 218 150L222 214L290 214',GRIS,0,'none')+P('M170 214L192 214L202 156Q140 150 140 120Q155 88 215 88Q285 88 292 122Q285 156 224 156L234 214L262 214Z','#77736c',2,'#b9b6ac');
    else s+=P('M150 214L150 100Q150 92 158 92L262 92Q270 92 270 100L270 214Z','#77736c',2,'#b9b6ac');
    for(i=0;i<7;i++)s+=C(120+hz(i)*60,190+hz(i+9)*22,2.5,'#c9a227');
    return s+L(110,214,330,214,GRIS,3)+T(220,240,e>=2?'rocher champignon':'roche avant l’érosion',{s:13,c:'ts'})}},
- {lab:'Seul : le gel et le dégel des roches',iv:'l’action du gel et du dégel : un lot de roches congelé puis décongelé (10 fois), l’autre lot gardé comme témoin.',dv:'l’état des roches : fissuration et fragments produits.',res:'Le lot témoin reste intact ; le lot gel-dégel est fissuré et produit des fragments.',cl:['L’eau infiltrée dans les fissures gèle et augmente de volume : la roche éclate.','Les fragments (sédiments) s’accumulent en bas de la montagne.'],
+ {lab:'Seul : le gel et le dégel des roches',iv:'le gel et dégel (10 fois) ; l’autre lot est témoin.',dv:'la fissuration et les fragments produits.',res:'Le lot témoin reste intact ; l’autre est fissuré.',cl:['L’eau gèle dans les fissures et augmente de volume : la roche éclate.','Les fragments s’accumulent au pied de la montagne.'],
   dr:function(e){var s=T(110,56,'Plateau témoin',{s:14,b:1,f:BL})+T(270,56,'Congélateur ❄',{s:14,b:1,f:BL});
    [0,1].forEach(function(k){var x=k?220:60;s+=R(x,150,100,70,'rgba(55,138,221,.12)',GRIS,6,2);
     if(k&&e>=2){s+=rock(x+8,168,34,40)+rock(x+56,172,34,36)+L(x+25,168,x+22,190,'#3b3a36',2)+L(x+22,190,x+30,208,'#3b3a36',2)+L(x+72,172,x+76,190,'#3b3a36',2)+[0,1,2,3].map(function(j){return C(x+18+j*20,216,3,'#8a867c')}).join('')}
     else s+=rock(x+8,168,34,40)+rock(x+56,172,34,36)});
    return s+T(110,246,'roches intactes',{s:13,c:'ts'})+T(270,246,e>=2?'roches fissurées':'roches',{s:13,c:'ts'})}},
- {lab:'Variante : les vagues et la falaise',iv:'la présence de galets et de sable dans les vagues (vague chargée ou vague d’eau seule).',dv:'le creusement de la base de la falaise.',res:'La vague chargée de galets creuse la base de la falaise plus vite que l’eau seule.',cl:['Les vagues chargées de galets et de sable frappent la base de la falaise :','elle se creuse, s’effondre et recule.'],
+ {lab:'Variante : les vagues et la falaise',iv:'galets et sable dans les vagues, ou eau seule.',dv:'le creusement de la base de la falaise.',res:'La vague chargée de galets creuse plus vite.',cl:['Les vagues chargées frappent la base de la falaise :','elle se creuse, s’effondre et recule.'],
   dr:function(e){var s=R(20,170,150,60,'rgba(55,138,221,.35)','none',0,0),i;
    s+=PA('M20 170Q45 150 70 170T120 170T170 170',EAU,3);for(i=0;i<5;i++)s+=C(60+i*20,196+(i%2)*8,5,'#9a9485','#6b675d');
    s+=P(e>=2?'M170 60L300 60L300 230L170 230L170 188Q196 178 196 168L170 150Z':'M170 60L300 60L300 230L170 230Z','#77736c',2,'#c8c5bb');
@@ -2081,20 +2108,20 @@ svtTask({id:'s7t2',ch:7,n:2,page:157,title:'Changements des paysages : facteurs 
 /* ---------- s7t3 · Facteurs géodynamiques internes ---------- */
 var A3=[
  {lab:'Exemple : compression, plis et failles inverses',type:'comp',X:[5,10,15,20,30],Y:[2,5,10,15,25],xn:'Compression (%)',yn:'Soulèvement (%)',
-  iv:'la compression des couches (% de leur longueur)',dv:'le soulèvement du terrain (% de la hauteur des couches)',
-  hy:'Si on fait subir à des couches rocheuses une compression, alors elles se soulèvent.',
+  iv:'la compression des couches (%)',dv:'le soulèvement du terrain (%)',
+  hy:'Si des couches subissent une compression, alors elles se soulèvent.',
   rs:'Les résultats obtenus correspondent aux résultats attendus : plus la compression est forte, plus le soulèvement est grand.',ok:'validée',
-  cl:'La compression des couches horizontales forme des plis et des failles inverses : le terrain est raccourci et soulevé.'},
+  cl:'La compression forme plis et failles inverses : terrain raccourci et soulevé.'},
  {lab:'Binôme : compression et pli',type:'pli',X:[2,5,7,10],Y:[18,20,26,42],xn:'Distance de compression (cm)',yn:'Inclinaison des couches (°)',
-  iv:'la distance de compression (cm)',dv:'l’angle d’inclinaison des couches (°)',
-  hy:'Si les couches subissent une compression, alors elles s’inclinent des deux côtés et forment un pli.',
+  iv:'la distance de compression (cm)',dv:'l’inclinaison des couches (°)',
+  hy:'Si les couches sont comprimées, alors elles s’inclinent et forment un pli.',
   rs:'Les résultats obtenus correspondent aux résultats attendus : plus la compression augmente, plus l’inclinaison augmente.',ok:'validée',
-  cl:'La compression plisse les couches, qui s’inclinent des deux côtés et forment un pli (anticlinal ou synclinal).'},
+  cl:'La compression plisse les couches (anticlinal, synclinal).'},
  {lab:'Seul : extension et faille normale',type:'ext',X:[1,2,4,6],Y:[20,80,150,200],xn:'Distance de distension (cm)',yn:'Hauteur du rejet (mm)',
-  iv:'la distance de distension (cm)',dv:'la hauteur du rejet de la faille (mm)',
-  hy:'Si une couche subit une extension, alors elle se casse et un bloc s’effondre (faille normale).',
+  iv:'la distance de distension (cm)',dv:'le rejet de la faille (mm)',
+  hy:'Si une couche subit une extension, alors elle casse et un bloc s’effondre.',
   rs:'Les résultats obtenus correspondent aux résultats attendus : plus la distension augmente, plus le rejet de la faille augmente.',ok:'validée',
-  cl:'L’extension du terrain provoque des failles normales : une partie du terrain s’affaisse et s’abaisse.'}];
+  cl:'L’extension forme des failles normales : le terrain s’affaisse.'}];
 function t3fig(c,e){var s=R(14,64,270,150,'var(--bg)',GRIS,6,1.5),i,k=e>=1?1:.5;
  if(c.type==='ext'){var d=e>=2?26:0;
   s+=R(40,120,100,60,'#d9c9a3','#77736c',0,2)+R(150+d,120+d*.9,100,60,'#cbb88c','#77736c',0,2)+R(40,100,100,20,'#b9a47a','#77736c',0,2)+R(150+d,100+d*.9,100,20,'#b9a47a','#77736c',0,2);
@@ -2125,25 +2152,28 @@ svtTask({id:'s7t3',ch:7,n:3,page:161,title:'Changements des paysages : facteurs 
 
 /* ---------- s7t4 · Cycle orogénique ---------- */
 function sect(x,y,w,h,ty,e){var s=R(x,y,w,h,'var(--bg)',GRIS,6,1.5),mx=x+w/2,i;
- var b=y+h-14;
- if(ty==='ext'){s+=PA('M'+(x+8)+' '+(y+50)+'L'+(mx-50)+' '+(y+50)+'L'+(mx-20)+' '+(y+66)+'L'+(mx+20)+' '+(y+66)+'L'+(mx+50)+' '+(y+50)+'L'+(x+w-8)+' '+(y+50)+'L'+(x+w-8)+' '+b+'L'+(x+8)+' '+b+'Z','#9a9485',1.5,'#d9c9a3');
+ var b=y+h-14; var gid='cr'+Math.round(x),mid='mn'+Math.round(x);
+ s+='<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3d2aa"/><stop offset=".5" stop-color="#cdb98b"/><stop offset="1" stop-color="#b7a278"/></linearGradient><linearGradient id="'+mid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b27a"/><stop offset="1" stop-color="#d9743f"/></linearGradient><linearGradient id="sk'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcecf8"/><stop offset="1" stop-color="#f7fbff"/></linearGradient></defs>';
+ s+='<rect x="'+(x+1)+'" y="'+(y+1)+'" width="'+(w-2)+'" height="'+(h-2)+'" rx="5" style="fill:url(#sk'+gid+')"/>';
+ s+='<rect x="'+(x+8)+'" y="'+b+'" width="'+(w-16)+'" height="11" style="fill:url(#'+mid+');opacity:.9"/>'+T(x+w-12,b+9,'manteau',{s:8,a:'end',c:'#7a3b12'});
+ if(ty==='ext'){s+=PA('M'+(x+8)+' '+(y+50)+'L'+(mx-50)+' '+(y+50)+'L'+(mx-20)+' '+(y+66)+'L'+(mx+20)+' '+(y+66)+'L'+(mx+50)+' '+(y+50)+'L'+(x+w-8)+' '+(y+50)+'L'+(x+w-8)+' '+b+'L'+(x+8)+' '+b+'Z','#8c8068',1.5,'url(#'+gid+')');
   s+=PA('M'+(mx-20)+' '+(y+66)+'L'+(mx+20)+' '+(y+66)+'L'+(mx+30)+' '+(y+82)+'L'+(mx-30)+' '+(y+82)+'Z','none',0,'#6b8bb0');
   s+=L(mx-50,y+50,mx-20,y+66,RD,2.5)+L(mx+50,y+50,mx+20,y+66,RD,2.5)+arw(x+34,y+28,x+12,y+28,BL,2.5)+arw(x+w-34,y+28,x+w-12,y+28,BL,2.5);
   s+=T(mx,y+22,'extension',{s:12,b:1,f:BL})}
- else{s+=PA('M'+(x+8)+' '+(y+56)+'L'+(x+w*.3)+' '+(y+56)+'Q'+(mx)+' '+(y+4)+' '+(x+w*.7)+' '+(y+56)+'L'+(x+w-8)+' '+(y+56)+'L'+(x+w-8)+' '+b+'L'+(x+8)+' '+b+'Z','#9a9485',1.5,'#d9c9a3');
+ else{s+=PA('M'+(x+8)+' '+(y+56)+'L'+(x+w*.3)+' '+(y+56)+'Q'+(mx)+' '+(y+4)+' '+(x+w*.7)+' '+(y+56)+'L'+(x+w-8)+' '+(y+56)+'L'+(x+w-8)+' '+b+'L'+(x+8)+' '+b+'Z','#8c8068',1.5,'url(#'+gid+')');
   s+=L(mx-30,y+50,mx-6,y+70,RD,2.5)+L(mx+30,y+50,mx+6,y+70,RD,2.5)+PA('M'+(x+8)+' '+(y+74)+'Q'+mx+' '+(y+100)+' '+(x+w-8)+' '+(y+74),GRIS,1.5)+arw(x+10,y+22,x+34,y+22,BL,2.5)+arw(x+w-10,y+22,x+w-34,y+22,BL,2.5);
   s+=T(mx,y+22,'compression',{s:12,b:1,f:BL})}
  return s}
 var ST4=['Ouverture du bassin','Fermeture du bassin','Chaîne de montagnes','Pénéplanation'];
 var A4=[
- {lab:'Exemple : les Alpes',ctx:[['Contexte extensif','ext','Failles normales, amincissement de la lithosphère, océan alpin.'],['Contexte compressif','comp','L’océan se ferme : chevauchements, plis, lithosphère épaissie.']],cur:2,
-  now:'Les Alpes sont à l’étape de formation des montagnes.',nx:'Étape suivante : la pénéplanation. Les Alpes seront érodées, le relief s’abaissera jusqu’à une surface presque plane.'},
- {lab:'Binôme : les Andes',ctx:[['−20 à −10 Ma : compression','comp','La plaque de Nazca se rapproche de la plaque sud-américaine.'],['−10 Ma à aujourd’hui : compression','comp','Raccourcissement et épaississement : la chaîne s’élève.']],cur:2,
-  now:'Les Andes sont à l’étape de formation des montagnes.',nx:'Étape suivante : la pénéplanation. L’érosion usera la chaîne et le relief deviendra de plus en plus bas.'},
- {lab:'Seul : le Haut Atlas',ctx:[['−200 à −65 Ma : extension','ext','Ouverture d’un bassin, failles normales, sédimentation.'],['−65 Ma à aujourd’hui : compression','comp','Les plaques se rapprochent : plis, failles inverses, soulèvement.']],cur:2,
-  now:'Le Haut Atlas est à l’étape de formation des montagnes (chaîne plus récente que l’Anti-Atlas).',nx:'Étape suivante : la pénéplanation. L’érosion abaissera progressivement les reliefs.'},
- {lab:'Variante : l’Anti-Atlas',ctx:[['Chaîne très ancienne','comp','Sa formation par compression est terminée depuis très longtemps.'],['Aujourd’hui','comp','L’érosion a arrondi les reliefs, moins élevés.']],cur:3,
-  now:'L’Anti-Atlas est à l’étape de pénéplanation.',nx:'À long terme : une surface presque plane ; un nouveau cycle pourra commencer (ouverture d’un bassin).'}];
+ {lab:'Exemple : les Alpes',ctx:[['Contexte extensif','ext','Failles normales, lithosphère amincie, océan alpin.'],['Contexte compressif','comp','L’océan se ferme : plis, chevauchements, épaississement.']],cur:2,
+  now:'Les Alpes : étape de formation des montagnes.',nx:'Ensuite : pénéplanation. L’érosion abaissera le relief.'},
+ {lab:'Binôme : les Andes',ctx:[['−20 à −10 Ma : compression','comp','Nazca se rapproche de la plaque sud-américaine.'],['−10 Ma à aujourd’hui : compression','comp','Raccourcissement, épaississement : la chaîne s’élève.']],cur:2,
+  now:'Les Andes : étape de formation des montagnes.',nx:'Ensuite : pénéplanation. L’érosion abaissera la chaîne.'},
+ {lab:'Seul : le Haut Atlas',ctx:[['−200 à −65 Ma : extension','ext','Ouverture d’un bassin, failles normales, sédimentation.'],['−65 Ma à aujourd’hui : compression','comp','Plaques rapprochées : plis, failles inverses, soulèvement.']],cur:2,
+  now:'Haut Atlas : formation des montagnes (chaîne récente).',nx:'Ensuite : pénéplanation, par érosion.'},
+ {lab:'Variante : l’Anti-Atlas',ctx:[['Chaîne très ancienne','comp','Formation par compression terminée depuis longtemps.'],['Aujourd’hui','comp','Érosion : reliefs arrondis, moins élevés.']],cur:3,
+  now:'Anti-Atlas : étape de pénéplanation.',nx:'À long terme : surface plane ; nouveau cycle possible.'}];
 svtTask({id:'s7t4',ch:7,n:4,page:165,title:'Modifications de la lithosphère lors d’un cycle orogénique',
  desc:'Un cycle orogénique est la succession d’événements tectoniques qui mène à la formation d’une chaîne de montagnes puis à sa disparition par érosion.',
  list:A4,lab:function(c){return c.lab},
@@ -2164,21 +2194,21 @@ svtTask({id:'s7t4',ch:7,n:4,page:165,title:'Modifications de la lithosphère lor
 /* ---------- s7t5 · Crises biologiques ---------- */
 var A5=[
  {lab:'Exemple : les ammonites',nm:'Nombre de groupes d’ammonites',xmin:-500,ymax:400,ys:100,pts:[[-450,20],[-400,100],[-350,200],[-300,250],[-255,260],[-250,60],[-200,200],[-150,350],[-100,400],[-66,400],[-65,0]],
-  cr:[[-250,'de plus de 50 à moins de 20 groupes'],[-65,'de 400 groupes à 0']],maj:-65,mt:'les ammonites disparaissent (extinction).',
-  ca:'chute d’une météorite, nuage de poussières, disparition du plancton, pluies acides, effet de serre.',dc:'disparition du plancton, acidité de l’eau.',
-  hy:'Je suppose que les pluies acides ont causé la disparition des ammonites parce que l’acidité de l’eau les empêche de former leur coquille.'},
+  cr:[[-250,'de plus de 50 à moins de 20'],[-65,'de 400 groupes à 0']],maj:-65,mt:'les ammonites disparaissent (extinction).',
+  ca:'chute d’une météorite, nuage de poussières, disparition du plancton, pluies acides, effet de serre.',dc:'plancton disparu, eau acide.',
+  hy:'Je suppose que les pluies acides ont causé leur disparition parce que l’acidité empêche la formation de la coquille.'},
  {lab:'Binôme : les trilobites',nm:'Nombre de familles de trilobites',xmin:-600,ymax:80,ys:20,pts:[[-600,5],[-550,30],[-500,70],[-450,60],[-445,50],[-400,42],[-360,38],[-358,22],[-300,15],[-252,12],[-250,0]],
   cr:[[-445,'baisse du nombre de familles'],[-360,'nouvelle baisse'],[-250,'baisse jusqu’à 0']],maj:-250,mt:'les trilobites disparaissent (grande extinction).',
-  ca:'volcanisme de Sibérie, CO₂ et méthane, réchauffement, océans pauvres en O₂ et plus acides.',dc:'manque d’oxygène, acidification (carapaces fragilisées).',
-  hy:'Je suppose que l’acidification des mers a causé la disparition des trilobites parce qu’elle empêche la formation de leurs carapaces.'},
+  ca:'volcanisme de Sibérie, CO₂ et méthane, réchauffement, océans pauvres en O₂ et plus acides.',dc:'manque d’oxygène, acidification.',
+  hy:'Je suppose que l’acidification des mers a causé leur disparition parce qu’elle empêche la formation des carapaces.'},
  {lab:'Seul : les placodermes',nm:'Nombre de familles de placodermes',xmin:-500,ymax:16,ys:4,pts:[[-440,2],[-420,10],[-400,16],[-380,14],[-362,12],[-360,0]],
   cr:[[-360,'de 12 familles à 0']],maj:-360,mt:'les placodermes disparaissent.',
-  ca:'refroidissement brutal, baisse du niveau de la mer et de l’oxygène, concurrence des requins primitifs.',dc:'concurrence : leur armure lourde les rendait peu agiles.',
-  hy:'Je suppose que la concurrence des requins primitifs a causé leur disparition parce que l’armure lourde des placodermes les rendait moins rapides.'},
+  ca:'refroidissement brutal, baisse du niveau de la mer et de l’oxygène, concurrence des requins primitifs.',dc:'concurrence : armure lourde, peu agiles.',
+  hy:'Je suppose que la concurrence des requins a causé leur disparition parce que leur armure lourde les rendait moins rapides.'},
  {lab:'Variante : les cinq grandes crises',nm:'Part des espèces disparues',xmin:-500,ymax:100,ys:25,pts:[[-445,65],[-444,0],[-361,0],[-360,75],[-359,0],[-251,0],[-250,90],[-249,0],[-201,0],[-200,75],[-199,0],[-66,0],[-65,75],[-64,0]],
-  cr:[[-445,'60 à 70 % des espèces marines'],[-360,'75 % des espèces'],[-250,'90 % des espèces'],[-200,'70 à 80 % des espèces'],[-65,'75 % des espèces']],maj:-250,mt:'90 % des espèces terrestres et marines disparaissent.',
-  ca:'glaciation, anoxie des océans, volcanisme massif, impact d’astéroïde.',dc:'volcanisme massif (effet de serre extrême, acidification).',
-  hy:'Je suppose que le volcanisme massif des Trapps de Sibérie a causé la crise de −250 Ma parce qu’il a libéré beaucoup de CO₂ (effet de serre, acidification).'}];
+  cr:[[-445,'60 à 70 % des espèces marines'],[-360,'75 % des espèces'],[-250,'90 % des espèces'],[-200,'70 à 80 % des espèces'],[-65,'75 % des espèces']],maj:-250,mt:'90 % des espèces disparaissent.',
+  ca:'glaciation, anoxie des océans, volcanisme massif, impact d’astéroïde.',dc:'volcanisme massif (effet de serre, acidification).',
+  hy:'Je suppose que le volcanisme des Trapps de Sibérie a causé la crise de −250 Ma parce qu’il a libéré beaucoup de CO₂.'}];
 svtTask({id:'s7t5',ch:7,n:5,page:170,title:'Phénomènes géologiques et crises biologiques',
  desc:'Une crise biologique est une période où un grand nombre d’espèces disparaissent ; elle peut être liée au volcanisme, à un impact de météorite ou à un changement climatique.',
  list:A5,lab:function(c){return c.lab},
@@ -2198,13 +2228,13 @@ svtTask({id:'s7t5',ch:7,n:5,page:170,title:'Phénomènes géologiques et crises 
 /* ---------- s7t6 · Fossiles et environnements ---------- */
 var A6=[
  {lab:'Exemple : marin, littoral, lac',L:[['Calcaire marin','Cérithe (espèce marine)','Milieu marin','#c9c6bc',''],['Sable','Espèces d’eau saumâtre','Littoral','#e3d29c',''],['Calcaire lacustre','Planorbe, limnée (eau douce)','Lac','#b3c4a4','']],
-  cl:'Le milieu est passé du marin au littoral puis au lac : la mer s’est retirée, c’est une régression marine.'},
- {lab:'Binôme : sable à huîtres et calcaire à limnées',L:[['Sable','Huître (fréquente dans le sable)','Littoral','#e3d29c','−35 à −20 Ma'],['Calcaire','Limnée (eau douce)','Lac, eau douce','#b3c4a4','−22 à −20 Ma']],
-  cl:'Du littoral on passe à un lac : la mer s’est retirée du site au cours du temps, c’est une régression marine.'},
- {lab:'Seul : le Haut Atlas près de Marrakech',L:[['Schistes','Foraminifères et coraux','Marin peu profond','#a9a398','−360 à −310 Ma'],['Argile-grès','Empreintes de végétaux, pas d’amphibiens','Continental (terrestre)','#cfa97f','−305 à −210 Ma']],
-  cl:'Le milieu marin peu profond devient continental : la mer a reculé, c’est une régression marine.'},
+  cl:'Du marin au lac : la mer s’est retirée, régression marine.'},
+ {lab:'Binôme : sable à huîtres et calcaire à limnées',L:[['Sable','Huître','Littoral','#e3d29c','−35 à −20 Ma'],['Calcaire','Limnée (eau douce)','Lac, eau douce','#b3c4a4','−22 à −20 Ma']],
+  cl:'Du littoral à un lac : la mer s’est retirée, régression marine.'},
+ {lab:'Seul : le Haut Atlas près de Marrakech',L:[['Schistes','Foraminifères et coraux','Marin peu profond','#a9a398','−360 à −310 Ma'],['Argile-grès','Végétaux, pas d’amphibiens','Continental (terrestre)','#cfa97f','−305 à −210 Ma']],
+  cl:'Du marin au continental : la mer a reculé, régression marine.'},
  {lab:'Variante : la mer avance',L:[['Argile à plantes','Végétaux terrestres','Continental','#cfa97f',''],['Sable à huîtres','Huîtres','Littoral','#e3d29c',''],['Calcaire à ammonites','Ammonites','Mer peu profonde à profonde','#c9c6bc','']],
-  cl:'Du continental on passe au littoral puis à la mer : la mer a avancé vers le continent, c’est une transgression marine.'}];
+  cl:'Du continental à la mer : la mer a avancé, transgression marine.'}];
 svtTask({id:'s7t6',ch:7,n:6,page:174,title:'Changement de l’environnement et fossiles',
  desc:'Un fossile de faciès indique l’environnement où vivait l’organisme ; une succession de fossiles différents dans un même site traduit un changement d’environnement (régression ou transgression marine).',
  list:A6,lab:function(c){return c.lab},
@@ -2223,7 +2253,7 @@ svtTask({id:'s7t6',ch:7,n:6,page:174,title:'Changement de l’environnement et f
     f.slice(0,2).forEach(function(t,j){s+=T(x0+cw[0]+cw[1]/2,yy+(f.length>1?20:28)+j*15,t,{s:12})});
     if(e>=2)v.slice(0,2).forEach(function(t,j){s+=T(x0+cw[0]+cw[1]+cw[2]/2,yy+(v.length>1?20:28)+j*15,t,{s:12,b:1,f:GN})})}}
   if(e>=3)wr(c.cl,86).forEach(function(t,j){s+=T(20,292+j*20,t,{a:'start',s:13,b:1,f:BL})});
-  else s+=T(340,324,e===0?'Observez les couches et leurs fossiles.':e===1?'Notez le fossile de chaque couche (de la plus ancienne à la plus récente).':'Déduisez l’environnement de chaque couche.',{s:13,c:'ts'});
+  else s+=T(340,324,e===0?'Observez les couches et leurs fossiles.':e===1?'Notez le fossile de chaque couche.':'Déduisez l’environnement de chaque couche.',{s:13,c:'ts'});
   return s}});
 
 /* ---------- s7t7 · Histoire de la vie et échelle des temps géologiques ---------- */
@@ -2231,10 +2261,10 @@ var BD=[540,485,445,420,360,300,250,200,145,65,23,2.5,0],PN=['Cambrien','Ordovic
 function pidx(t){for(var i=0;i<12;i++)if(BD[i]>=t&&t>BD[i+1])return i;return t<=0?11:0}
 function ere(i){return i<6?'primaire':i<9?'secondaire':'tertiaire'}
 var A7=[
- {lab:'Exemple : trilobites et fusulines',F:[['Trilobites',540,250,'−540 à −250 Ma','Leur apparition marque le début de l’ère primaire et leur extinction en marque la fin.'],['Fusulines',330,250,'−330 à −250 Ma','Leur extinction marque la fin de l’ère primaire (crise de −250 Ma).']]},
- {lab:'Binôme : Tyrannosaure et Archaeopteryx',F:[['Tyrannosaure',69,65,'−69 à −65 Ma','Il disparaît lors de la crise de −65 Ma, qui marque la fin de l’ère secondaire.'],['Archaeopteryx',150,145,'−150 à −145 Ma','Premier oiseau connu : il vit à la fin du Jurassique, dans l’ère secondaire.']]},
- {lab:'Seul : Purgatorius et Hipparion',F:[['Purgatorius',65,63,'−65,9 à −63 Ma','Ancêtre des primates : il apparaît au début de l’ère tertiaire, juste après la crise de −65 Ma.'],['Hipparion',23,1,'−23 à −1 Ma','Proche des ancêtres des chevaux : il vit du Néogène au Quaternaire.']]},
- {lab:'Variante : ammonites',F:[['Ammonites',400,65,'−400 à −65 Ma','Apparues au Dévonien, elles disparaissent à la fin de l’ère secondaire (crise de −65 Ma).']]}];
+ {lab:'Exemple : trilobites et fusulines',F:[['Trilobites',540,250,'−540 à −250 Ma','Apparition au début du primaire.'],['Fusulines',330,250,'−330 à −250 Ma','Extinction : fin du primaire (−250 Ma).']]},
+ {lab:'Binôme : Tyrannosaure et Archaeopteryx',F:[['Tyrannosaure',69,65,'−69 à −65 Ma','Disparaît à −65 Ma : fin du secondaire.'],['Archaeopteryx',150,145,'−150 à −145 Ma','Premier oiseau : fin du Jurassique (secondaire).']]},
+ {lab:'Seul : Purgatorius et Hipparion',F:[['Purgatorius',65,63,'−65,9 à −63 Ma','Ancêtre des primates : début du tertiaire, après −65 Ma.'],['Hipparion',23,1,'−23 à −1 Ma','Ancêtre des chevaux : du Néogène au Quaternaire.']]},
+ {lab:'Variante : ammonites',F:[['Ammonites',400,65,'−400 à −65 Ma','Apparues au Dévonien, éteintes à la crise de −65 Ma.']]}];
 svtTask({id:'s7t7',ch:7,n:7,page:178,title:'Histoire de la vie et découpage de l’histoire de la Terre',
  desc:'Les grandes crises biologiques et les événements géologiques majeurs ont servi à découper le temps géologique en ères et en périodes ; un fossile stratigraphique aide à dater les roches.',
  list:A7,lab:function(c){return c.lab},
@@ -2255,7 +2285,7 @@ svtTask({id:'s7t7',ch:7,n:7,page:178,title:'Histoire de la vie et découpage de 
    if(e>=1)s+=R(a,y,Math.max(6,b-a),10,k?'rgba(239,159,39,.6)':'rgba(55,138,221,.55)',k?OR:BL,3,1.5)+L(a,y,a,124,k?OR:BL,1,'3 4')+L(b,y,b,124,k?OR:BL,1,'3 4')});
   if(e>=2)c.F.forEach(function(f,k){var i1=pidx(f[1]),i2=pidx(f[2]+.01),t=f[0]+' : '+(i1===i2?'période '+PN[i1]:'du '+PN[i1]+' au '+PN[i2])+' (ère '+ere(i1)+(ere(i1)!==ere(i2)?' puis '+ere(i2):'')+').';s+=T(340,262+k*20,t,{s:13,b:1,f:OR})});
   if(e>=3)wr(c.F.map(function(f){return f[4]}).join(' '),86).forEach(function(l,j){s+=T(20,308+j*19,l,{a:'start',s:13,b:1,f:GN})});
-  else s+=T(340,336,e===0?'Observez la frise du temps géologique (dates en millions d’années).':e===1?'Placez la durée d’existence de chaque fossile.':'Attribuez à chaque fossile la période et l’ère.',{s:13,c:'ts'});
+  else s+=T(340,336,e===0?'Frise du temps géologique (millions d’années).':e===1?'Placez la durée de chaque fossile.':'Attribuez à chaque fossile la période et l’ère.',{s:13,c:'ts'});
   return s}});
 
 /* ---------- exercices et quiz du chapitre 7 ---------- */
