@@ -414,7 +414,7 @@ function optsL(o,f){return Object.keys(o).map(function(k){return[k,f(o[k],k)]})}
 function dom(n,l,t,o){chap(n,t,o);Object.assign(CH[CH.length-1],{lbl:l,lab:'Prêt à réussir'})}
 function opt(a,f){return a.map(function(x,i){return [String(i),f(x)]})}
 var ET={k:'e',l:'Étape (0 à 3)',min:0,max:3,val:0,step:1};
-function txt(y,s,f,z){return T(340,y,s,{s:z||17,b:1,f:f})}
+function txt(y,s,f,z){return T(20,y,s,{a:'start',s:z||17,b:1,f:f})}
 function P(d,c,w,f){return '<path d="'+d+'" fill="'+(f||'none')+'" stroke="'+(c||'var(--tp)')+'" stroke-width="'+(w||2.5)+'" stroke-linejoin="round" stroke-linecap="round"/>'}
 function O(x,y,r,f,st){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+(st||'#333')+'" stroke-width="2"/>'}
 /* tâche à situations multiples : list = tableau de situations ; lab(x) = libellé ; draw(x,e) -> svg (e = étape 0..3) ; rend {svg} ou une chaîne */
@@ -1177,7 +1177,7 @@ function heDraw(c,e){var s='',D=c.D,R_=c.R,P1=D+D,P2=R_+R_,F1=D+R_,pct=c.inc?[25
   [[X1[0]-22,D],[X1[0]+22,R_],[X1[1]-22,D],[X1[1]+22,R_]].forEach(function(g){s+=gam(c,g[0],130,g[1])});
   s+=arw(X1[0],90,X1[0],114,'var(--tp)',2)+arw(X1[1],90,X1[1],114,'var(--tp)',2);
   var G=[D+D,D+R_,R_+D,R_+R_],gx=[385,455,525,595];G.forEach(function(g,i){s+=gbox(c,gx[i],198,g.split('').sort(function(a,b){return a===D?-1:1}).join(''),56)});
-  s+=tl(500,236,c.inc?'25 % '+c.pd+' · 50 % '+c.pm+' · 25 % '+c.pr:'75 % '+c.pd+' · 25 % '+c.pr,32,{s:14,b:1,f:VT,h:18});
+  s+=tl(500,236,c.inc?'25 % '+c.pd+' · 50 % '+c.pm+' · 25 % '+c.pr:'75 % '+c.pd.replace('graines ','')+' · 25 % '+c.pr.replace('graines ',''),32,{s:14,b:1,f:VT,h:18});
   s+=tl(340,292,'Allèles : '+D+' → '+c.pd+(c.inc?'':' (dominant)')+' ; '+R_+' → '+c.pr+(c.inc?' ; '+D+R_+' → '+c.pm:' (récessif)')+'.',86,{s:13.5,h:19,c:'ts'})+tl(340,322,'Chaque gamète porte un allèle ; la fécondation réunit ceux des deux parents.',86,{s:13.5,h:19,f:BL,b:1})}
  else s+=T(500,150,'?',{s:34,b:1,f:OR})+T(500,190,'Croisement 2 : voir l’étape 3',{s:13,c:'ts'})+tl(340,296,'Lignées pures : gamètes identiques ; l’hybride '+F1+' : deux types.',86,{s:13.5,h:19,c:'ts'});
  return s}
@@ -2223,7 +2223,7 @@ svtTask({id:'s7t5',ch:7,n:5,page:170,title:'Phénomènes géologiques et crises 
  ret:['Une crise biologique = disparition d’un grand nombre d’espèces sur une courte période, visible dans les roches sédimentaires.','Causes : volcanisme massif, impact de météorite, glaciation, anoxie des océans.'],
  draw:function(c,e){var ax=axes(40,62,300,138,[c.xmin,0,100,0],[0,c.ymax,c.ys,0],'Temps (Ma)',''),s=T(190,36,c.nm,{s:13,b:1,f:BL})+ax.svg+courbe(ax,c.pts,BL,3,false),p='',y;
   if(e>=1)c.cr.forEach(function(k,i){s+=L(ax.X(k[0]),62,ax.X(k[0]),200,RD,1.5,'4 4')+T(ax.X(k[0])+(i%2?4:0),i%2?76:58,String(k[0]).replace('-','−'),{s:12,b:1,f:RD,a:i%2?'start':'middle'})});
-  if(e>=1){var it=[['Crises repérées',BL,1]];c.cr.forEach(function(k){it.push([String(k[0]).replace('-','−')+' Ma : '+k[1],null,0])});var r=pn(372,60,it,34,12,16);p+=r.svg;y=r.y+4}
+  if(e>=1){var it=[['Crises repérées',BL,1]];c.cr.forEach(function(k){it.push([String(k[0]).replace('-','−')+' Ma : '+k[1],null,0])});var r=pn(372,60,it,52,12,16);p+=r.svg;y=r.y+4}
   if(e>=2){var r2=pn(372,y,[['Crise majeure : '+String(c.maj).replace('-','−')+' Ma, '+c.mt,RD,1],['Causes directes : '+c.dc,OR,0]],34,12,16);p+=r2.svg}
   if(e>=3)wr(c.hy,88).forEach(function(l,i){p+=T(20,280+i*20,l,{a:'start',s:13,b:1,f:GN})});
   return s+p}});
