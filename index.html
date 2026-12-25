@@ -931,25 +931,32 @@ function tag(e,n,px,py,tx,ty,name,anc,given){var a=anc||(tx<px?'end':tx>px?'star
 var FN={testicule:'Produit les spermatozoïdes (gamètes mâles).',ovaire:'Produit les ovules (gamètes femelles).',spermiducte:'Conduit les spermatozoïdes vers l’urètre.',urètre:'Conduit le sperme vers l’extérieur du corps.',pénis:'Dépose les spermatozoïdes dans le vagin.',oviducte:'Conduit l’ovule de l’ovaire vers l’utérus.',utérus:'Assure le développement de l’embryon.',spB:'Conduit les spermatozoïdes vers le cloaque.',ovB:'Conduit l’ovule puis l’œuf jusqu’au cloaque.',clM:'Transmet les spermatozoïdes au cloaque femelle.',clF:'Reçoit les spermatozoïdes, libère les œufs.'};
 
 /* ============ Chapitre 2 · Tâche 3 : organes reproducteurs des animaux ============ */
-function mamM(ox,oy,e){var s='<g transform="translate('+ox+','+oy+')">';
- s+=PA('M185 118L275 172','#c98a4a',20,'none').replace('stroke-width:20','stroke-width:20')+PA('M185 118L275 172','#f0c9a4',16)+PA('M158 100L275 172','#c98a4a',4);
- s+=PA('M70 168C70 120 105 82 158 100','#c9778a',5)+'<ellipse cx="70" cy="190" rx="30" ry="21" style="fill:#e9b6c0;stroke:#b15d74;stroke-width:2"/>';
+var GD='<defs><radialGradient id="anT" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#f7d3dc"/><stop offset=".6" stop-color="#e29aae"/><stop offset="1" stop-color="#b8566f"/></radialGradient><radialGradient id="anO" cx=".4" cy=".35" r=".85"><stop offset="0" stop-color="#fff0c4"/><stop offset=".6" stop-color="#f3cd6a"/><stop offset="1" stop-color="#c79a22"/></radialGradient><linearGradient id="anP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9dcc0"/><stop offset=".5" stop-color="#eab98d"/><stop offset="1" stop-color="#c98a4a"/></linearGradient><radialGradient id="anC" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f8c9d4"/><stop offset="1" stop-color="#b8566f"/></radialGradient></defs>';
+function tub(d,w,c1,c2){return PA(d,c2||'#a8566e',w+3)+PA(d,c1,w)+'<g transform="translate(-.8,-1)">'+PA(d,'rgba(255,255,255,.5)',Math.max(1.2,w*.22))+'</g>'}
+function foll(x,y,r){return C(x,y,r,'#fff4d6','#c79a22',1.2)+C(x-r*.15,y-r*.1,r*.35,'#f3a8b6','#b8566f',.8)}
+function mamM(ox,oy,e){var s=GD+'<g transform="translate('+ox+','+oy+')">';
+ s+=tub('M185 118L275 172',17,'url(#anP)','#b9814a')+PA('M158 100L275 172','#c98a4a',2.4)+'<ellipse cx="272" cy="170" rx="9" ry="8" transform="rotate(32 272 170)" style="fill:url(#anC);stroke:#a8566e;stroke-width:1.5"/>';
+ s+=tub('M70 168C70 120 105 82 158 100',4.2,'#d98aa0','#a8566e');
+ s+='<ellipse cx="70" cy="190" rx="30" ry="21" style="fill:url(#anT);stroke:#a8566e;stroke-width:2"/><path d="M52 176Q70 166 88 176" style="fill:none;stroke:rgba(255,255,255,.5);stroke-width:2.4;stroke-linecap:round"/>'+PA('M44 196Q54 204 70 206','rgba(120,40,60,.35)',2)+PA('M58 168Q40 178 44 196','#b8566f',1.4)+PA('M76 169Q94 176 98 190','#b8566f',1.4);
  s+=tag(e,1,70,192,70,236,'Testicule','middle')+tag(e,2,98,100,60,60,'Spermiducte','middle')+tag(e,3,200,128,170,68,'Urètre','middle')+tag(e,4,262,166,262,212,'Pénis','middle');
  return s+'</g>'}
-function mamF(ox,oy,e){var s='<g transform="translate('+ox+','+oy+')">';
- s+=PA('M65 62C90 28 125 55 122 98','#c9778a',5)+PA('M235 62C210 28 175 55 178 98','#c9778a',5);
- s+=PA('M122 98L150 138L178 98','#e6b7c4',17)+PA('M150 134L150 188','#e6b7c4',30)+PA('M150 186L150 240','#d98aa0',18);
- s+='<ellipse cx="55" cy="70" rx="18" ry="12" style="fill:#f3d27a;stroke:#b08a20;stroke-width:2"/><ellipse cx="245" cy="70" rx="18" ry="12" style="fill:#f3d27a;stroke:#b08a20;stroke-width:2"/>';
+function mamF(ox,oy,e){var s=GD+'<g transform="translate('+ox+','+oy+')">';
+ s+=tub('M65 62C90 28 125 55 122 98',4.4,'#d98aa0','#a8566e')+tub('M235 62C210 28 175 55 178 98',4.4,'#d98aa0','#a8566e');
+ s+=tub('M122 98L150 138L178 98',16,'#eebdca','#b8566f')+tub('M150 134L150 188',28,'#eebdca','#b8566f')+tub('M150 186L150 240',17,'#df8da3','#a8566e');
+ s+=PA('M150 190L150 236','#a8566e',1.6);
+ [[55,70],[245,70]].forEach(function(p){s+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="18" ry="12" style="fill:url(#anO);stroke:#a37a14;stroke-width:2"/>'+foll(p[0]-5,p[1]-2,3.6)+foll(p[0]+6,p[1]+3,3)+foll(p[0]+2,p[1]-5,2.4)});
  s+=tag(e,5,45,70,22,28,'Ovaire','middle')+tag(e,6,95,40,95,6,'Oviducte','middle')+tag(e,7,168,168,222,150,'Utérus','start')+tag(e,8,152,222,208,232,'Vagin','start');
  return s+'</g>'}
-function birdM(ox,oy,e){var s='<g transform="translate('+ox+','+oy+')">';
- s+=PA('M82 74C140 76 160 140 192 176','#c9778a',5)+PA('M84 134C130 144 160 164 192 180','#c9778a',5);
- s+='<ellipse cx="60" cy="72" rx="26" ry="18" style="fill:#e9b6c0;stroke:#b15d74;stroke-width:2"/><ellipse cx="60" cy="134" rx="26" ry="18" style="fill:#e9b6c0;stroke:#b15d74;stroke-width:2"/>'+C(208,184,17,'#f0c9a4','#c98a4a',2.5);
+function birdM(ox,oy,e){var s=GD+'<g transform="translate('+ox+','+oy+')">';
+ s+=tub('M82 74C140 76 160 140 192 176',4.4,'#d98aa0','#a8566e')+tub('M84 134C130 144 160 164 192 180',4.4,'#d98aa0','#a8566e');
+ [[72],[134]].forEach(function(p){s+='<ellipse cx="60" cy="'+p[0]+'" rx="26" ry="18" style="fill:url(#anT);stroke:#a8566e;stroke-width:2"/><path d="M40 '+(p[0]-6)+'Q60 '+(p[0]-16)+' 80 '+(p[0]-6)+'" style="fill:none;stroke:rgba(255,255,255,.5);stroke-width:2.2;stroke-linecap:round"/>'});
+ s+='<ellipse cx="208" cy="184" rx="17" ry="17" style="fill:url(#anC);stroke:#a8566e;stroke-width:2.5"/><path d="M200 184Q208 190 216 184" style="fill:none;stroke:#7a2f45;stroke-width:1.8;stroke-linecap:round"/>';
  s+=tag(e,1,60,134,40,190,'Testicule','middle')+tag(e,2,150,112,215,70,'Spermiducte','middle')+tag(e,3,208,184,208,236,'Cloaque','middle');
  return s+'</g>'}
-function birdF(ox,oy,e){var s='<g transform="translate('+ox+','+oy+')">';
- s+=PA('M92 92C130 124 112 168 160 178C180 182 188 182 192 182','#e6b7c4',15)+C(208,184,17,'#d98aa0','#b15d74',2.5);
- [[50,70,17],[74,58,13],[64,92,14],[90,78,11]].forEach(function(f){s+=C(f[0],f[1],f[2],'#f3c542','#b08a20',2)});
+function birdF(ox,oy,e){var s=GD+'<g transform="translate('+ox+','+oy+')">';
+ s+=tub('M92 92C130 124 112 168 160 178C180 182 188 182 192 182',14,'#eebdca','#b8566f')+PA('M96 100C128 128 114 164 160 174','rgba(168,86,110,.35)',1.2);
+ s+='<ellipse cx="208" cy="184" rx="17" ry="17" style="fill:url(#anC);stroke:#a8566e;stroke-width:2.5"/><path d="M200 184Q208 190 216 184" style="fill:none;stroke:#7a2f45;stroke-width:1.8;stroke-linecap:round"/>';
+ [[50,70,17],[74,58,13],[64,92,14],[90,78,11]].forEach(function(f){s+='<circle cx="'+f[0]+'" cy="'+f[1]+'" r="'+f[2]+'" style="fill:url(#anO);stroke:#a37a14;stroke-width:2"/><ellipse cx="'+(f[0]-f[2]*.3)+'" cy="'+(f[1]-f[2]*.35)+'" rx="'+(f[2]*.3)+'" ry="'+(f[2]*.2)+'" style="fill:rgba(255,255,255,.65)"/>'});
  s+=tag(e,4,60,76,38,128,'Ovaire','middle')+tag(e,5,128,150,70,190,'Oviducte','middle')+tag(e,6,208,184,208,236,'Cloaque','middle');
  return s+'</g>'}
 var AN=[
@@ -1584,9 +1591,18 @@ svtTask({id:'s5t2',ch:5,n:2,page:106,title:'Expliquer la réponse du système ne
     wrap([c.att,c.obt][i],22).forEach(function(l,j,a){s+=T(360+i*200,118-(a.length-1)*8+j*17,l,{s:13})})}}
   if(e===2)s+=blk(190,['Résultats obtenus = résultats attendus : hypothèse validée.'],38,15,VT,x).svg;
   if(e===3){c.ch.forEach(function(t,k){var y=16+k*84;s+=R(270,y,380,52,k===3?'#f6d9d9':'var(--bn)',k===3?RG:GRIS,10,1.8);wrap(t,46).forEach(function(l,j,a){s+=T(460,y+27-(a.length-1)*8+j*17,l,{s:13,b:1})});if(k<3)s+=arw(460,y+54,460,y+80,GRIS,2.5)})}
+  if(e!==3)s+='<g transform="translate(520 268) scale(.9)">'+spinal()+'</g>';
   return s}});
 
 /* ============ Chapitre 5 · Tâche 3 : comportements et système neuromusculaire ============ */
+function spinal(){var s='<defs><radialGradient id="spw" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fbf7ec"/><stop offset="1" stop-color="#e3d9bd"/></radialGradient><radialGradient id="spg" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#b9b3b8"/><stop offset="1" stop-color="#8e878f"/></radialGradient><linearGradient id="spb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe4c8"/><stop offset="1" stop-color="#c9b88e"/></linearGradient></defs>';
+ s+='<path d="M-30 -34Q0 -50 30 -34Q58 -30 56 0Q58 34 30 38Q0 52 -30 38Q-58 34 -56 0Q-58 -30 -30 -34Z" style="fill:url(#spb);stroke:#9a8a60;stroke-width:1.6"/><ellipse cx="0" cy="2" rx="34" ry="30" style="fill:#f3efe2;stroke:#bdae80;stroke-width:1.2"/>';
+ s+='<ellipse cx="0" cy="2" rx="27" ry="24" style="fill:url(#spw);stroke:#b7a878;stroke-width:1.2"/>';
+ s+='<path d="M0 -4Q-6 -22 -14 -20Q-20 -18 -14 -8Q-18 2 -20 12Q-16 20 -8 14Q-2 12 0 6Q2 12 8 14Q16 20 20 12Q18 2 14 -8Q20 -18 14 -20Q6 -22 0 -4Z" style="fill:url(#spg);stroke:#6f6872;stroke-width:1.2"/><ellipse cx="0" cy="-1" rx="2.2" ry="2.2" style="fill:#fff;stroke:#6f6872;stroke-width:.8"/>';
+ s+='<path d="M-14 -20Q-34 -28 -50 -30" style="fill:none;stroke:#2A74BF;stroke-width:3;stroke-linecap:round"/><ellipse cx="-42" cy="-27" rx="6" ry="4.5" style="fill:#4a8fd6;stroke:#1f4f86;stroke-width:1"/><path d="M-50 -30L-72 -34" style="fill:none;stroke:#2A74BF;stroke-width:3;stroke-linecap:round"/>';
+ s+='<path d="M-18 12Q-34 22 -50 26L-72 30" style="fill:none;stroke:#C0502E;stroke-width:3;stroke-linecap:round"/><path d="M-50 -30Q-56 -6 -50 26" style="fill:none;stroke:#8a7bb0;stroke-width:2;stroke-dasharray:3 2"/>';
+ s+=T(-76,-42,'Racine dorsale (sensitive)',{s:10,f:'#1f4f86',a:'end'})+T(-76,46,'Racine ventrale (motrice)',{s:10,f:'#9a3d22',a:'end'})+T(60,-6,'Substance blanche',{s:10,f:'var(--ts)',a:'start'})+T(60,10,'Substance grise',{s:10,f:'#5a525e',a:'start'})+T(0,70,'Coupe de la moelle épinière',{s:11,b:1,f:'var(--tp)'});
+ return s}
 function brain(cx,cy,act,col){var id='bg'+Math.round(cx)+Math.round(act*10),s='',k,ac=function(a){var r=Math.round(255),g=Math.round(214-170*a),b=Math.round(60-40*a);return 'rgb('+r+','+g+','+b+')'};
  s+='<defs><radialGradient id="'+id+'" cx=".5" cy=".42" r=".65"><stop offset="0" stop-color="#9aa0aa"/><stop offset=".7" stop-color="#6d727d"/><stop offset="1" stop-color="#3f434c"/></radialGradient>'+
  '<radialGradient id="'+id+'h" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="'+ac(act)+'" stop-opacity=".95"/><stop offset=".6" stop-color="'+ac(act)+'" stop-opacity=".55"/><stop offset="1" stop-color="'+ac(act)+'" stop-opacity="0"/></radialGradient></defs>';
@@ -1802,15 +1818,20 @@ svtTask({id:'s6t5',ch:6,n:5,page:124,title:'Identifier les rôles des ovaires et
 
 /* ================= Tâche 6 : de la fécondation à la naissance ================= */
 var ST6=['Fécondation','Nidation','Phase embryonnaire','Phase fœtale','Accouchement'];
-function ico6(i,x,y){var s='';
- if(i===0)s=C(x-12,y,13,'#F6D7DE','#a05a6e',2)+C(x+14,y,6,'#2A74BF','#2A5E96',1.5)+PA('M'+(x+20)+' '+y+'q12 6 24 -2','#2A5E96',1.5);
- if(i===1)s=PA('M'+(x-40)+' '+(y+22)+'Q'+x+' '+(y-8)+' '+(x+40)+' '+(y+22),'#a05a6e',4)+C(x,y+8,13,'#F6D7DE','#a05a6e',2)+C(x-5,y+6,3,'#F2A3B5')+C(x+5,y+10,3,'#F2A3B5');
- if(i===2)s='<ellipse cx="'+x+'" cy="'+y+'" rx="22" ry="17" style="fill:#FCEBEB;stroke:#a05a6e;stroke-width:2"/><path d="M'+(x-9)+' '+(y+4)+'q4 -14 12 -6q6 6 -2 10" style="fill:#F2A3B5;stroke:#a05a6e;stroke-width:1.5"/>';
- if(i===3)s='<ellipse cx="'+x+'" cy="'+y+'" rx="26" ry="20" style="fill:#FCEBEB;stroke:#a05a6e;stroke-width:2"/><circle cx="'+(x-8)+'" cy="'+(y-3)+'" r="8" style="fill:#F2A3B5;stroke:#a05a6e;stroke-width:1.5"/><path d="M'+(x-2)+' '+(y+4)+'q12 4 14 -6" style="fill:none;stroke:#a05a6e;stroke-width:2"/>';
- if(i===4)s='<circle cx="'+x+'" cy="'+(y-4)+'" r="11" style="fill:#F2C9A6;stroke:#a06a3a;stroke-width:2"/><path d="M'+(x-12)+' '+(y+8)+'q12 16 24 0" style="fill:#F2C9A6;stroke:#a06a3a;stroke-width:2"/>';
+function ico6(i,x,y){var s='',E=function(cx,cy,rx,ry,f,k,w){return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" style="fill:'+f+';stroke:'+(k||'none')+';stroke-width:'+(w||1)+'"/>'},k='#9a5468',n;
+ s+=E(x,y+2,44,30,'url(#i6bg)','none');
+ if(i===0){s+=E(x-8,y+2,26,26,'rgba(255,214,222,.55)','#e6a1b2',1)+E(x-8,y+2,22,22,'url(#i6ov)','#c46a85',2)+E(x-10,y+1,9,9,'#f6a8bd','#b24d6d',1.3)+C(x-12,y-2,3.2,'#d9708f');
+  for(n=0;n<14;n++)s+=C(x-8+Math.cos(n*.449)*25.5,y+2+Math.sin(n*.449)*25.5,1.8,'#f3b5c4');
+  [[34,-16,28],[36,20,-24],[22,-26,60]].forEach(function(p){var px=x+p[0],py=y+p[1],r=p[2]*Math.PI/180;s+=PA('M'+px+' '+py+'q'+(14*Math.cos(r)+4)+' '+(14*Math.sin(r)-5)+' '+(26*Math.cos(r))+' '+(26*Math.sin(r)),'#2A5E96',1.2)+E(px,py,6,3.8,'#3a86d6','#1f4f86',1)});
+  s+=E(x+12,y-6,6,3.8,'#3a86d6','#1f4f86',1)+PA('M'+(x+12)+' '+(y-6)+'q10 -6 20 -2','#2A5E96',1.2)}
+ if(i===1){s+='<path d="M'+(x-46)+' '+(y+16)+'Q'+(x-26)+' '+(y-2)+' '+(x-8)+' '+(y+6)+'Q'+x+' '+(y+16)+' '+(x+8)+' '+(y+6)+'Q'+(x+26)+' '+(y-2)+' '+(x+46)+' '+(y+16)+'L'+(x+46)+' '+(y+28)+'L'+(x-46)+' '+(y+28)+'Z" style="fill:url(#i6en);stroke:#a8485f;stroke-width:1.5"/>'+PA('M'+(x-40)+' '+(y+26)+'q10 -6 20 0t20 0t20 0t20 0','#e8707f',1.2)+E(x,y+2,13,13,'url(#i6bl)','#b24d6d',1.6)+E(x-3,y,6,5,'#f2879f','#b24d6d',1);
+  [[-9,-5],[0,-10],[9,-5],[11,3],[-10,6],[1,10]].forEach(function(p){s+=C(x+p[0],y+2+p[1],1.5,'#fbd0da')})}
+ if(i===2){s+=E(x,y+2,31,27,'rgba(210,232,246,.65)','#7fb2d4',1.8)+PA('M'+(x-6)+' '+(y-14)+'q-12 4 -10 18q2 14 14 16q10 0 12 -10','#b86a7d',7)+'<path d="M'+(x-6)+' '+(y-14)+'q-12 4 -10 18q2 14 14 16q10 0 12 -10" style="fill:none;stroke:#f2b8a8;stroke-width:5;stroke-linecap:round"/>'+E(x-2,y-14,9,8,'#f6c4b3','#b86a7d',1.3)+C(x+1,y-15,1.2,'#5a2d3a')+PA('M'+(x-14)+' '+(y+2)+'l-5 5M'+(x-12)+' '+(y+12)+'l-5 4','#b86a7d',1.6)+E(x+16,y+10,6,5,'#f7d36b','#c19a1a',1)+PA('M'+(x+10)+' '+(y+8)+'Q'+(x+4)+' '+(y+10)+' '+(x-2)+' '+(y+14),'#b86a7d',1.2)}
+ if(i===3){s+='<path d="M'+(x-34)+' '+(y+4)+'Q'+(x-38)+' '+(y-24)+' '+x+' '+(y-26)+'Q'+(x+38)+' '+(y-24)+' '+(x+34)+' '+(y+4)+'Q'+(x+30)+' '+(y+30)+' '+x+' '+(y+30)+'Q'+(x-30)+' '+(y+30)+' '+(x-34)+' '+(y+4)+'Z" style="fill:rgba(255,205,205,.55);stroke:#b3525e;stroke-width:1.8"/>'+E(x+24,y-6,6,15,'#b03a48','#7e2430',1.2)+PA('M'+(x+20)+' '+(y+4)+'Q'+(x+10)+' '+(y+14)+' '+(x+2)+' '+(y+8),'#d9808c',2.4)+'<path d="M'+(x-18)+' '+(y+6)+'q2 -20 16 -16q12 6 6 22q-6 12 -20 8" style="fill:#f4bda6;stroke:#a8605a;stroke-width:1.4"/>'+E(x-8,y-6,10,9,'#f6c7b2','#a8605a',1.3)+PA('M'+(x-12)+' '+(y-6)+'q2 -2 4 0','#6a3a38',1)+PA('M'+(x+2)+' '+(y+2)+'q6 6 12 2','#a8605a',2)+PA('M'+(x-14)+' '+(y+16)+'q8 8 18 4','#a8605a',2)}
+ if(i===4){s+=P('M'+(x-34)+' '+(y+30)+'Q'+(x-32)+' '+(y+12)+' '+x+' '+(y+10)+'Q'+(x+32)+' '+(y+12)+' '+(x+34)+' '+(y+30)+'Z','#8fb4d6',1.2,'#bcd6ec')+E(x,y-6,19,20,'url(#i6sk)','#a8605a',1.5)+E(x-19,y-5,4,6,'#f0bba0','#a8605a',1)+E(x+19,y-5,4,6,'#f0bba0','#a8605a',1)+PA('M'+(x-6)+' '+(y-24)+'q6 -6 14 -2','#5a3a2a',2)+PA('M'+(x-10)+' '+(y-8)+'q3 3 7 0M'+(x+4)+' '+(y-8)+'q3 3 7 0','#5a3a2a',1.4)+E(x+0,y-1,2.2,1.6,'#e08a86')+PA('M'+(x-4)+' '+(y+7)+'q4 3 8 0','#c0605e',1.6)+E(x-11,y+1,4.5,3,'rgba(240,130,130,.35)')+E(x+11,y+1,4.5,3,'rgba(240,130,130,.35)')}
  return s}
-function strip6(e,sel){var s='',i;for(i=0;i<5;i++){var x=68+i*136;
-  s+=R(x-58,60,116,108,sel===i&&e>=3?'rgba(76,122,24,.18)':'var(--bn)',sel===i&&e>=3?GN:GRIS,10,sel===i&&e>=3?3:1.2)+ico6(i,x,104)+T(x-44,80,String(i+1),{a:'start',s:13,b:1,f:BL});
+function strip6(e,sel){var s='<defs><radialGradient id="i6bg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#fff0f2"/><stop offset="1" stop-color="#f6d9de"/></radialGradient><radialGradient id="i6ov" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fde3ea"/><stop offset="1" stop-color="#e898b0"/></radialGradient><linearGradient id="i6en" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1a1a8"/><stop offset="1" stop-color="#d96a79"/></linearGradient><radialGradient id="i6bl" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff2f4"/><stop offset="1" stop-color="#f3a9ba"/></radialGradient><radialGradient id="i6sk" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffe3d2"/><stop offset="1" stop-color="#f0b595"/></radialGradient></defs>',i;for(i=0;i<5;i++){var x=68+i*136;
+  s+=R(x-58,60,116,108,sel===i&&e>=3?'rgba(76,122,24,.18)':'var(--bn)',sel===i&&e>=3?GN:GRIS,10,sel===i&&e>=3?3:1.2)+ico6(i,x,98)+T(x-44,80,String(i+1),{a:'start',s:13,b:1,f:BL});
   if(e>=1){var w=wrap(ST6[i],14);w.forEach(function(l,k){s+=T(x,142+k*16,l,{s:13,b:1})})}
   if(i<4)s+=arw(x+60,114,x+76,114,GRIS,2)}
  return s}
@@ -1891,6 +1912,15 @@ quiz(6,[
  ['Le VIH détruit…','les lymphocytes T4','les globules rouges','les os','les muscles','Il affaiblit le système immunitaire.'],
  ['Un moyen de prévention des IST est…','le préservatif','l’antibiotique systématique','le sucre','le sport uniquement','Préservatif, dépistage, matériel stérile, vaccin.'],
  ['Les premières règles marquent…','le fonctionnement de l’appareil reproducteur chez la fille','la fin de la puberté','la ménopause','une maladie','Elles apparaissent à la puberté.']]);
+function hz8(nom){var n=(nom||'').toLowerCase(),g='<defs><linearGradient id="h8w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ef"/><stop offset="1" stop-color="#2a6fae"/></linearGradient><linearGradient id="h8s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe4f6"/><stop offset="1" stop-color="#eaf6fc"/></linearGradient><linearGradient id="h8b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8dcc4"/><stop offset="1" stop-color="#b9a988"/></linearGradient></defs>',s=g+'<rect x="0" y="0" width="64" height="46" rx="6" style="fill:url(#h8s);stroke:#77736c;stroke-width:1"/>';
+ if(/inond/.test(n))s+=P('M0 26L64 26L64 46L0 46Z','none',0,'url(#h8w)')+P('M10 26L10 12L22 4L34 12L34 26Z','#77736c',1,'url(#h8b)')+P('M40 26L40 16L50 9L60 16L60 26Z','#77736c',1,'url(#h8b)')+PA('M0 28Q8 25 16 28T32 28T48 28T64 28','#e9f6fd',1.6)+R(18,18,6,8,'#7ab','#556',0,.6);
+ else if(/s[eé]isme/.test(n))s+=P('M0 38L64 38L64 46L0 46Z','none',0,'#9a8f78')+P('M12 38L12 8L30 8L30 38Z','#77736c',1,'url(#h8b)')+P('M34 38L34 16L52 16L52 38Z','#77736c',1,'url(#h8b)')+PA('M22 8L18 18L24 24L19 38','#c0392b',1.6)+PA('M44 16L48 26L42 32','#c0392b',1.4)+PA('M2 40L20 43L34 40L62 44','#4a4338',1.4)+R(16,14,5,5,'#8ab','#556',0,.6)+R(40,22,5,5,'#8ab','#556',0,.6);
+ else if(/tsunami/.test(n))s+=P('M0 30Q14 28 24 22Q34 6 48 6Q58 8 56 20Q50 16 46 22Q56 30 64 30L64 46L0 46Z','#2a6fae',1,'url(#h8w)')+PA('M30 12Q40 2 52 8','#fff',2)+P('M0 38L64 38L64 46L0 46Z','none',0,'#d9c28a');
+ else if(/incendie/.test(n))s+=P('M0 38L64 38L64 46L0 46Z','none',0,'#6b8f3a')+[10,24,38,52].map(function(x){return P('M'+x+' 38L'+x+' 28','#5a3a2a',2.2)+C(x,22,7,'#4C7A18','#35590f',1)}).join('')+P('M22 38Q14 24 26 12Q28 22 34 18Q40 28 34 38Z','#c0392b',1,'#f2862a')+P('M26 38Q24 30 30 24Q34 30 32 38Z','none',0,'#f9d44a');
+ else if(/s[eé]cheresse|chaleur/.test(n))s+=C(50,12,7,'#f5c542','#c9971a',1)+P('M0 30L64 30L64 46L0 46Z','none',0,'#d9b779')+PA('M4 34L14 38L24 34L34 40L46 36L60 40M14 38L12 44M34 40L38 45','#7a5a2e',1.2);
+ else if(/glissement/.test(n))s+=P('M0 14L40 14L64 36L64 46L0 46Z','#6b4f2a',1,'#a78a5a')+P('M26 18L50 34L40 38L20 26Z','none',0,'#8a6a3a')+P('M44 34L56 38L60 42L44 42Z','#5a4220',1,'#7a5a30')+C(48,40,3,'#6a6a6a')+C(56,42,2.4,'#7a7a7a');
+ else s+=P('M10 46L32 12L54 46Z','#4a3b30',1,'#6b5a4c')+P('M26 18L32 12L38 18L32 22Z','none',0,'#f2862a')+C(32,6,5,'rgba(120,120,120,.55)')+C(40,3,4,'rgba(150,150,150,.45)');
+ return s}
 
 /* ================= Chapitre 8 : catastrophes naturelles ================= */
 function gdCurve(c,e){var ax=axes(60,56,300,170,c.xs,c.ys,c.xl,c.yl),s=T(340,24,c.ti,{s:15,b:1})+ax.svg+courbe(ax,c.pts,ROUGE,3,true);
@@ -1903,7 +1933,7 @@ function riskBand(e,c){var s='',lv=['faible','moyen','élevé'],i,y=292;
 function cat(c,e){var g=gdCurve(c,e),s=g.s,i;
  if(e>=1){s+=R(400,50,262,92,'rgba(55,138,221,.1)',BL,10,1.5)+T(412,70,'Variation',{a:'start',s:13.5,b:1,f:BL});var a=par(412,90,c.dsc,38,{a:'start',s:12.5,lh:17});s+=a.svg}
  else s+=par(530,100,'Décrivez la variation du graphique.',26,{s:13.5,f:BL}).svg;
- if(e>=2){s+=R(400,150,262,98,'rgba(239,159,39,.12)',OR,10,1.5)+T(412,170,c.nom,{a:'start',s:13.5,b:1,f:OR});s+=par(412,188,'Dangers : '+c.dg,38,{a:'start',s:12.5,lh:17}).svg}
+ if(e>=2){s+=R(400,150,262,98,'rgba(239,159,39,.12)',OR,10,1.5)+T(412,170,c.nom,{a:'start',s:13.5,b:1,f:OR});s+=par(412,188,'Dangers : '+c.dg,31,{a:'start',s:12.5,lh:17}).svg+'<g transform="translate(592 196) scale(.95)">'+hz8(c.nom)+'</g>'}
  s+=riskBand(e,c);return s}
 var CT=[
  {lab:'Exemple : l’inondation de l’oued',ti:'Niveau de l’eau de l’oued en fonction des heures',xl:'Temps (h)',yl:'Niveau (m)',xs:[0,25,5],ys:[0,6,1],xn:'des heures',pts:[[0,.5],[1,.5],[6,.5],[10,2],[14,3.5],[20,5],[24,5]],cut:6,
@@ -1955,7 +1985,7 @@ function bars(c,e){var s=T(340,24,c.ti,{s:15,b:1}),x0=56,y0=56,w=340,h=170,n=c.v
  if(e>=2){var xm=x0+12+c.nb*(w-12)/n-5;s+=L(xm,y0-4,xm,y0+h,BL,2,'6 4')+T(xm+5,y0-10,'Mesure',{a:'start',s:12.5,b:1,f:BL})}
  return s}
 function mes(c,e){var s=bars(c,e);
- s+=R(414,48,250,80,'rgba(226,75,74,.1)',ROUGE,10,1.5)+T(424,70,'Catastrophe : '+c.nom,{a:'start',s:13,b:1,f:ROUGE})+par(424,88,'Mesure : '+c.me,37,{a:'start',s:12.5,lh:17}).svg;
+ s+=R(414,48,250,80,'rgba(226,75,74,.1)',ROUGE,10,1.5)+T(424,70,'Catastrophe : '+c.nom,{a:'start',s:13,b:1,f:ROUGE})+par(424,88,'Mesure : '+c.me,28,{a:'start',s:12.5,lh:17}).svg+'<g transform="translate(618 90) scale(.62)">'+hz8(c.nom)+'</g>';
  if(e>=1){s+=R(414,138,250,60,'var(--bn)',GRIS,10,1.2)+par(424,157,'Avant : '+c.av,35,{a:'start',s:12.5,lh:16}).svg}
  if(e>=2){s+=R(414,206,250,60,'rgba(76,122,24,.1)',GN,10,1.2)+par(424,225,'Après : '+c.ap,35,{a:'start',s:12.5,lh:16}).svg}
  if(e>=3){s+=R(20,282,640,64,'rgba(55,138,221,.1)',BL,10,1.5)+T(32,304,'Type de mesure : '+c.typ,{a:'start',s:14,b:1,f:BL})+par(32,324,'Car '+c.car,94,{a:'start',s:12.5,lh:16}).svg}
@@ -2689,8 +2719,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script>
 /* mode tableau : PagePréc./PageSuiv. (télécommande) ou flèches haut/bas = étape */
 document.addEventListener('keydown',function(e){
- var d={PageDown:1,PageUp:-1,ArrowDown:1,ArrowUp:-1}[e.key],h=document.documentElement.classList;
- if(!d||e.altKey||e.ctrlKey||e.metaKey||!(h.contains('tab')||h.contains('pres'))||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ var d={PageDown:1,PageUp:-1,ArrowDown:1,ArrowUp:-1,' ':e.shiftKey?-1:1}[e.key],h=document.documentElement.classList,lr=e.key===' '&&!/^(BUTTON|A)$/.test(e.target.tagName);
+ if(!d||e.altKey||e.ctrlKey||e.metaKey||!(lr||h.contains('tab')||h.contains('pres'))||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
  var els=document.querySelectorAll('input[type=range][id^=in_]');
  for(var i=0;i<els.length;i++){var el=els[i],l=el.parentNode.querySelector('label');
   if(!l||l.textContent.indexOf('Étape')!==0||!el.offsetParent)continue;
