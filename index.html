@@ -316,6 +316,11 @@ html.tab #pdesc{background:linear-gradient(180deg,var(--bg) 82%,rgba(255,255,255
 html.tab .card{border-radius:14px;border:1px solid rgba(60,70,95,.18);box-shadow:0 6px 20px -14px rgba(20,30,60,.4)}
 html.tab .pgrid{gap:16px;padding:12px 16px}
 html.tab #sim svg rect[rx]{filter:drop-shadow(0 2px 2.5px rgba(25,35,60,.2))}
+
+/* accueil : deux périodes par ligne */
+@media(min-width:1000px){#home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;align-items:start}#home>.hero,#home>.hfoot,#home>:not(.hsec){grid-column:1/-1}#home .hgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}}
+
+.hcard small{font-size:11px;letter-spacing:-.1px}.hcard p{padding-right:22px}
 </style>
 </head>
 <body>
@@ -2417,7 +2422,7 @@ function openAt(c,id){cur=String(c);nav();var it=items(cur);
  var tg=id&&byId(id);open(tg&&tg.ch===+cur?tg:it[0])}
 function goHome(){stop();cur='';curId=null;nav();['quiz','proj','athead','prnav','exnav','matbox'].forEach(function(i){$(i).style.display='none'});
  var h='<div class="hero"><h1>Simulateur interactif · Sciences de la vie et de la terre 3AC</h1><p>Simulateur interactif pour animer les séances de Sciences de la vie et de la terre : on observe, on analyse des documents et on conclut. Une activité par tâche du livret « Je réussis pas à pas en Sciences de la vie et de la terre » et du livret « Prêt à réussir », avec la démarche explicite : Je me prépare, J’étudie l’exemple, Je m’entraîne en binôme, puis seul.</p><div class="hs"><div><b>'+CH.length+'</b><span>chapitres</span></div><div><b>'+ACT.length+'</b><span>activités</span></div><div><b>'+EXO.length+'</b><span>exercices et défis</span></div><div><b>'+Object.keys(QZ).reduce(function(n,k){return n+QZ[k].length},0)+'</b><span>questions de quiz</span></div></div>'+(errList().length?'<p style="margin-top:10px"><button type="button" class="pdfb" data-errall="1">↻ Réviser mes erreurs ('+errList().length+')</button></p>':'')+'<p style="margin-top:12px;font-size:13px">'+esc(COLLEGE)+' · Réalisé par '+esc(AUTEUR)+'.</p></div>';
- GR.forEach(function(g,gi){h+='<section class="hsec p'+gi+'"><h2>'+g[0]+' <span style="font-weight:400;font-size:13px;color:var(--ts)">· '+g[1]+'</span></h2><p>'+g[2]+'</p><div class="hgrid">'+CH.filter(function(c){return c.n>=g[3]&&c.n<=g[4]}).map(function(c){var n=items(c.n).length,x=xitems(c.n,'cons').length+xitems(c.n,'defi').length;return '<button class="hcard" data-hat="'+c.n+'"><span class="n">'+num(c.n)+'</span><span><h3>'+esc(c.title)+'</h3><p>'+esc(c.obj)+'</p><small>'+n+' activité'+(n>1?'s':'')+(x?' · '+x+' exercices/défis':'')+' · quiz →</small></span></button>'}).join('')+'</div></section>'});
+ GR.forEach(function(g,gi){h+='<section class="hsec p'+gi+'"><h2>'+g[0]+' <span style="font-weight:400;font-size:13px;color:var(--ts)">· '+g[1]+'</span></h2><p>'+g[2]+'</p><div class="hgrid">'+CH.filter(function(c){return c.n>=g[3]&&c.n<=g[4]}).map(function(c){var n=items(c.n).length,x=xitems(c.n,'cons').length+xitems(c.n,'defi').length;return '<button class="hcard" data-hat="'+c.n+'"><span class="n">'+num(c.n)+'</span><span><h3>'+esc(c.title)+'</h3><p>'+esc(c.obj)+'</p><small>'+n+' activité'+(n>1?'s':'')+(x?' · '+x+' exercices/défis':'')+' · quiz</small></span></button>'}).join('')+'</div></section>'});
  $('home').innerHTML=h+'<p class="hfoot">Sciences de la vie et de la terre 3AC · '+esc(COLLEGE)+' · '+esc(AUTEUR)+'</p>';$('home').style.display='';hash('accueil');mvUi();window.scrollTo(0,0)}
 function ficheHTML(a){function ph(t,x){return '<div class="ph"><b>'+t+'</b><span>'+x+'</span></div>'}
  return ph('Je me prépare',esc(a.pre))+ph('J’étudie l’exemple · la méthode',a.ex.map(function(e,i){return (i+1)+'. '+esc(e)}).join('<br>'))+ph('Je m’entraîne en binôme',esc(a.bin))+ph('Je m’entraîne seul',esc(a.seul))}
@@ -2685,9 +2690,9 @@ function decoHome(){var h=$('home');if(!h||h.style.display==='none')return;var s
  var hero=h.querySelector('.hero');
  if(hero&&!hero.querySelector('.hprog')){var d=document.createElement('div');d.className='hprog';hero.appendChild(d)}
  if(hero){hero.querySelector('.hprog').innerHTML='<div class="hpl"><span>Votre progression</span><span>'+doneA+' / '+totA+' activités explorées · '+qd+' / '+CH.length+' quiz faits</span></div>'+bar(totA?doneA/totA:0)}
- [].forEach.call(h.querySelectorAll('.hcard'),function(c){var nb=c.querySelector('.n'),n=nb?parseInt(nb.textContent,10):0,t=c.querySelector('h3');if(!n||!t)return;
+ [].forEach.call(h.querySelectorAll('.hcard'),function(c){var nb=c.querySelector('.n'),hk=c.getAttribute('data-hat'),n=isNaN(+hk)?hk:+hk,t=c.querySelector('h3');if(!n||!t)return;
   var its=ACT.filter(function(a){return a.ch===n}),dn=its.filter(function(a){return sn[a.id]}).length,q=qdone(n);
-  if(!c.querySelector('.hico')){var i=document.createElement('span');i.className='hico';i.setAttribute('aria-hidden','true');i.textContent=icon(t.textContent);c.appendChild(i)}
+  if(!c.querySelector('.hico')){var i=document.createElement('span');i.className='hico';i.setAttribute('aria-hidden','true');i.textContent=({V:'📊',G:'📈'})[n]||icon(t.textContent);c.appendChild(i)}
   var p=c.querySelector('.hp');if(!p){p=document.createElement('span');p.className='hp';t.parentNode.appendChild(p)}
   p.innerHTML=bar(its.length?dn/its.length:0)+'<small>'+(dn===its.length&&its.length?'Toutes les activités explorées':dn+' / '+its.length+' activités explorées')+(q?' · quiz fait':'')+'</small>';
   c.classList.toggle('full',its.length>0&&dn===its.length)})}
